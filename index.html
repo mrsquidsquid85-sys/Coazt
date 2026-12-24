@@ -49,6 +49,12 @@
     pre{background:var(--panel-2);padding:13px;border-radius:10px;overflow:auto;font-size:12px;color:#a5f3fc;max-height:420px;margin:12px 0 0;}
     .toast{padding:11px 14px;border-radius:10px;color:#fff;font-size:14px;margin-top:12px;}
     code{background:rgba(255,255,255,.08);padding:2px 5px;border-radius:5px;}
+    .profile-card{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:12px;}
+    .avatar{width:84px;height:84px;border-radius:12px;object-fit:cover;background:#0f172a;border:1px solid var(--input-border);flex:0 0 auto;}
+    .profile-meta{flex:1;min-width:220px;}
+    .profile-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px;}
+    .mini-card{background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;}
+    .mini-card img{width:54px;height:54px;border-radius:10px;object-fit:cover;background:#0f172a;}
   </style>
 </head>
 <body>
@@ -64,6 +70,7 @@
       <nav id="tabNav">
         <button class="tab-btn active" data-tab="home" type="button">Portal & Rules</button>
         <button class="tab-btn" data-tab="verify" type="button">Verify & Sync</button>
+        <button class="tab-btn" data-tab="profiles" type="button">Profiles</button>
         <button class="tab-btn" data-tab="dashboard" type="button">Command & Logs</button>
         <button class="tab-btn" data-tab="tickets" type="button">Tickets</button>
         <button class="tab-btn" data-tab="dm" type="button">Admin DMs</button>
@@ -96,10 +103,12 @@
 
       <div class="card">
         <h2>Roblox Personnel Lookup</h2>
+        <p>Search by <strong>Roblox Username</strong> or <strong>User ID</strong>. Results are cached locally so you can reopen them later.</p>
         <div class="row" style="align-items:center;">
-          <input id="lookupId" type="text" placeholder="Enter Roblox User ID (defaults to [LC] Seaman Recruit if unlinked)" />
+          <input id="lookupQuery" type="text" placeholder="Enter Roblox Username or User ID (e.g. Builderman or 156)" />
           <button id="lookupBtn" type="button" style="flex:0 0 auto;">Lookup Profile</button>
         </div>
+        <div id="lookupCard"></div>
         <pre id="lookupResult">No lookup performed yet.</pre>
       </div>
 
@@ -123,15 +132,14 @@
     <section id="view-verify" class="view">
       <div class="card">
         <h1>🔗 Account Verification</h1>
-        <p>Complete verification using the single-use token from Discord (supports <code>?token=...</code> in the URL). The bot assigns your rank role, nickname, and all five <code>|| ... ||</code> divider roles.</p>
+        <p>Complete verification using your single-use token and <strong>Roblox Username</strong> (no Roblox ID required). The portal looks up your profile automatically and remembers you for next time.</p>
+        <div id="rememberedBanner"></div>
         <form id="verifyForm">
           <label>Verification Token</label>
           <input id="tokenInput" type="text" required placeholder="Auto-filled from ?token=..." />
-          <label>Roblox User ID</label>
-          <input id="rbxIdInput" type="text" required placeholder="e.g. 123456789" />
           <label>Roblox Username</label>
-          <input id="rbxUserInput" type="text" required placeholder="Exact Roblox username" />
-          <button type="submit">Verify & Sync Discord</button>
+          <input id="rbxUserInput" type="text" required placeholder="Exact Roblox username (ID auto-detected)" />
+          <button type="submit">Auto-Lookup, Verify & Sync Discord</button>
         </form>
         <div id="verifyStatus"></div>
       </div>
@@ -143,6 +151,43 @@
         <input id="syncDiscordId" type="text" placeholder="e.g. 123456789012345678" />
         <button id="syncBtn" class="secondary" type="button">Sync Roles, Nickname & Dividers</button>
         <div id="syncStatus"></div>
+      </div>
+    </section>
+
+    <!-- PROFILES -->
+    <section id="view-profiles" class="view">
+      <div class="grid">
+        <div class="card">
+          <h2>🪪 My Remembered Portal Profile</h2>
+          <p>Update your portal display name, bio, and profile photo. Saved in <code>localStorage</code> so it stays ready next time you visit.</p>
+          <form id="profileEditorForm">
+            <label>Roblox Username</label>
+            <input id="profUsername" type="text" placeholder="e.g. Builderman" />
+            <label>Portal Display Name</label>
+            <input id="profDisplayName" type="text" placeholder="Override display name" />
+            <label>Profile Description / Bio</label>
+            <textarea id="profBio" rows="3" placeholder="Your division, callsign, or bio..."></textarea>
+            <label>Profile Photo URL (or upload below)</label>
+            <input id="profAvatarUrl" type="text" placeholder="https://..." />
+            <label>Upload Profile Photo</label>
+            <input id="profAvatarFile" type="file" accept="image/*" />
+            <div class="row">
+              <button type="submit">Save My Profile</button>
+              <button id="fetchRobloxForProfileBtn" class="secondary" type="button">Pull From Roblox</button>
+            </div>
+          </form>
+          <div id="profileStatus"></div>
+        </div>
+
+        <div class="card">
+          <h2>🔎 Search & Directory</h2>
+          <p>Search any Roblox username/ID or browse profiles you have already looked up or saved in this browser.</p>
+          <div class="row">
+            <input id="profileSearchInput" type="text" placeholder="Filter or search username / ID..." />
+            <button id="profileSearchBtn" class="teal" type="button" style="flex:0 0 auto;">Search</button>
+          </div>
+          <div id="profileDirectory" class="profile-directory"></div>
+        </div>
       </div>
     </section>
 
@@ -280,6 +325,8 @@
     const API_BASE = 'https://rochesswispuno.wispbyte.app';
     const KEY_STORAGE = 'cga_admin_key';
     const ACTOR_STORAGE = 'cga_actor_name';
+    const CURRENT_PROFILE_STORAGE = 'cga_remembered_profile';
+    const DIRECTORY_STORAGE = 'cga_profile_directory';
 
     const DIVIDER_ROLES = [
       '|| DEPARTMENT(S) ||',
@@ -316,6 +363,26 @@
     const getKey = () => sessionStorage.getItem(KEY_STORAGE) || '';
     const getActor = () => sessionStorage.getItem(ACTOR_STORAGE) || 'Administration Command';
 
+    const loadDirectory = () => {
+      try { return JSON.parse(localStorage.getItem(DIRECTORY_STORAGE) || '{}'); }
+      catch { return {}; }
+    };
+    const saveDirectory = (dir) => localStorage.setItem(DIRECTORY_STORAGE, JSON.stringify(dir));
+
+    const loadCurrentProfile = () => {
+      try { return JSON.parse(localStorage.getItem(CURRENT_PROFILE_STORAGE) || 'null'); }
+      catch { return null; }
+    };
+    const saveCurrentProfile = (prof) => {
+      localStorage.setItem(CURRENT_PROFILE_STORAGE, JSON.stringify(prof));
+      const dir = loadDirectory();
+      const key = String(prof.robloxId || prof.username || '').toLowerCase();
+      if (key) {
+        dir[key] = { ...dir[key], ...prof, updatedAt: new Date().toISOString() };
+        saveDirectory(dir);
+      }
+    };
+
     async function api(endpoint, { method = 'GET', body = null, requiresAdmin = false } = {}) {
       const headers = { 'Content-Type': 'application/json' };
       if (requiresAdmin) {
@@ -331,6 +398,152 @@
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
       return data;
+    }
+
+    async function fetchJsonWithFallback(url, options) {
+      try {
+        const res = await fetch(url, options);
+        if (res.ok) return await res.json();
+      } catch {}
+      const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(url)}`;
+      const res = await fetch(proxyUrl, options);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    async function lookupRobloxProfile(query) {
+      const trimmed = String(query || '').trim();
+      if (!trimmed) throw new Error('Enter a Roblox username or user ID.');
+
+      let userId = trimmed;
+      if (!/^\d+$/.test(trimmed)) {
+        const lookupData = await fetchJsonWithFallback('https://users.roblox.com/v1/usernames/users', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ usernames: [trimmed], excludeBannedUsers: false })
+        });
+        const match = lookupData?.data?.[0];
+        if (!match) throw new Error(`No Roblox user found for "${trimmed}".`);
+        userId = String(match.id);
+      }
+
+      const details = await fetchJsonWithFallback(`https://users.roblox.com/v1/users/${encodeURIComponent(userId)}`);
+      let avatarUrl = '';
+      try {
+        const thumb = await fetchJsonWithFallback(
+          `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${encodeURIComponent(userId)}&size=150x150&format=Png&isCircular=false`
+        );
+        avatarUrl = thumb?.data?.[0]?.imageUrl || '';
+      } catch {}
+
+      const profile = {
+        robloxId: String(details.id),
+        username: details.name,
+        displayName: details.displayName,
+        bio: details.description || '',
+        created: details.created || '',
+        isBanned: Boolean(details.isBanned),
+        avatarUrl
+      };
+
+      const dir = loadDirectory();
+      const existing = dir[profile.robloxId] || dir[profile.username.toLowerCase()] || {};
+      const merged = {
+        ...profile,
+        customDisplayName: existing.customDisplayName || '',
+        customBio: existing.customBio || '',
+        customAvatarUrl: existing.customAvatarUrl || '',
+        updatedAt: new Date().toISOString()
+      };
+      dir[profile.robloxId] = merged;
+      saveDirectory(dir);
+      return merged;
+    }
+
+    function renderProfileCard(container, p) {
+      if (!p) return (container.innerHTML = '');
+      const name = p.customDisplayName || p.displayName || p.username;
+      const bio = p.customBio || p.bio || 'No bio set.';
+      const avatar = p.customAvatarUrl || p.avatarUrl || '';
+      container.innerHTML = `
+        <div class="profile-card">
+          ${avatar ? `<img class="avatar" src="${esc(avatar)}" alt="${esc(name)}" />` : `<div class="avatar"></div>`}
+          <div class="profile-meta">
+            <h3 style="margin:0 0 4px;">${esc(name)} <span class="pill">@${esc(p.username)}</span> <span class="pill">ID: ${esc(p.robloxId)}</span></h3>
+            <p style="margin:6px 0;color:#cbd5e1;">${esc(bio)}</p>
+            <div class="row" style="margin-top:8px;">
+              <button type="button" class="secondary" onclick="useProfileForVerify('${esc(p.username)}','${esc(p.robloxId)}')">Use for Verification</button>
+              <button type="button" class="ghost" onclick="rememberAndLoadProfile('${esc(p.robloxId)}')">Remember as My Profile</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.useProfileForVerify = (username, robloxId) => {
+      document.getElementById('rbxUserInput').value = username;
+      const current = loadCurrentProfile() || {};
+      saveCurrentProfile({ ...current, username, robloxId });
+      setTab('verify');
+    };
+
+    window.rememberAndLoadProfile = (id) => {
+      const dir = loadDirectory();
+      const target = dir[id] || Object.values(dir).find(x => String(x.robloxId) === String(id));
+      if (!target) return;
+      saveCurrentProfile(target);
+      syncProfileUI();
+      setTab('profiles');
+    };
+
+    function renderDirectory(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const dir = loadDirectory();
+      const items = Object.values(dir).filter(p => {
+        if (!q) return true;
+        return [p.username, p.displayName, p.customDisplayName, p.robloxId, p.bio, p.customBio]
+          .some(v => String(v || '').toLowerCase().includes(q));
+      });
+      const box = document.getElementById('profileDirectory');
+      if (!items.length) {
+        box.innerHTML = '<p>No saved or looked-up profiles match yet.</p>';
+        return;
+      }
+      box.innerHTML = items.map(p => {
+        const title = p.customDisplayName || p.displayName || p.username;
+        const avatar = p.customAvatarUrl || p.avatarUrl || '';
+        return `
+          <div class="mini-card">
+            ${avatar ? `<img src="${esc(avatar)}" alt="${esc(title)}" />` : `<div class="mini-card" style="width:54px;height:54px;padding:0;"></div>`}
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;color:#fff;">${esc(title)}</div>
+              <div style="font-size:12px;color:#94a3b8;">@${esc(p.username)} • ID ${esc(p.robloxId)}</div>
+              <button type="button" class="ghost" style="margin-top:6px;padding:4px 8px;font-size:12px;" onclick="rememberAndLoadProfile('${esc(p.robloxId)}')">Open</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function syncProfileUI() {
+      const current = loadCurrentProfile();
+      const banner = document.getElementById('rememberedBanner');
+      if (current) {
+        const name = current.customDisplayName || current.displayName || current.username;
+        banner.innerHTML = `<div class="toast" style="background:#0f172a;border:1px solid var(--border);margin-bottom:10px;">
+          Remembered: <strong>${esc(name)}</strong> (@${esc(current.username)}${current.robloxId ? ` • ID ${esc(current.robloxId)}` : ''})
+        </div>`;
+        if (!document.getElementById('rbxUserInput').value && current.username) {
+          document.getElementById('rbxUserInput').value = current.username;
+        }
+        document.getElementById('profUsername').value = current.username || '';
+        document.getElementById('profDisplayName').value = current.customDisplayName || current.displayName || '';
+        document.getElementById('profBio').value = current.customBio || current.bio || '';
+        document.getElementById('profAvatarUrl').value = current.customAvatarUrl || current.avatarUrl || '';
+      } else {
+        banner.innerHTML = '';
+      }
+      renderDirectory(document.getElementById('profileSearchInput').value);
     }
 
     function toast(el, msg, type = 'info') {
@@ -391,6 +604,7 @@
       fill('serverRules', rules.serverRules);
       fill('communityRules', rules.communityRules);
       fill('websiteRules', rules.websiteRules);
+      syncProfileUI();
     })();
 
     const params = new URLSearchParams(location.search);
@@ -400,12 +614,18 @@
     }
 
     document.getElementById('lookupBtn').addEventListener('click', async () => {
-      const id = document.getElementById('lookupId').value.trim();
+      const q = document.getElementById('lookupQuery').value.trim();
       const out = document.getElementById('lookupResult');
-      if (!id) return (out.textContent = 'Enter a Roblox ID first.');
+      const card = document.getElementById('lookupCard');
+      if (!q) return (out.textContent = 'Enter a Roblox username or ID first.');
+      out.textContent = 'Looking up Roblox profile...';
       try {
-        out.textContent = JSON.stringify(await api(`/api/roblox/user/${encodeURIComponent(id)}`), null, 2);
+        const profile = await lookupRobloxProfile(q);
+        renderProfileCard(card, profile);
+        out.textContent = JSON.stringify(profile, null, 2);
+        renderDirectory(document.getElementById('profileSearchInput').value);
       } catch (e) {
+        card.innerHTML = '';
         out.textContent = `Error: ${e.message}`;
       }
     });
@@ -413,19 +633,88 @@
     document.getElementById('verifyForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const box = document.getElementById('verifyStatus');
+      const username = document.getElementById('rbxUserInput').value.trim();
       try {
+        let profile = null;
+        try { profile = await lookupRobloxProfile(username); } catch {}
+        const remembered = loadCurrentProfile();
+        const robloxId = profile?.robloxId || (remembered?.username?.toLowerCase() === username.toLowerCase() ? remembered.robloxId : '');
+
         const res = await api('/api/verify/complete', {
           method: 'POST',
           body: {
             token: document.getElementById('tokenInput').value.trim(),
-            robloxId: document.getElementById('rbxIdInput').value.trim(),
-            robloxUsername: document.getElementById('rbxUserInput').value.trim()
+            robloxId,
+            robloxUsername: profile?.username || username
           }
         });
-        toast(box, `Verified as ${res.user.robloxUsername} (${res.user.rank}).`, 'ok');
+        saveCurrentProfile({
+          ...(profile || remembered || {}),
+          robloxId: res.user?.robloxId || robloxId,
+          username: res.user?.robloxUsername || profile?.username || username
+        });
+        syncProfileUI();
+        toast(box, `Verified as ${res.user.robloxUsername} (${res.user.rank}). Profile remembered.`, 'ok');
       } catch (err) {
         toast(box, err.message, 'err');
       }
+    });
+
+    document.getElementById('profAvatarFile').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('profAvatarUrl').value = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('fetchRobloxForProfileBtn').addEventListener('click', async () => {
+      const box = document.getElementById('profileStatus');
+      const q = document.getElementById('profUsername').value.trim();
+      try {
+        const p = await lookupRobloxProfile(q);
+        document.getElementById('profUsername').value = p.username;
+        document.getElementById('profDisplayName').value = p.displayName;
+        document.getElementById('profBio').value = p.bio;
+        document.getElementById('profAvatarUrl').value = p.avatarUrl;
+        saveCurrentProfile(p);
+        syncProfileUI();
+        toast(box, `Pulled Roblox data for @${p.username}.`, 'ok');
+      } catch (err) {
+        toast(box, err.message, 'err');
+      }
+    });
+
+    document.getElementById('profileEditorForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const box = document.getElementById('profileStatus');
+      const existing = loadCurrentProfile() || {};
+      const updated = {
+        ...existing,
+        username: document.getElementById('profUsername').value.trim() || existing.username || 'Member',
+        customDisplayName: document.getElementById('profDisplayName').value.trim(),
+        customBio: document.getElementById('profBio').value.trim(),
+        customAvatarUrl: document.getElementById('profAvatarUrl').value.trim()
+      };
+      saveCurrentProfile(updated);
+      syncProfileUI();
+      toast(box, 'Saved your portal profile to localStorage.', 'ok');
+    });
+
+    document.getElementById('profileSearchBtn').addEventListener('click', async () => {
+      const q = document.getElementById('profileSearchInput').value.trim();
+      renderDirectory(q);
+      if (q) {
+        try {
+          await lookupRobloxProfile(q);
+          renderDirectory(q);
+        } catch {}
+      }
+    });
+    document.getElementById('profileSearchInput').addEventListener('input', (e) => {
+      renderDirectory(e.target.value);
     });
 
     document.getElementById('syncBtn').addEventListener('click', async () => {
