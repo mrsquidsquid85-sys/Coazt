@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CoaztGuard Academy — Management Portal</title>
+  <style>
+    :root{
+      --bg:#0b1120;--panel:#111827;--panel-2:#090d16;--nav:#071936;--subnav:#0b244c;
+      --border:#1e293b;--input-border:#334155;--text:#e2e8f0;--muted:#94a3b8;
+      --accent:#2563eb;--accent-soft:#60a5fa;--ok:#15803d;--warn:#d97706;--err:#dc2626;
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);}
+    header{background:var(--nav);border-bottom:1px solid rgba(255,255,255,.12);padding:14px 20px;position:sticky;top:0;z-index:20;}
+    .nav-inner,.session-inner,.wrap{max-width:1140px;margin:0 auto;}
+    .nav-inner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
+    .brand{display:flex;align-items:center;gap:10px;}
+    .brand-title{font-weight:700;color:#fff;letter-spacing:.3px;}
+    .brand-sub{font-size:12px;color:#93c5fd;}
+    nav{display:flex;flex-wrap:wrap;gap:8px;}
+    .tab-btn{border:0;padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;background:rgba(255,255,255,.08);color:var(--text);}
+    .tab-btn.active{background:var(--accent-soft);color:var(--nav);}
+    .session-bar{background:var(--subnav);border-bottom:1px solid rgba(255,255,255,.08);padding:10px 20px;}
+    .session-inner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:13px;color:#cbd5e1;}
+    .session-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+    .session-controls input{width:190px;padding:6px 9px;border-radius:6px;border:1px solid var(--input-border);background:#0f172a;color:#fff;font-size:13px;}
+    .badge{padding:4px 10px;border-radius:999px;background:#1e293b;color:var(--muted);font-size:12px;}
+    .wrap{padding:24px 20px 48px;}
+    .view{display:none;}
+    .view.active{display:block;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-bottom:20px;}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px;}
+    h1,h2,h3{margin:0 0 10px;color:#fff;}
+    p{color:var(--muted);line-height:1.55;margin:0 0 12px;}
+    label{display:block;font-size:13px;color:#cbd5e1;margin:11px 0 5px;}
+    input,select,textarea,button{font-size:14px;border-radius:8px;}
+    input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--input-border);background:#0f172a;color:#fff;}
+    button{border:0;padding:10px 14px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;}
+    button.secondary{background:#334155;}
+    button.ghost{background:transparent;border:1px solid #475569;color:#cbd5e1;}
+    button.warn{background:var(--warn);}
+    button.danger{background:var(--err);}
+    button.teal{background:#0f766e;}
+    .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+    .row > *{flex:1;min-width:160px;}
+    ul{margin:8px 0 0;padding-left:18px;color:#cbd5e1;line-height:1.6;}
+    .pill{display:inline-block;padding:4px 9px;margin:4px 5px 0 0;border-radius:999px;background:#1e293b;color:#93c5fd;font-size:12px;}
+    pre{background:var(--panel-2);padding:13px;border-radius:10px;overflow:auto;font-size:12px;color:#a5f3fc;max-height:420px;margin:12px 0 0;}
+    .toast{padding:11px 14px;border-radius:10px;color:#fff;font-size:14px;margin-top:12px;}
+    code{background:rgba(255,255,255,.08);padding:2px 5px;border-radius:5px;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <span style="font-size:20px;">⚓</span>
+        <div>
+          <div class="brand-title">CoaztGuard Academy</div>
+          <div class="brand-sub">Single-File Portal • Zero-Slash Backend</div>
+        </div>
+      </div>
+      <nav id="tabNav">
+        <button class="tab-btn active" data-tab="home" type="button">Portal & Rules</button>
+        <button class="tab-btn" data-tab="verify" type="button">Verify & Sync</button>
+        <button class="tab-btn" data-tab="dashboard" type="button">Command & Logs</button>
+        <button class="tab-btn" data-tab="tickets" type="button">Tickets</button>
+        <button class="tab-btn" data-tab="dm" type="button">Admin DMs</button>
+        <button class="tab-btn" data-tab="events" type="button">Roblox Hooks</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="session-bar">
+    <div class="session-inner">
+      <div class="session-controls">
+        <span>Staff Session:</span>
+        <input id="actorInput" type="text" placeholder="Your Rank / Name" />
+        <input id="keyInput" type="password" placeholder="API Admin Key (session only)" />
+        <button id="saveSessionBtn" type="button" style="padding:6px 11px;">Save</button>
+        <button id="clearSessionBtn" type="button" class="ghost" style="padding:6px 10px;">Clear</button>
+      </div>
+      <span id="apiBadge" class="badge">Checking API...</span>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <!-- PORTAL & RULES -->
+    <section id="view-home" class="view active">
+      <div class="card">
+        <h1>⚓ CoaztGuard Academy Management Portal</h1>
+        <p>Promotions, demotions, discipline, ticket replies, Admin Command+ DMs, and rules run through this portal and sync automatically with Discord.</p>
+        <div id="dividerPills"></div>
+      </div>
+
+      <div class="card">
+        <h2>Roblox Personnel Lookup</h2>
+        <div class="row" style="align-items:center;">
+          <input id="lookupId" type="text" placeholder="Enter Roblox User ID (defaults to [LC] Seaman Recruit if unlinked)" />
+          <button id="lookupBtn" type="button" style="flex:0 0 auto;">Lookup Profile</button>
+        </div>
+        <pre id="lookupResult">No lookup performed yet.</pre>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Server Rules</h3>
+          <ul id="serverRules"></ul>
+        </div>
+        <div class="card">
+          <h3>Community Rules</h3>
+          <ul id="communityRules"></ul>
+        </div>
+        <div class="card">
+          <h3>Website Rules</h3>
+          <ul id="websiteRules"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFY & SYNC -->
+    <section id="view-verify" class="view">
+      <div class="card">
+        <h1>🔗 Account Verification</h1>
+        <p>Complete verification using the single-use token from Discord (supports <code>?token=...</code> in the URL). The bot assigns your rank role, nickname, and all five <code>|| ... ||</code> divider roles.</p>
+        <form id="verifyForm">
+          <label>Verification Token</label>
+          <input id="tokenInput" type="text" required placeholder="Auto-filled from ?token=..." />
+          <label>Roblox User ID</label>
+          <input id="rbxIdInput" type="text" required placeholder="e.g. 123456789" />
+          <label>Roblox Username</label>
+          <input id="rbxUserInput" type="text" required placeholder="Exact Roblox username" />
+          <button type="submit">Verify & Sync Discord</button>
+        </form>
+        <div id="verifyStatus"></div>
+      </div>
+
+      <div class="card">
+        <h2>🔄 Update Roles & Nickname</h2>
+        <p>Trigger a manual re-sync for a Discord user ID (requires Staff Session key).</p>
+        <label>Discord User ID</label>
+        <input id="syncDiscordId" type="text" placeholder="e.g. 123456789012345678" />
+        <button id="syncBtn" class="secondary" type="button">Sync Roles, Nickname & Dividers</button>
+        <div id="syncStatus"></div>
+      </div>
+    </section>
+
+    <!-- COMMAND & LOGS -->
+    <section id="view-dashboard" class="view">
+      <div class="grid">
+        <div class="card">
+          <h2>Promote / Demote</h2>
+          <form id="rankForm">
+            <label>Target Discord User ID</label>
+            <input id="rankDiscordId" type="text" required />
+            <label>Action</label>
+            <select id="rankAction">
+              <option value="promote">Promote (+1 Rank)</option>
+              <option value="demote">Demote (-1 Rank)</option>
+            </select>
+            <label>Reason (Required)</label>
+            <input id="rankReason" type="text" required placeholder="Audit reason for mod log" />
+            <button type="submit">Execute Rank Change</button>
+          </form>
+          <div id="rankStatus"></div>
+        </div>
+
+        <div class="card">
+          <h2>Mute / Timeout Discipline</h2>
+          <form id="muteForm">
+            <label>Target Discord User ID</label>
+            <input id="muteDiscordId" type="text" required />
+            <label>Duration (Minutes)</label>
+            <input id="muteDuration" type="number" min="1" value="10" required />
+            <label>Reason (Required)</label>
+            <input id="muteReason" type="text" required placeholder="Discipline reason" />
+            <button type="submit" class="warn">Apply Timeout</button>
+          </form>
+          <div id="muteStatus"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <h2 style="margin:0;">Website Mod Logs Feed (<code>/api/logs/mod</code>)</h2>
+          <button id="refreshLogsBtn" type="button">Refresh Logs</button>
+        </div>
+        <pre id="modLogsBox">Loading...</pre>
+      </div>
+    </section>
+
+    <!-- TICKETS -->
+    <section id="view-tickets" class="view">
+      <div class="card">
+        <h1>🎫 Ticket Support Handler ([TSA] & Command)</h1>
+        <p>Replies save to the ticket thread and send via <strong>Discord DMs</strong>. Closing requires a reason and uploads <code>transcript-&lt;id&gt;.txt</code> to Ticket Logs.</p>
+        <label>Ticket ID</label>
+        <input id="ticketId" type="text" placeholder="e.g. CGA-4821" />
+        <div class="row">
+          <button id="claimBtn" class="teal" type="button">Claim Ticket</button>
+        </div>
+        <label>Reply Message (Website → Discord DM)</label>
+        <textarea id="replyMsg" rows="3" placeholder="Type your response to the user..."></textarea>
+        <div class="row">
+          <button id="sendReplyBtn" type="button">Send Reply</button>
+        </div>
+        <label>Close Reason (Required to Close)</label>
+        <input id="closeReason" type="text" placeholder="e.g. Resolved and verified" />
+        <div class="row">
+          <button id="closeBtn" class="danger" type="button">Close Ticket & Upload Transcript</button>
+        </div>
+        <div id="ticketStatus"></div>
+        <pre id="ticketOutput">Waiting for action...</pre>
+      </div>
+    </section>
+
+    <!-- ADMIN DMS -->
+    <section id="view-dm" class="view">
+      <div class="card">
+        <h1>📩 Administration Command+ DMs</h1>
+        <p>Send direct embed DMs to members from the portal or block/close their DM thread.</p>
+        <label>Target Discord User ID</label>
+        <input id="dmDiscordId" type="text" placeholder="e.g. 123456789012345678" />
+        <label>Message</label>
+        <textarea id="dmMessage" rows="4" placeholder="Official message from Administration Command..."></textarea>
+        <div class="row">
+          <button id="sendDmBtn" type="button">Send Embed DM</button>
+          <button id="blockDmBtn" class="danger" type="button">Block / Close Thread</button>
+        </div>
+        <div id="dmStatus"></div>
+      </div>
+    </section>
+
+    <!-- ROBLOX HOOKS -->
+    <section id="view-events" class="view">
+      <div class="grid">
+        <div class="card">
+          <h2>🎓 Auto-Pass Training Hook</h2>
+          <p>Steps attendees up 1 rank (capped at <code>[HC] Captain</code>) and posts to Event Logs.</p>
+          <form id="trainingForm">
+            <label>Training Name</label>
+            <input id="tName" value="CGPC Training" required />
+            <label>Instructor Roblox ID</label>
+            <input id="tHost" required />
+            <label>Attendee Roblox IDs (comma-separated)</label>
+            <input id="tIds" placeholder="111111, 222222" required />
+            <label>Notes</label>
+            <input id="tNotes" value="Auto-Pass Training" />
+            <button type="submit">Send Training Hook</button>
+          </form>
+          <div id="tStatus"></div>
+        </div>
+
+        <div class="card">
+          <h2>🎯 Tryout Hook</h2>
+          <p>Records division, host, passed IDs, assets, and notes to Event Logs.</p>
+          <form id="tryoutForm">
+            <label>Tryout Name</label>
+            <input id="oName" value="Division Tryout" required />
+            <label>Division</label>
+            <input id="oDiv" value="CGPC" required />
+            <label>Host Roblox ID</label>
+            <input id="oHost" required />
+            <label>Passed Roblox IDs (comma-separated)</label>
+            <input id="oIds" placeholder="333333, 444444" required />
+            <label>Assets (comma-separated, optional)</label>
+            <input id="oAssets" placeholder="Patrol Boat, Radio" />
+            <label>Notes</label>
+            <input id="oNotes" value="None" />
+            <button type="submit" class="teal">Send Tryout Hook</button>
+          </form>
+          <div id="oStatus"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = 'https://rochesswispuno.wispbyte.app';
+    const KEY_STORAGE = 'cga_admin_key';
+    const ACTOR_STORAGE = 'cga_actor_name';
+
+    const DIVIDER_ROLES = [
+      '|| DEPARTMENT(S) ||',
+      '|| DIVISION(S) ||',
+      '|| CUSTOM ROLE(S) ||',
+      '|| OTHERS ||',
+      '|| RANK ||'
+    ];
+
+    const FALLBACK_RULES = {
+      serverRules: [
+        'Follow Discord Terms of Service and Community Guidelines at all times.',
+        'Keep comms respectful; zero slurs, harassment, doxxing, or raid coordination.',
+        'Respect chain of command across [LC], [MO], [HC], [AC], [CC], and [OC].',
+        'Do not ping command or moderation staff unnecessarily.'
+      ],
+      communityRules: [
+        'Use accurate Roblox identities during verification and event participation.',
+        'Follow host instructions during CGPC trainings, patrols, and tryouts.',
+        'Divisional assets, uniforms, and scripts remain property of CoaztGuard Academy.',
+        'Report exploits or staff misconduct through the Ticket Portal rather than public chat.'
+      ],
+      websiteRules: [
+        'Never share magic verification links or portal session tokens.',
+        'Promotions, demotions, mutes, and DMs are audited with required reasons.',
+        'Only Administration Command and higher may initiate direct portal DMs or block DM threads.',
+        'Abusing portal controls results in immediate revocation and disciplinary action.'
+      ]
+    };
+
+    const esc = (s) => String(s ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const getKey = () => sessionStorage.getItem(KEY_STORAGE) || '';
+    const getActor = () => sessionStorage.getItem(ACTOR_STORAGE) || 'Administration Command';
+
+    async function api(endpoint, { method = 'GET', body = null, requiresAdmin = false } = {}) {
+      const headers = { 'Content-Type': 'application/json' };
+      if (requiresAdmin) {
+        const k = getKey();
+        if (!k) throw new Error('Enter your API Admin Key in the Staff Session bar first.');
+        headers['x-admin-key'] = k;
+      }
+      const res = await fetch(`${API_BASE}${endpoint}`, {
+        method,
+        headers,
+        body: body ? JSON.stringify(body) : null
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function toast(el, msg, type = 'info') {
+      const bg = { info: '#1d4ed8', ok: '#15803d', warn: '#b45309', err: '#b91c1c' }[type] || '#1d4ed8';
+      el.innerHTML = `<div class="toast" style="background:${bg};">${esc(msg)}</div>`;
+    }
+
+    function setTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${tab}`));
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    });
+
+    const actorInput = document.getElementById('actorInput');
+    const keyInput = document.getElementById('keyInput');
+    actorInput.value = getActor();
+    keyInput.value = getKey();
+
+    document.getElementById('saveSessionBtn').addEventListener('click', () => {
+      sessionStorage.setItem(ACTOR_STORAGE, actorInput.value.trim() || 'Administration Command');
+      if (keyInput.value.trim()) sessionStorage.setItem(KEY_STORAGE, keyInput.value.trim());
+      else sessionStorage.removeItem(KEY_STORAGE);
+      alert('Session saved for this tab.');
+    });
+
+    document.getElementById('clearSessionBtn').addEventListener('click', () => {
+      sessionStorage.removeItem(ACTOR_STORAGE);
+      sessionStorage.removeItem(KEY_STORAGE);
+      actorInput.value = '';
+      keyInput.value = '';
+      alert('Session cleared.');
+    });
+
+    document.getElementById('dividerPills').innerHTML =
+      DIVIDER_ROLES.map(r => `<span class="pill">${esc(r)}</span>`).join('');
+
+    (async () => {
+      const badge = document.getElementById('apiBadge');
+      try {
+        const h = await api('/api/health');
+        badge.textContent = `API Online • ${h.slashCommands ?? 0} slash cmds`;
+        badge.style.background = '#052e16';
+        badge.style.color = '#86efac';
+      } catch {
+        badge.textContent = 'API Offline / Unreachable';
+        badge.style.background = '#450a0a';
+        badge.style.color = '#fca5a5';
+      }
+
+      let rules = FALLBACK_RULES;
+      try { rules = await api('/api/portal/rules'); } catch {}
+      const fill = (id, arr) => {
+        document.getElementById(id).innerHTML = (arr || []).map(x => `<li>${esc(x)}</li>`).join('');
+      };
+      fill('serverRules', rules.serverRules);
+      fill('communityRules', rules.communityRules);
+      fill('websiteRules', rules.websiteRules);
+    })();
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('token')) {
+      document.getElementById('tokenInput').value = params.get('token');
+      setTab('verify');
+    }
+
+    document.getElementById('lookupBtn').addEventListener('click', async () => {
+      const id = document.getElementById('lookupId').value.trim();
+      const out = document.getElementById('lookupResult');
+      if (!id) return (out.textContent = 'Enter a Roblox ID first.');
+      try {
+        out.textContent = JSON.stringify(await api(`/api/roblox/user/${encodeURIComponent(id)}`), null, 2);
+      } catch (e) {
+        out.textContent = `Error: ${e.message}`;
+      }
+    });
+
+    document.getElementById('verifyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const box = document.getElementById('verifyStatus');
+      try {
+        const res = await api('/api/verify/complete', {
+          method: 'POST',
+          body: {
+            token: document.getElementById('tokenInput').value.trim(),
+            robloxId: document.getElementById('rbxIdInput').value.trim(),
+            robloxUsername: document.getElementById('rbxUserInput').value.trim()
+          }
+        });
+        toast(box, `Verified as ${res.user.robloxUsername} (${res.user.rank}).`, 'ok');
+      } catch (err) {
+        toast(box, err.message, 'err');
+      }
+    });
+
+    document.getElementById('syncBtn').addEventListener('click', async () => {
+      const box = document.getElementById('syncStatus');
+      const id = document.getElementById('syncDiscordId').value.trim();
+      if (!id) return toast(box, 'Enter a Discord User ID.', 'warn');
+      try {
+        const res = await api(`/api/sync/${encodeURIComponent(id)}`, { method: 'POST', requiresAdmin: true });
+        toast(box, `Synced ${res.user.robloxUsername} (${res.user.rank}).`, 'ok');
+      } catch (err) {
+        toast(box, err.message, 'err');
+      }
+    });
+
+    async function loadLogs() {
+      const box = document.getElementById('modLogsBox');
+      try {
+        box.textContent = JSON.stringify(await api('/api/logs/mod'), null, 2);
+      } catch (err) {
+        box.textContent = `Error: ${err.message}`;
+      }
+    }
+    document.getElementById('refreshLogsBtn').addEventListener('click', loadLogs);
+    loadLogs();
+
+    document.getElementById('rankForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('rankStatus');
+      try {
+        const res = await api('/api/rank/change', {
+          method: 'POST',
+          requiresAdmin: true,
+          body: {
+            discordId: document.getElementById('rankDiscordId').value.trim(),
+            action: document.getElementById('rankAction').value,
+            reason: document.getElementById('rankReason').value.trim(),
+            actorName: getActor()
+          }
+        });
+        toast(status, `${res.entry.oldRank} → ${res.entry.newRank}`, 'ok');
+        loadLogs();
+      } catch (err) {
+        toast(status, err.message, 'err');
+      }
+    });
+
+    document.getElementById('muteForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('muteStatus');
+      try {
+        const res = await api('/api/discipline/mute', {
+          method: 'POST',
+          requiresAdmin: true,
+          body: {
+            discordId: document.getElementById('muteDiscordId').value.trim(),
+            durationMinutes: Number(document.getElementById('muteDuration').value),
+            reason: document.getElementById('muteReason').value.trim(),
+            actorName: getActor()
+          }
+        });
+        toast(status, `Muted for ${res.record.durationMinutes} min.`, 'ok');
+        loadLogs();
+      } catch (err) {
+        toast(status, err.message, 'err');
+      }
+    });
+
+    const getTicketId = () => {
+      const v = document.getElementById('ticketId').value.trim();
+      if (!v) throw new Error('Enter a Ticket ID first.');
+      return encodeURIComponent(v);
+    };
+
+    document.getElementById('claimBtn').addEventListener('click', async () => {
+      const st = document.getElementById('ticketStatus');
+      const out = document.getElementById('ticketOutput');
+      try {
+        const res = await api(`/api/tickets/${getTicketId()}/claim`, {
+          method: 'POST', requiresAdmin: true, body: { claimedBy: getActor() }
+        });
+        toast(st, `Claimed ${res.ticket.id}.`, 'ok');
+        out.textContent = JSON.stringify(res.ticket, null, 2);
+      } catch (err) { toast(st, err.message, 'err'); }
+    });
+
+    document.getElementById('sendReplyBtn').addEventListener('click', async () => {
+      const st = document.getElementById('ticketStatus');
+      const out = document.getElementById('ticketOutput');
+      try {
+        const message = document.getElementById('replyMsg').value.trim();
+        if (!message) throw new Error('Enter a reply message.');
+        const res = await api(`/api/tickets/${getTicketId()}/message`, {
+          method: 'POST', requiresAdmin: true, body: { sender: getActor(), message }
+        });
+        document.getElementById('replyMsg').value = '';
+        toast(st, 'Reply sent to Discord DM.', 'ok');
+        out.textContent = JSON.stringify(res.ticket, null, 2);
+      } catch (err) { toast(st, err.message, 'err'); }
+    });
+
+    document.getElementById('closeBtn').addEventListener('click', async () => {
+      const st = document.getElementById('ticketStatus');
+      const out = document.getElementById('ticketOutput');
+      try {
+        const reason = document.getElementById('closeReason').value.trim();
+        if (!reason) throw new Error('Close reason is required.');
+        const res = await api(`/api/tickets/${getTicketId()}/close`, {
+          method: 'POST', requiresAdmin: true, body: { closedBy: getActor(), reason }
+        });
+        toast(st, `Closed ${res.ticket.id} and uploaded transcript.`, 'ok');
+        out.textContent = JSON.stringify(res.ticket, null, 2);
+      } catch (err) { toast(st, err.message, 'err'); }
+    });
+
+    document.getElementById('sendDmBtn').addEventListener('click', async () => {
+      const st = document.getElementById('dmStatus');
+      const discordId = document.getElementById('dmDiscordId').value.trim();
+      const message = document.getElementById('dmMessage').value.trim();
+      if (!discordId || !message) return toast(st, 'Discord ID and message are required.', 'warn');
+      try {
+        await api(`/api/dm/${encodeURIComponent(discordId)}/send`, {
+          method: 'POST', requiresAdmin: true, body: { senderName: getActor(), message }
+        });
+        document.getElementById('dmMessage').value = '';
+        toast(st, 'DM delivered.', 'ok');
+      } catch (err) { toast(st, err.message, 'err'); }
+    });
+
+    document.getElementById('blockDmBtn').addEventListener('click', async () => {
+      const st = document.getElementById('dmStatus');
+      const discordId = document.getElementById('dmDiscordId').value.trim();
+      if (!discordId) return toast(st, 'Discord ID is required.', 'warn');
+      try {
+        await api(`/api/dm/${encodeURIComponent(discordId)}/block`, { method: 'POST', requiresAdmin: true });
+        toast(st, 'DM thread blocked/closed.', 'warn');
+      } catch (err) { toast(st, err.message, 'err'); }
+    });
+
+    const splitIds = (v) => v.split(',').map(s => s.trim()).filter(Boolean);
+
+    document.getElementById('trainingForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const st = document.getElementById('tStatus');
+      try {
+        const res = await api('/api/roblox/training/complete', {
+          method: 'POST',
+          body: {
+            trainingName: document.getElementById('tName').value.trim(),
+            instructorId: document.getElementById('tHost').value.trim(),
+            attendeeIds: splitIds(document.getElementById('tIds').value),
+            notes: document.getElementById('tNotes').value.trim()
+          }
+        });
+        toast(st, `Logged training for ${res.logged} attendee(s).`, 'ok');
+      } catch (err) { toast(st, err.message, 'err'); }
+    });
+
+    document.getElementById('tryoutForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const st = document.getElementById('oStatus');
+      try {
+        const res = await api('/api/roblox/tryout/complete', {
+          method: 'POST',
+          body: {
+            tryoutName: document.getElementById('oName').value.trim(),
+            division: document.getElementById('oDiv').value.trim(),
+            hostId: document.getElementById('oHost').value.trim(),
+            passedIds: splitIds(document.getElementById('oIds').value),
+            assets: splitIds(document.getElementById('oAssets').value),
+            notes: document.getElementById('oNotes').value.trim()
+          }
+        });
+        toast(st, `Logged tryout for ${res.passed} user(s).`, 'ok');
+      } catch (err) { toast(st, err.message, 'err'); }
+    });
+  </script>
+</body>
+</html>
