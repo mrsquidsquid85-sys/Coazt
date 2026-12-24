@@ -95,7 +95,7 @@
     -webkit-mask:radial-gradient(circle at center, transparent 42%, #000 44%);
     filter:drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 60%, transparent))}
   .brand small{display:block;font-weight:500;color:var(--mute);font-size:11px;letter-spacing:1.2px;margin-top:2px}
-  .who{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px}
+  .who{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .status-pill{margin-left:auto;font-size:12px;padding:6px 12px;border-radius:999px;
     background:color-mix(in srgb, var(--surface-2) 88%, transparent);border:1px solid var(--line);
     color:var(--mute);display:flex;align-items:center;gap:8px}
@@ -131,6 +131,7 @@
   .grid{display:grid;gap:18px}
   .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
   .grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .grid.cols-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
   .card{background:linear-gradient(180deg, color-mix(in srgb, var(--surface) 96%, #fff 4%), var(--surface));
     border:1px solid var(--line);border-radius:var(--radius);padding:20px;
     box-shadow:var(--shadow-sm);position:relative}
@@ -153,6 +154,7 @@
   .btn.ghost:hover{background:color-mix(in srgb, var(--surface-2) 70%, transparent);
     border-color:var(--accent)}
   .btn.danger{background:linear-gradient(180deg,#f07878,var(--err));color:#fff}
+  .btn.warn{background:linear-gradient(180deg,#f5c475,var(--warn));color:#2a1a00}
   .btn.ok{background:linear-gradient(180deg,#5fd39a,var(--ok));color:#052012}
   .btn.small{padding:7px 12px;font-size:12px}
   .btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -175,6 +177,8 @@
     border-color:color-mix(in srgb, var(--warn) 45%, transparent)}
   .badge.err{background:color-mix(in srgb, var(--err) 22%, transparent);color:var(--err);
     border-color:color-mix(in srgb, var(--err) 45%, transparent)}
+  .badge.div{background:color-mix(in srgb, var(--accent) 18%, transparent);color:var(--accent-2);
+    border-color:color-mix(in srgb, var(--accent) 45%, transparent)}
 
   table{width:100%;border-collapse:collapse;font-size:13px}
   th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
@@ -193,12 +197,13 @@
   .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13px}
   .kv dt{color:var(--mute)} .kv dd{margin:0;color:var(--ink);font-family:var(--mono);font-size:12px}
 
-  .log-list{max-height:380px;overflow:auto;font-family:var(--mono);font-size:12px;
+  .log-list{max-height:480px;overflow:auto;font-family:var(--mono);font-size:12px;
     border:1px solid var(--line);border-radius:var(--radius-sm);
     background:color-mix(in srgb, var(--bg-2) 70%, transparent)}
-  .log-list div{padding:8px 12px;border-bottom:1px solid var(--line)}
-  .log-list div:last-child{border-bottom:none}
+  .log-list div.lrow{padding:9px 12px;border-bottom:1px solid var(--line);line-height:1.55}
+  .log-list div.lrow:last-child{border-bottom:none}
   .log-list .ts{color:var(--dim)}
+  .log-list strong{color:var(--accent-2)}
 
   .pill-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
   .pill{font-size:11px;padding:5px 11px;border-radius:999px;
@@ -225,7 +230,7 @@
     background:var(--surface-2);object-fit:cover;display:none;margin-bottom:12px;
     box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent)}
 
-  .thread{max-height:360px;overflow:auto;border:1px solid var(--line);
+  .thread{max-height:420px;overflow:auto;border:1px solid var(--line);
     border-radius:var(--radius-sm);padding:14px;
     background:color-mix(in srgb, var(--bg-2) 70%, transparent)}
   .thread .msg{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -361,7 +366,8 @@
   body[data-layout="compact"] nav.tabs{padding:0 8px}
   body[data-layout="compact"] nav.tabs button{padding:11px 10px;font-size:12px}
   body[data-layout="compact"] .grid.cols-2,
-  body[data-layout="compact"] .grid.cols-3{grid-template-columns:1fr}
+  body[data-layout="compact"] .grid.cols-3,
+  body[data-layout="compact"] .grid.cols-4{grid-template-columns:1fr}
   body[data-layout="compact"] h1{font-size:22px}
 
   body[data-layout="split"] .shell{display:grid;grid-template-columns:280px 1fr;
@@ -449,7 +455,7 @@
 
 <nav class="tabs" id="navTabs">
   <button type="button" data-view="home" class="active">Portal &amp; Rules</button>
-  <button type="button" data-view="divisions">Divisions 1 &amp; 2</button>
+  <button type="button" data-view="divisions">Divisions</button>
   <button type="button" data-view="verify">Verify &amp; Sync</button>
   <button type="button" data-view="profiles">Profiles</button>
   <button type="button" data-view="studio" class="hidden">Handbook Studio</button>
@@ -464,6 +470,7 @@
 
 <div id="diagBanner" class="diag hidden"></div>
 
+<!-- ============ HOME ============ -->
 <section class="view active" id="view-home">
   <div class="card hero">
     <h1>Welcome to CoaztGuard Academy</h1>
@@ -491,41 +498,66 @@
       <div id="rulesWebsite" class="muted">Loading…</div>
     </div>
     <div class="card">
-      <h2>Leadership</h2>
+      <h2>Leadership &amp; Divisions</h2>
       <dl class="kv">
         <dt>Owner</dt><dd>Unbreakilo — Community Owner &amp; Game Dev Lead</dd>
         <dt>Roblox Lead</dt><dd>Dark — Lead Roblox Studio Developer</dd>
         <dt>Fleet</dt><dd>Maryna Coazt</dd>
-        <dt>Framework</dt><dd>CoastGuard Patrol Command (CGPC)</dd>
         <dt>Guild ID</dt><dd>1471794985857847382</dd>
       </dl>
+      <div class="pill-row" style="margin-top:12px">
+        <span class="pill">TIC</span>
+        <span class="pill">TBC</span>
+        <span class="pill">PSC</span>
+        <span class="pill">MDC</span>
+        <span class="pill">CGPC</span>
+        <span class="pill">SSU</span>
+      </div>
+      <div class="muted" style="margin-top:10px;font-size:11px;line-height:1.7">
+        Trainers &amp; Instructors Command · Technicalities &amp; Building Command ·
+        Patrol &amp; Safety Command · Moderation &amp; Discipline Command ·
+        CoaztGuard Patrol Command · Security &amp; Surveillance Unit
+      </div>
     </div>
   </div>
 </section>
 
+<!-- ============ DIVISIONS ============ -->
 <section class="view" id="view-divisions">
   <h1>Divisions</h1>
   <div class="tabs-inline" id="divTabs">
-    <button type="button" data-div="all" class="active">All</button>
-    <button type="button" data-div="1">Division 1</button>
-    <button type="button" data-div="2">Division 2</button>
+    <button type="button" data-div="all" class="active">All visible</button>
+    <button type="button" data-div="tic">TIC</button>
+    <button type="button" data-div="tbc">TBC</button>
+    <button type="button" data-div="psc">PSC</button>
+    <button type="button" data-div="mdc">MDC</button>
+    <button type="button" data-div="cgpc">CGPC</button>
+    <button type="button" data-div="ssu">SSU</button>
   </div>
   <div id="divContent" class="grid cols-2"></div>
 
   <div class="card" style="margin-top:20px" id="publishCard">
     <h2>Publish Division Content</h2>
     <div class="deny hidden" id="publishDeny">🔒 Admin Command+ rank required. Your rank is checked by the server on every publish.</div>
-    <p class="muted">Announcements and Admin Command+ events are division-scoped.</p>
+    <p class="muted">Announcements and Admin Command+ events. Choose <strong>Global</strong> for everyone, or pick a specific division — scoped items only show to members holding that division role (Chief Command+ see everything).</p>
     <div class="tabs-inline" id="pubTabs">
       <button type="button" data-pub="announcement" class="active">Announcement</button>
       <button type="button" data-pub="event">Admin Command+ Event</button>
     </div>
     <div id="pubAnnouncement">
       <label>Title</label>
-      <input id="anTitle" placeholder="e.g. Division 1 Patrol Roster Update" />
+      <input id="anTitle" placeholder="e.g. TIC Training Schedule Update" />
       <div class="row" style="margin-top:12px">
-        <div><label>Division</label>
-          <select id="anDiv"><option value="all">Academy-Wide</option><option value="1">Division 1</option><option value="2">Division 2</option></select>
+        <div><label>Scope</label>
+          <select id="anDiv">
+            <option value="global">🌐 Global (all members)</option>
+            <option value="tic">TIC — Trainers &amp; Instructors Command</option>
+            <option value="tbc">TBC — Technicalities &amp; Building Command</option>
+            <option value="psc">PSC — Patrol &amp; Safety Command</option>
+            <option value="mdc">MDC — Moderation &amp; Discipline Command</option>
+            <option value="cgpc">CGPC — CoaztGuard Patrol Command</option>
+            <option value="ssu">SSU — Security &amp; Surveillance Unit</option>
+          </select>
         </div>
       </div>
       <label style="margin-top:12px">Body</label>
@@ -534,10 +566,18 @@
     </div>
     <div id="pubEvent" style="display:none">
       <label>Event Title</label>
-      <input id="evTitle" placeholder="e.g. Joint Fleet Review" />
+      <input id="evTitle" placeholder="e.g. CGPC Joint Fleet Review" />
       <div class="row" style="margin-top:12px">
-        <div><label>Division</label>
-          <select id="evDiv"><option value="all">Academy-Wide</option><option value="1">Division 1</option><option value="2">Division 2</option></select>
+        <div><label>Scope</label>
+          <select id="evDiv">
+            <option value="global">🌐 Global (all members)</option>
+            <option value="tic">TIC — Trainers &amp; Instructors Command</option>
+            <option value="tbc">TBC — Technicalities &amp; Building Command</option>
+            <option value="psc">PSC — Patrol &amp; Safety Command</option>
+            <option value="mdc">MDC — Moderation &amp; Discipline Command</option>
+            <option value="cgpc">CGPC — CoaztGuard Patrol Command</option>
+            <option value="ssu">SSU — Security &amp; Surveillance Unit</option>
+          </select>
         </div>
       </div>
       <div class="row" style="margin-top:12px">
@@ -551,6 +591,7 @@
   </div>
 </section>
 
+<!-- ============ VERIFY ============ -->
 <section class="view" id="view-verify">
   <h1>Verify &amp; Sync</h1>
   <div class="grid cols-2">
@@ -614,6 +655,7 @@
   </div>
 </section>
 
+<!-- ============ PROFILES ============ -->
 <section class="view" id="view-profiles">
   <h1>Profiles &amp; Directory</h1>
   <div class="grid cols-2">
@@ -650,6 +692,7 @@
   </div>
 </section>
 
+<!-- ============ STUDIO ============ -->
 <section class="view" id="view-studio">
   <h1>Chief Command Handbook Studio</h1>
   <div class="deny hidden" id="studioDeny">🔒 Chief Command ([CC]+) rank required. The server enforces this on publish.</div>
@@ -659,14 +702,22 @@
     <div class="card">
       <h2>Author</h2>
       <label>Title</label>
-      <input id="hbTitle" placeholder="e.g. Division 1 Patrol Lane SOP" />
+      <input id="hbTitle" placeholder="e.g. PSC Patrol Lane SOP" />
       <label style="margin-top:12px">Template</label>
       <div class="matrix" id="hbTemplateMatrix"></div>
       <label style="margin-top:16px">Publish Mode</label>
       <div class="matrix" id="hbModeMatrix"></div>
       <div class="row" style="margin-top:16px">
-        <div><label>Division</label>
-          <select id="hbDivision"><option value="all">Academy-Wide</option><option value="1">Division 1</option><option value="2">Division 2</option></select>
+        <div><label>Scope</label>
+          <select id="hbDivision">
+            <option value="global">🌐 Global (all members)</option>
+            <option value="tic">TIC — Trainers &amp; Instructors Command</option>
+            <option value="tbc">TBC — Technicalities &amp; Building Command</option>
+            <option value="psc">PSC — Patrol &amp; Safety Command</option>
+            <option value="mdc">MDC — Moderation &amp; Discipline Command</option>
+            <option value="cgpc">CGPC — CoaztGuard Patrol Command</option>
+            <option value="ssu">SSU — Security &amp; Surveillance Unit</option>
+          </select>
         </div>
       </div>
       <label style="margin-top:12px">Body (Markdown supported)</label>
@@ -686,10 +737,11 @@
   </div>
 </section>
 
+<!-- ============ DASHBOARD ============ -->
 <section class="view" id="view-dashboard">
   <h1>Command Dashboard</h1>
   <div class="deny hidden" id="dashboardDeny">🔒 Admin Command+ ([AC]+) rank required.</div>
-  <div class="grid cols-3">
+  <div class="grid cols-4">
     <div class="card"><h2>Rank Change</h2>
       <label>Discord ID</label><input id="rcId" placeholder="e.g. 123456789" />
       <label style="margin-top:10px">Action</label>
@@ -703,20 +755,54 @@
       <label style="margin-top:10px">Reason</label><input id="mtReason" placeholder="reason" />
       <button type="button" class="btn small danger" id="mtSubmit" style="margin-top:12px">Mute</button>
     </div>
+    <div class="card"><h2>Warn User</h2>
+      <label>Discord ID</label><input id="wnId" placeholder="e.g. 123456789" />
+      <label style="margin-top:10px">Reason</label><input id="wnReason" placeholder="warning reason" />
+      <button type="button" class="btn small warn" id="wnSubmit" style="margin-top:12px">Warn</button>
+      <div id="wnResult" class="muted" style="margin-top:8px"></div>
+    </div>
     <div class="card"><h2>Sync Member</h2>
       <label>Discord ID</label><input id="syId" placeholder="e.g. 123456789" />
       <button type="button" class="btn small" id="sySubmit" style="margin-top:12px">Re-sync</button>
-      <p class="muted" style="margin-top:12px">Pulls roles/nickname from Discord and updates database.</p>
+      <p class="muted" style="margin-top:12px">Pulls roles/nickname/divisions from Discord and updates database.</p>
     </div>
   </div>
+
   <div class="card" style="margin-top:18px">
-    <h2>Moderation Audit Feed</h2>
-    <p class="muted">Every privileged action is tracked server-side.</p>
-    <button type="button" class="btn small ghost" id="logsRefresh">Refresh</button>
-    <div class="log-list" id="logsList" style="margin-top:12px"><div class="muted">No logs loaded.</div></div>
+    <h2>Moderation Audit Feed <span class="muted" style="font-size:11px;font-weight:400;text-transform:none;letter-spacing:0">(permanent · searchable · AC+ only)</span></h2>
+    <div class="row" style="margin-bottom:10px">
+      <input id="logSearch" placeholder="Search logs (actor, target, reason, summary)…" />
+      <select id="logType" style="max-width:190px">
+        <option value="">All types</option>
+        <option value="verify">verify</option>
+        <option value="verify_code_sent">verify_code_sent</option>
+        <option value="promote">promote</option>
+        <option value="demote">demote</option>
+        <option value="mute">mute</option>
+        <option value="warn">warn</option>
+        <option value="sync">sync</option>
+        <option value="ticket_open">ticket_open</option>
+        <option value="ticket_claim">ticket_claim</option>
+        <option value="ticket_reply">ticket_reply</option>
+        <option value="ticket_close">ticket_close</option>
+        <option value="dm_send">dm_send</option>
+        <option value="dm_block">dm_block</option>
+        <option value="announcement">announcement</option>
+        <option value="event">event</option>
+        <option value="handbook">handbook</option>
+        <option value="training">training</option>
+        <option value="tryout">tryout</option>
+        <option value="ai_commit">ai_commit</option>
+        <option value="forget">forget</option>
+      </select>
+      <button type="button" class="btn small ghost" id="logsRefresh">Refresh</button>
+    </div>
+    <div id="logsMeta" class="muted" style="margin-bottom:10px"></div>
+    <div class="log-list" id="logsList"><div class="muted">No logs loaded.</div></div>
   </div>
 </section>
 
+<!-- ============ TICKETS ============ -->
 <section class="view" id="view-tickets">
   <h1>Tickets</h1>
   <div class="deny hidden" id="ticketsDeny">🔒 Admin Command+ ([AC]+) rank required.</div>
@@ -736,6 +822,7 @@
   </div>
 </section>
 
+<!-- ============ ADMIN DM ============ -->
 <section class="view" id="view-dm">
   <h1>Admin DM</h1>
   <div class="deny hidden" id="dmDeny">🔒 Admin Command+ ([AC]+) rank required.</div>
@@ -751,6 +838,7 @@
   </div>
 </section>
 
+<!-- ============ EVENTS ============ -->
 <section class="view" id="view-events">
   <h1>Roblox Hooks</h1>
   <div class="ref-line">
@@ -762,7 +850,7 @@
     <div class="card">
       <h2>Training Complete (Auto-Pass)</h2>
       <p class="muted">Steps ranks up one tier up to <span class="badge hc">[HC] Captain</span>.</p>
-      <label>Training name</label><input id="trName" placeholder="e.g. Division 1 Patrol Basics" />
+      <label>Training name</label><input id="trName" placeholder="e.g. TIC Patrol Basics" />
       <label style="margin-top:10px">Instructor ID</label><input id="trInst" placeholder="discord id" />
       <label style="margin-top:10px">Attendee IDs (comma separated)</label>
       <input id="trAttendees" placeholder="111,222,333" />
@@ -772,10 +860,17 @@
     </div>
     <div class="card">
       <h2>Tryout Complete</h2>
-      <label>Tryout name</label><input id="tyName" placeholder="e.g. Division 2 SAR Tryout" />
+      <label>Tryout name</label><input id="tyName" placeholder="e.g. SSU Security Tryout" />
       <div class="row" style="margin-top:10px">
         <div><label>Division</label>
-          <select id="tyDiv"><option value="1">Division 1</option><option value="2">Division 2</option></select>
+          <select id="tyDiv">
+            <option value="tic">TIC</option>
+            <option value="tbc">TBC</option>
+            <option value="psc">PSC</option>
+            <option value="mdc">MDC</option>
+            <option value="cgpc">CGPC</option>
+            <option value="ssu">SSU</option>
+          </select>
         </div>
         <div><label>Host ID</label><input id="tyHost" placeholder="discord id" /></div>
       </div>
@@ -790,10 +885,11 @@
   </div>
 </section>
 
+<!-- ============ AI ============ -->
 <section class="view" id="view-ai">
   <h1>AI Architect 🤖</h1>
-  <div class="deny hidden" id="aiDeny">🔒 Admin Command+ ([AC]+) rank required, plus the client-side AI unlock (<code>?ai=ak1</code>).</div>
-  <p class="muted">Drafts are shown before any mutation — nothing commits until you approve.</p>
+  <div class="deny hidden" id="aiDeny">🔒 Chief Command ([CC]+) rank required. Watch Commander and above have automatic access — no code needed.</div>
+  <p class="muted">Speak naturally. The AI parses your request into a draft — announcements, events, handbooks, or rule updates. Click <strong>Commit</strong> to save it <strong>permanently</strong> into the site — visible to everyone on the Divisions tab.</p>
   <div class="card">
     <h2>Conversation</h2>
     <div id="aiThread" class="thread">
@@ -802,7 +898,7 @@
   </div>
   <div class="card" style="margin-top:18px">
     <label>Natural-language request</label>
-    <textarea id="aiPrompt" rows="4" placeholder="e.g. Draft a Division 2 safety memo about boarding gear audits."></textarea>
+    <textarea id="aiPrompt" rows="4" placeholder="e.g. Create an announcement for TIC about a new training rotation starting Saturday. Or: Write an SSU handbook about surveillance patrol drills. Or: Post a Global event for a Joint Fleet Review next Saturday."></textarea>
     <div class="row" style="margin-top:12px">
       <button type="button" class="btn" id="aiDraft">Send Draft</button>
       <button type="button" class="btn ok" id="aiCommit" disabled>Commit Last Draft</button>
@@ -837,7 +933,7 @@ const LS = {
   divisions:'cga.divisionsCache', theme:'cga.theme', layout:'cga.layout',
   lastView:'cga.lastView'
 };
-const SS = { session:'cga.sessionToken', aiUnlock:'cga.aiUnlock', profileSS:'cga.profile.ss' };
+const SS = { session:'cga.sessionToken', profileSS:'cga.profile.ss' };
 const DEFAULT_API_BASE = 'https://rochesswispuno.wispbyte.app';
 const GUILD_ID = '1471794985857847382';
 const EVENT_LOG_CHANNEL_ID = '1585543400239931493';
@@ -848,12 +944,11 @@ let API_BASE = (localStorage.getItem(LS.apiBase) || DEFAULT_API_BASE).replace(/\
 if (!localStorage.getItem(LS.apiBase)) localStorage.setItem(LS.apiBase, API_BASE);
 
 const RANK_ORDER = ['LC','MO','HC','AC','CC','OC'];
-const RANK_REQ = { announce:'AC', dashboard:'AC', tickets:'AC', dm:'AC', events:'AC', ai:'AC', studio:'CC' };
+const RANK_REQ = { announce:'AC', dashboard:'AC', tickets:'AC', dm:'AC', events:'AC', ai:'CC', studio:'CC' };
 
 const state = {
   view:'home', divisionFilter:'all', rules:null, divisions:null, user:null,
   sessionToken: sessionStorage.getItem(SS.session) || '',
-  aiUnlocked: sessionStorage.getItem(SS.aiUnlock) === '1',
   aiDraft:null, aiThread:[], hbTemplate:'SOP', hbMode:'live-portal',
   pubKind:'announcement', memberToken: localStorage.getItem(LS.memberTok) || '',
   diag:{ api:'pending', cors:'pending' }
@@ -1038,15 +1133,21 @@ function refreshIdentityUI(){
     const tier = String(state.user.rankTier || '').toUpperCase();
     const cls = tier ? tier.toLowerCase() : 'lc';
     const label = state.user.displayLabel || state.user.username || state.user.displayName || state.user.discordId;
-    who.innerHTML = `<span class="badge ${esc(cls)}">${esc(state.user.rank || tier || 'Member')}</span><span>${esc(label)}</span>`;
+    const divNames = state.user.divisionNames || [];
+    const divPills = divNames.length ? ` · ${divNames.map(esc).join(', ')}` : '';
+    who.innerHTML = `<span class="badge ${esc(cls)}">${esc(state.user.rank || tier || 'Member')}</span>
+      <span>${esc(label)}${divPills}</span>`;
   } else who.innerHTML = '<span class="muted">Not verified — verify from Discord</span>';
 
-  const navMap = { studio:RANK_REQ.studio, dashboard:RANK_REQ.dashboard, tickets:RANK_REQ.tickets, dm:RANK_REQ.dm, events:RANK_REQ.events, ai:RANK_REQ.ai };
+  const navMap = {
+    studio:RANK_REQ.studio, dashboard:RANK_REQ.dashboard, tickets:RANK_REQ.tickets,
+    dm:RANK_REQ.dm, events:RANK_REQ.events, ai:RANK_REQ.ai
+  };
   Object.keys(navMap).forEach(v => { const btn = $(`nav.tabs button[data-view="${v}"]`); if (btn) btn.classList.toggle('hidden', !can(navMap[v])); });
 
   const setDeny = (id, req) => { const el = $(id); if (el) el.classList.toggle('hidden', can(req)); };
   setDeny('#publishDeny','AC'); setDeny('#studioDeny','CC'); setDeny('#dashboardDeny','AC');
-  setDeny('#ticketsDeny','AC'); setDeny('#dmDeny','AC'); setDeny('#eventsDeny','AC'); setDeny('#aiDeny','AC');
+  setDeny('#ticketsDeny','AC'); setDeny('#dmDeny','AC'); setDeny('#eventsDeny','AC'); setDeny('#aiDeny','CC');
 
   const rs = $('#rememberState');
   if (rs) {
@@ -1101,12 +1202,13 @@ async function loadRules(){
 
 const FALLBACK_DIVISIONS = {
   handbooks: [
-    { id:'hb-d1', title:'Division 1 Patrol Lane SOP', division:'1', template:'SOP', mode:'live-portal', body:'Coastal patrol lanes, radar watch rotation, perimeter enforcement, entry-to-mid readiness drills.' },
-    { id:'hb-d2', title:'Division 2 SAR Doctrine', division:'2', template:'SOP', mode:'live-portal', body:'Search-and-rescue, boarding/interdiction support, specialized equipment audits, rapid response.' }
+    { id:'hb-psc', title:'PSC Patrol Lane SOP', scope:'psc', scopeName:'Patrol & Safety Command (PSC)', template:'SOP', mode:'live-portal', body:'Patrol routes, perimeter enforcement, entry-to-mid readiness drills.' },
+    { id:'hb-ssu', title:'SSU Surveillance Doctrine', scope:'ssu', scopeName:'Security & Surveillance Unit (SSU)', template:'SOP', mode:'live-portal', body:'Surveillance positions, incident logging, rapid response coordination.' }
   ],
-  announcements: [{ id:'an-welcome', title:'Welcome to CoaztGuard Academy', division:'all', hostTier:'[OC]', body:'Portal online. Verify via Discord to unlock division content.', timestamp:'' }],
+  announcements: [{ id:'an-welcome', title:'Welcome to CoaztGuard Academy', scope:'global', scopeName:'Global', hostTier:'[OC]', body:'Portal online. Verify via Discord to unlock division content.', timestamp:'' }],
   events: []
 };
+
 async function loadDivisions(){
   try {
     const d = await api('/api/portal/divisions');
@@ -1119,22 +1221,62 @@ async function loadDivisions(){
     renderDivisions();
   }
 }
-function filterByDivision(list, div){
-  if (!Array.isArray(list)) return [];
-  if (div === 'all') return list;
-  return list.filter(x => !x.division || x.division === 'all' || String(x.division) === String(div));
+
+function itemVisible(item, viewerDivisions, viewerTier){
+  const scope = String(item.scope || item.division || 'global').toLowerCase();
+  if (scope === 'all' || scope === 'global' || scope === '') return true;
+  if (viewerTier && RANK_ORDER.indexOf(viewerTier) >= RANK_ORDER.indexOf('CC')) return true;
+  return viewerDivisions.includes(scope);
 }
+function filterDivisions(list, filter){
+  if (!Array.isArray(list)) return [];
+  const viewerDivisions = state.user?.divisions || [];
+  const viewerTier = String(state.user?.rankTier || '').toUpperCase();
+  return list.filter(x => {
+    if (!itemVisible(x, viewerDivisions, viewerTier)) return false;
+    if (filter === 'all') return true;
+    const scope = String(x.scope || x.division || 'global').toLowerCase();
+    return scope === filter || scope === 'global';
+  });
+}
+function scopeBadge(item){
+  const scope = String(item.scope || item.division || 'global').toLowerCase();
+  if (scope === 'global' || scope === 'all' || scope === '') return '<span class="badge ok">🌐 Global</span>';
+  const name = item.scopeName || scope.toUpperCase();
+  return `<span class="badge div">${esc(name)}</span>`;
+}
+
 function renderDivisions(){
   const d = state.divisions || {};
-  const div = state.divisionFilter;
-  const hb = filterByDivision(d.handbooks, div);
-  const an = filterByDivision(d.announcements, div);
-  const ev = filterByDivision(d.events, div);
-  const hbItem = h => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>${esc(h.title||h.id||'Untitled')}</strong> <span class="badge ${esc((h.division||'all')==='all'?'hc':'mo')}">${esc(h.division||'all')}</span><div class="muted" style="margin-top:4px">${esc(h.template||'')} · ${esc(h.mode||'')}</div><div style="margin-top:6px">${esc((h.body||'').slice(0,180))}${(h.body||'').length>180?'…':''}</div></div>`;
-  const anItem = a => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>${esc(a.title||'Announcement')}</strong><div class="muted" style="margin-top:4px">${esc(a.hostTier||a.actor||'')} · ${esc(a.division||'all')} · ${esc(a.schedule||a.timestamp||'')}</div><div style="margin-top:6px">${esc(a.body||a.text||'')}</div></div>`;
-  const evItem = e => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>${esc(e.title||e.name||'Event')}</strong><div class="muted" style="margin-top:4px">${esc(e.hostTier||e.host||'')} · ${esc(e.division||'all')} · ${esc(e.schedule||'')}</div><div style="margin-top:6px">${esc(e.notes||e.body||'')}</div></div>`;
-  const section = (title, items, fn) => `<div class="card"><h2>${esc(title)}</h2>${items.length ? items.map(fn).join('') : '<p class="muted">None yet.</p>'}</div>`;
-  $('#divContent').innerHTML = section('Handbooks', hb, hbItem) + section('Announcements', an, anItem) + section('Events', ev, evItem);
+  const filter = state.divisionFilter;
+  const hb = filterDivisions(d.handbooks, filter);
+  const an = filterDivisions(d.announcements, filter);
+  const ev = filterDivisions(d.events, filter);
+
+  const hbItem = h => `<div style="padding:10px 0;border-bottom:1px solid var(--line)">
+      <strong>${esc(h.title||h.id||'Untitled')}</strong>
+      ${scopeBadge(h)}
+      <div class="muted" style="margin-top:4px">${esc(h.template||'')} · ${esc(h.mode||'')}</div>
+      <div style="margin-top:6px">${esc((h.body||'').slice(0,180))}${(h.body||'').length>180?'…':''}</div>
+    </div>`;
+  const anItem = a => `<div style="padding:10px 0;border-bottom:1px solid var(--line)">
+      <strong>${esc(a.title||'Announcement')}</strong>
+      ${scopeBadge(a)}
+      <div class="muted" style="margin-top:4px">${esc(a.hostTier||a.actor||'')} · ${esc(a.schedule||a.timestamp||'')}</div>
+      <div style="margin-top:6px">${esc(a.body||a.text||'')}</div>
+    </div>`;
+  const evItem = e => `<div style="padding:10px 0;border-bottom:1px solid var(--line)">
+      <strong>${esc(e.title||e.name||'Event')}</strong>
+      ${scopeBadge(e)}
+      <div class="muted" style="margin-top:4px">${esc(e.hostTier||e.host||'')} · ${esc(e.schedule||'')}</div>
+      <div style="margin-top:6px">${esc(e.notes||e.body||'')}</div>
+    </div>`;
+  const section = (title, items, fn) => `<div class="card"><h2>${esc(title)}</h2>${items.length ? items.map(fn).join('') : '<p class="muted">None yet for this scope.</p>'}</div>`;
+
+  $('#divContent').innerHTML =
+    section('Handbooks', hb, hbItem) +
+    section('Announcements', an, anItem) +
+    section('Events', ev, evItem);
 }
 
 function loadPrefs(){ try { return JSON.parse(localStorage.getItem(LS.prefs) || '{}'); } catch(_){ return {}; } }
@@ -1145,7 +1287,22 @@ function renderProfile(){
   const u = state.user;
   const displayLabel = u.displayLabel || prefs.displayLabel || u.username || u.displayName || u.discordId;
   const avatar = prefs.avatar ? `<img src="${esc(prefs.avatar)}" class="avatar-preview" style="display:block" alt="">` : '';
-  box.innerHTML = `${avatar}<dl class="kv"><dt>Display</dt><dd>${esc(displayLabel||'—')}</dd><dt>Discord</dt><dd>${esc(u.discordId||'—')}</dd><dt>Username</dt><dd>${esc(u.username||u.displayName||'—')}</dd><dt>Rank</dt><dd>${esc(u.rank||'—')}</dd><dt>Tier</dt><dd>${esc(u.rankTier||'—')}</dd><dt>Division</dt><dd>${esc(u.division||'—')}</dd><dt>Roblox</dt><dd>${esc(u.robloxUsername||'—')}${u.robloxId?' ('+esc(u.robloxId)+')':''}</dd><dt>Verified</dt><dd>${esc(u.verifiedAt||'—')}</dd><dt>Bio</dt><dd>${esc(prefs.bio||'—')}</dd></dl>`;
+  const divNames = u.divisionNames || [];
+  const divPills = divNames.length
+    ? divNames.map(n => `<span class="badge div">${esc(n)}</span>`).join(' ')
+    : '<span class="muted">No division roles detected</span>';
+  box.innerHTML = `${avatar}
+    <dl class="kv">
+      <dt>Display</dt><dd>${esc(displayLabel||'—')}</dd>
+      <dt>Discord</dt><dd>${esc(u.discordId||'—')}</dd>
+      <dt>Username</dt><dd>${esc(u.username||u.displayName||'—')}</dd>
+      <dt>Rank</dt><dd>${esc(u.rank||'—')}</dd>
+      <dt>Tier</dt><dd>${esc(u.rankTier||'—')}</dd>
+      <dt>Roblox</dt><dd>${esc(u.robloxUsername||'—')}${u.robloxId?' ('+esc(u.robloxId)+')':''}</dd>
+      <dt>Verified</dt><dd>${esc(u.verifiedAt||'—')}</dd>
+      <dt>Bio</dt><dd>${esc(prefs.bio||'—')}</dd>
+    </dl>
+    <div style="margin-top:12px"><div style="font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.8px;font-weight:600;margin-bottom:6px">Divisions</div>${divPills}</div>`;
   $('#editLabel').value = prefs.displayLabel || u.displayLabel || '';
   $('#editBio').value = prefs.bio || '';
   $('#editAvatar').value = prefs.avatar || '';
@@ -1165,7 +1322,10 @@ function renderDirectory(filter=''){
   const box = $('#directoryTable');
   if (!all.length) { box.innerHTML = '<span class="muted">No directory loaded. Click Refresh from API.</span>'; return; }
   if (!list.length) { box.innerHTML = '<span class="muted">No matches.</span>'; return; }
-  box.innerHTML = `<table><thead><tr><th>Display</th><th>Discord</th><th>Roblox</th><th>Rank</th><th>Division</th></tr></thead><tbody>${list.slice(0,100).map(u=>`<tr><td>${esc(u.displayLabel||u.username||'')}</td><td>${esc(u.discordId||'')}</td><td>${esc(u.robloxUsername||'')}</td><td>${esc(u.rank||'')}</td><td>${esc(u.division||'')}</td></tr>`).join('')}</tbody></table>`;
+  box.innerHTML = `<table><thead><tr><th>Display</th><th>Discord</th><th>Roblox</th><th>Rank</th><th>Divisions</th></tr></thead><tbody>${list.slice(0,100).map(u=>`
+    <tr><td>${esc(u.displayLabel||u.username||'')}</td><td>${esc(u.discordId||'')}</td>
+    <td>${esc(u.robloxUsername||'')}</td><td>${esc(u.rank||'')}</td>
+    <td>${esc((u.divisionNames || []).join(', ') || '—')}</td></tr>`).join('')}</tbody></table>`;
 }
 
 const VIEW_LOADERS = {
@@ -1175,7 +1335,7 @@ const VIEW_LOADERS = {
   events: ()=>{}, ai: ()=> aiThreadRender()
 };
 function switchView(name){
-  const req = { studio:'CC', dashboard:'AC', tickets:'AC', dm:'AC', events:'AC', ai:'AC' }[name];
+  const req = { studio:'CC', dashboard:'AC', tickets:'AC', dm:'AC', events:'AC', ai:'CC' }[name];
   if (req && !can(req)) { toast('Your verified rank does not allow this view.', 'err'); return; }
   state.view = name;
   try { localStorage.setItem(LS.lastView, name); } catch(_){}
@@ -1207,14 +1367,11 @@ async function submitVerify(){
   try {
     const res = await api('/api/verify/start', { method:'POST', body: JSON.stringify(payload) });
     if (!res || !res.codeSent) throw new Error('Server did not send a code.');
-
     pendingVerifyDiscordId = res.discordId || (dId ? String(dId).trim() : null) || null;
-
     if (!pendingVerifyDiscordId) {
       out.innerHTML = '<span class="badge warn">Code sent</span> Enter your Discord ID above and click Send Verification Code again.';
       return;
     }
-
     out.innerHTML = '<span class="badge ok">Code sent</span> Check your Discord DMs for the 6-character code, then enter it below.';
     $('#verifyCodeStep').classList.remove('hidden');
     $('#verifyCode').focus();
@@ -1245,10 +1402,7 @@ async function confirmVerifyCode(){
   out.textContent = 'Confirming…';
 
   try {
-    const res = await api('/api/verify/confirm', {
-      method:'POST',
-      body: JSON.stringify({ discordId: pendingVerifyDiscordId, code })
-    });
+    const res = await api('/api/verify/confirm', { method:'POST', body: JSON.stringify({ discordId: pendingVerifyDiscordId, code }) });
     if (!res || !res.user) throw new Error('Server did not return a user.');
 
     state.user = res.user;
@@ -1259,15 +1413,20 @@ async function confirmVerifyCode(){
       await Remember.save(res.user, state.memberToken);
     }
 
+    const divLine = (res.user.divisionNames || []).length
+      ? `Divisions: ${res.user.divisionNames.join(', ')}`
+      : 'Divisions: none detected';
+
     out.innerHTML = '<span class="badge ok">Verified</span> ' +
       esc(res.message || 'Verification complete. Welcome to CoaztGuard Academy.') +
-      `<div class="muted" style="margin-top:6px">Rank: ${esc(res.user.rank || '—')} · Tier: ${esc(res.user.rankTier || '—')} · Roblox: ${esc(res.user.robloxUsername || '—')}</div>`;
+      `<div class="muted" style="margin-top:6px">Rank: ${esc(res.user.rank || '—')} · Tier: ${esc(res.user.rankTier || '—')} · ${esc(divLine)} · Roblox: ${esc(res.user.robloxUsername || '—')}</div>`;
 
     $('#verifyCodeStep').classList.add('hidden');
     $('#verifyCode').value = '';
     pendingVerifyDiscordId = null;
 
     refreshIdentityUI();
+    loadDivisions();
     if (can('AC')) switchView('dashboard'); else switchView('divisions');
   } catch(e){
     let msg = e.message || 'Confirmation failed';
@@ -1313,6 +1472,17 @@ async function muteUser(){
     toast('User muted', 'ok'); loadLogs();
   } catch(e){ toast(e.message, 'err'); }
 }
+async function warnUser(){
+  const out = $('#wnResult');
+  try {
+    const r = await api('/api/discipline/warn', { method:'POST', body: JSON.stringify({
+      discordId: $('#wnId').value.trim(), reason: $('#wnReason').value.trim()
+    })});
+    out.innerHTML = '<span class="badge ok">Warned</span> ' + esc(r.record?.id || 'ok');
+    toast('Warning issued: ' + (r.record?.id || 'ok'), 'ok');
+    loadLogs();
+  } catch(e){ out.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); toast(e.message, 'err'); }
+}
 async function syncMember(){
   const id = $('#syId').value.trim();
   if (!id) return toast('Discord ID required', 'err');
@@ -1329,15 +1499,33 @@ async function syncMember(){
     loadLogs();
   } catch(e){ toast(e.message, 'err'); }
 }
+
 async function loadLogs(){
   const box = $('#logsList');
+  const q = ($('#logSearch')?.value || '').trim();
+  const type = ($('#logType')?.value || '').trim();
+  const params = new URLSearchParams();
+  if (q) params.set('q', q);
+  if (type) params.set('type', type);
+  params.set('limit', '1000');
   box.innerHTML = '<div class="muted">Loading…</div>';
   try {
-    const r = await api('/api/logs/mod');
+    const r = await api('/api/logs/mod?' + params.toString());
     const logs = (r && r.logs) || [];
-    if (!logs.length) { box.innerHTML = '<div class="muted">No logs.</div>'; return; }
-    box.innerHTML = logs.slice(0,100).map(l => `<div><span class="ts">${esc(l.timestamp||l.ts||'')}</span> <span class="badge ac">${esc(l.type||l.action||'log')}</span> ${esc(l.actorName||l.actor||'system')} — ${esc(l.summary||l.reason||l.message||'')}</div>`).join('');
-  } catch(e){ box.innerHTML = '<div class="muted">Logs unavailable: ' + esc(e.message) + '</div>'; }
+    const meta = $('#logsMeta');
+    if (meta) meta.textContent = `${logs.length} shown / ${r.filtered ?? logs.length} matched / ${r.total ?? logs.length} total (permanent)`;
+    if (!logs.length) { box.innerHTML = '<div class="muted">No logs match.</div>'; return; }
+    box.innerHTML = logs.map(l => `
+      <div class="lrow"><span class="ts">${esc(l.timestamp||l.ts||'')}</span>
+        <span class="badge ${l.type==='warn'?'warn':l.type==='mute'?'err':l.type==='promote'?'ok':'ac'}">${esc(l.type||l.action||'log')}</span>
+        <strong>${esc(l.actor||l.actorName||'system')}</strong>
+        → ${esc(l.target||l.targetId||'—')}
+        ${l.reason ? '· ' + esc(l.reason) : ''}
+        ${l.summary ? '· ' + esc(l.summary) : ''}
+      </div>`).join('');
+  } catch(e){
+    box.innerHTML = '<div class="muted">Logs unavailable: ' + esc(e.message) + '</div>';
+  }
 }
 
 async function ticketAction(kind){
@@ -1407,12 +1595,12 @@ function renderMatrix(){
   tplBox.querySelectorAll('button').forEach(b => b.addEventListener('click', ()=>{ state.hbTemplate = b.dataset.tpl; renderMatrix(); autosaveDraft(); }));
   modeBox.querySelectorAll('button').forEach(b => b.addEventListener('click', ()=>{ state.hbMode = b.dataset.mode; renderMatrix(); autosaveDraft(); }));
 }
-function collectHandbook(){ return { id:'hb-'+Date.now(), title:$('#hbTitle').value.trim(), template:state.hbTemplate, division:$('#hbDivision').value, mode:state.hbMode, body:$('#hbBody').value }; }
-function renderHbPreview(h){ $('#hbPreviewBox').innerHTML = `<h3>${esc(h.title||'Untitled')}</h3><div class="pill-row"><span class="pill">${esc(h.template)}</span><span class="pill">${esc(h.division==='all'?'Academy-Wide':'Division '+h.division)}</span><span class="pill">${esc(h.mode)}</span></div><pre style="white-space:pre-wrap;font-family:var(--mono);font-size:12px;color:var(--ink);margin-top:12px">${esc(h.body)}</pre>`; }
-function autosaveDraft(){ try { localStorage.setItem(LS.studio, JSON.stringify({ title:$('#hbTitle').value, body:$('#hbBody').value, division:$('#hbDivision').value, template:state.hbTemplate, mode:state.hbMode })); } catch(_){} }
-function restoreDraft(){ try { const d = JSON.parse(localStorage.getItem(LS.studio) || 'null'); if (!d) return; $('#hbTitle').value = d.title||''; $('#hbBody').value = d.body||''; $('#hbDivision').value = d.division||'all'; state.hbTemplate = d.template||'SOP'; state.hbMode = d.mode||'live-portal'; } catch(_){} }
+function collectHandbook(){ return { id:'hb-'+Date.now(), title:$('#hbTitle').value.trim(), template:state.hbTemplate, scope:$('#hbDivision').value, mode:state.hbMode, body:$('#hbBody').value }; }
+function renderHbPreview(h){ $('#hbPreviewBox').innerHTML = `<h3>${esc(h.title||'Untitled')}</h3><div class="pill-row"><span class="pill">${esc(h.template)}</span><span class="pill">${esc(h.scope==='global'?'Global':h.scope.toUpperCase())}</span><span class="pill">${esc(h.mode)}</span></div><pre style="white-space:pre-wrap;font-family:var(--mono);font-size:12px;color:var(--ink);margin-top:12px">${esc(h.body)}</pre>`; }
+function autosaveDraft(){ try { localStorage.setItem(LS.studio, JSON.stringify({ title:$('#hbTitle').value, body:$('#hbBody').value, scope:$('#hbDivision').value, template:state.hbTemplate, mode:state.hbMode })); } catch(_){} }
+function restoreDraft(){ try { const d = JSON.parse(localStorage.getItem(LS.studio) || 'null'); if (!d) return; $('#hbTitle').value = d.title||''; $('#hbBody').value = d.body||''; $('#hbDivision').value = d.scope||'global'; state.hbTemplate = d.template||'SOP'; state.hbMode = d.mode||'live-portal'; } catch(_){} }
 function renderStudio(){ restoreDraft(); renderMatrix(); }
-function buildStyledHtml(h){ return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(h.title)}</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#111}h1{border-bottom:2px solid #c9a227;padding-bottom:8px}.meta{color:#666;font-size:13px;margin-bottom:20px}pre{background:#f4f4f4;padding:14px;border-radius:8px;white-space:pre-wrap;font-family:ui-monospace,monospace}</style></head><body><h1>${esc(h.title)}</h1><p class="meta">${esc(h.template)} · ${esc(h.division==='all'?'Academy-Wide':'Division '+h.division)} · ${esc(h.mode)}</p><pre>${esc(h.body)}</pre></body></html>`; }
+function buildStyledHtml(h){ return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(h.title)}</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#111}h1{border-bottom:2px solid #c9a227;padding-bottom:8px}.meta{color:#666;font-size:13px;margin-bottom:20px}pre{background:#f4f4f4;padding:14px;border-radius:8px;white-space:pre-wrap;font-family:ui-monospace,monospace}</style></head><body><h1>${esc(h.title)}</h1><p class="meta">${esc(h.template)} · ${esc(h.scope==='global'?'Global':h.scope.toUpperCase())} · ${esc(h.mode)}</p><pre>${esc(h.body)}</pre></body></html>`; }
 async function hbPublish(){
   if (!can('CC')) return toast('Chief Command rank required.', 'err');
   const h = collectHandbook();
@@ -1440,8 +1628,7 @@ function aiThreadRender(){
 }
 function aiThreadPush(role, text){ state.aiThread = state.aiThread || []; state.aiThread.push({ role, text, ts: new Date().toLocaleTimeString() }); aiThreadRender(); }
 async function aiDraft(){
-  if (!can('AC')) return toast('Admin Command+ rank required.', 'err');
-  if (!state.aiUnlocked) return toast('AI Architect not unlocked (?ai=ak1).', 'err');
+  if (!can('CC')) return toast('Chief Command rank required.', 'err');
   const prompt = $('#aiPrompt').value.trim();
   if (!prompt) return toast('Enter a request', 'err');
   aiThreadPush('user', prompt);
@@ -1450,7 +1637,7 @@ async function aiDraft(){
     const history = (state.aiThread || []).slice(-10).map(m => ({ role:m.role, content:m.text }));
     const res = await api('/api/ai/architect', { method:'POST', body: JSON.stringify({ prompt, mode:'draft', history }) });
     state.aiDraft = res; $('#aiCommit').disabled = false;
-    const summary = (res && (res.summary || (res.draft && res.draft.title))) || 'Draft ready';
+    const summary = (res && (res.reply || res.summary || (res.draft && res.draft.title))) || 'Draft ready';
     aiThreadPush('architect', summary);
     box.innerHTML = `<pre style="white-space:pre-wrap;font-family:var(--mono);font-size:12px;color:var(--ink)">${esc(JSON.stringify(res, null, 2))}</pre>`;
     $('#aiPrompt').value = '';
@@ -1462,8 +1649,8 @@ async function aiCommit(){
   try {
     const res = await api('/api/ai/architect', { method:'POST', body: JSON.stringify({ prompt: lastUser?lastUser.text:'', mode:'commit', draft: state.aiDraft }) });
     const rev = res && res.revisionId ? ` (rev ${res.revisionId})` : '';
-    aiThreadPush('architect', 'Committed' + rev);
-    toast('Committed' + rev, 'ok');
+    aiThreadPush('architect', res?.reply || ('Committed' + rev));
+    toast(res?.reply || ('Committed to site (permanent)' + rev), 'ok');
     state.aiDraft = null;
     $('#aiDraftBox').innerHTML = '<span class="badge ok">Committed</span>' + esc(rev);
     $('#aiCommit').disabled = true;
@@ -1473,14 +1660,14 @@ async function aiCommit(){
 
 async function postAnnouncement(){
   if (!can('AC')) return toast('Admin Command+ rank required.', 'err');
-  const payload = { title:$('#anTitle').value.trim(), body:$('#anBody').value.trim(), division:$('#anDiv').value, timestamp:new Date().toISOString() };
+  const payload = { title:$('#anTitle').value.trim(), body:$('#anBody').value.trim(), scope:$('#anDiv').value, timestamp:new Date().toISOString() };
   if (!payload.title || !payload.body) return toast('Title and body required', 'err');
   try { await api('/api/portal/announcements', { method:'POST', body: JSON.stringify(payload) }); toast('Announcement posted', 'ok'); $('#anTitle').value=''; $('#anBody').value=''; loadDivisions(); }
   catch(e){ toast(e.message, 'err'); }
 }
 async function postEvent(){
   if (!can('AC')) return toast('Admin Command+ rank required.', 'err');
-  const payload = { title:$('#evTitle').value.trim(), notes:$('#evNotes').value.trim(), division:$('#evDiv').value, schedule:$('#evSchedule').value.trim(), attendance:$('#evAttend').value.trim() };
+  const payload = { title:$('#evTitle').value.trim(), notes:$('#evNotes').value.trim(), scope:$('#evDiv').value, schedule:$('#evSchedule').value.trim(), attendance:$('#evAttend').value.trim() };
   if (!payload.title) return toast('Title required', 'err');
   try { await api('/api/portal/events', { method:'POST', body: JSON.stringify(payload) }); toast('Event posted', 'ok'); $('#evTitle').value=''; $('#evNotes').value=''; loadDivisions(); }
   catch(e){ toast(e.message, 'err'); }
@@ -1524,8 +1711,11 @@ function init(){
   $('#evSubmit').addEventListener('click', postEvent);
   $('#rcSubmit').addEventListener('click', rankChange);
   $('#mtSubmit').addEventListener('click', muteUser);
+  $('#wnSubmit').addEventListener('click', warnUser);
   $('#sySubmit').addEventListener('click', syncMember);
   $('#logsRefresh').addEventListener('click', loadLogs);
+  $('#logSearch')?.addEventListener('input', loadLogs);
+  $('#logType')?.addEventListener('change', loadLogs);
   $('#tkClaim').addEventListener('click', ()=>ticketAction('claim'));
   $('#tkReply').addEventListener('click', ()=>ticketAction('reply'));
   $('#tkClose').addEventListener('click', ()=>ticketAction('close'));
@@ -1538,7 +1728,6 @@ function init(){
   $('#aiClear').addEventListener('click', ()=>{ state.aiThread = []; state.aiDraft = null; aiThreadRender(); $('#aiDraftBox').innerHTML = 'No draft yet.'; $('#aiCommit').disabled = true; toast('Thread cleared', 'ok'); });
 
   const params = new URLSearchParams(location.search);
-  if (params.get('ai') === 'ak1') { state.aiUnlocked = true; sessionStorage.setItem(SS.aiUnlock, '1'); }
 
   (async ()=>{
     await Remember.hydrateFromIDB();
@@ -1549,7 +1738,7 @@ function init(){
     if (token) {
       $('#verifyToken').value = token;
       switchView('verify');
-      submitVerify();   // now sends the code, doesn't complete verification
+      submitVerify();
     }
   })();
 
