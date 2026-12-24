@@ -62,7 +62,6 @@
     --ok:#4dff9a; --warn:#ffb84d; --err:#ff5c5c;
     --hero-from:#222; --hero-to:#000;
   }
-
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
   body{min-height:100vh;display:flex;flex-direction:column;
@@ -463,10 +462,8 @@
 
 <main>
 
-<!-- ============ DIAGNOSTIC BANNER (only appears if something's wrong) ============ -->
 <div id="diagBanner" class="diag hidden"></div>
 
-<!-- ============ HOME ============ -->
 <section class="view active" id="view-home">
   <div class="card hero">
     <h1>Welcome to CoaztGuard Academy</h1>
@@ -506,7 +503,6 @@
   </div>
 </section>
 
-<!-- ============ DIVISIONS ============ -->
 <section class="view" id="view-divisions">
   <h1>Divisions</h1>
   <div class="tabs-inline" id="divTabs">
@@ -555,7 +551,6 @@
   </div>
 </section>
 
-<!-- ============ VERIFY ============ -->
 <section class="view" id="view-verify">
   <h1>Verify &amp; Sync</h1>
   <div class="grid cols-2">
@@ -563,8 +558,8 @@
       <h2>Complete Verification</h2>
       <p class="muted">
         <strong>Token and Roblox username are required.</strong>
-        Discord username, Discord ID, and Roblox ID are optional.
         Your Roblox username must match your Discord username (case-insensitive).
+        After clicking <em>Send Verification Code</em>, a 6-character code is DM'd to you on Discord — enter it below to finish.
       </p>
 
       <label>Verification token <span class="badge err" style="margin-left:6px">Required</span></label>
@@ -574,7 +569,7 @@
       <label style="margin-top:14px">Roblox username <span class="badge err" style="margin-left:6px">Required</span></label>
       <input id="verifyRobloxName" placeholder="must match your Discord username (e.g. GH372)" autocomplete="off" />
       <div class="muted" style="margin-top:6px;font-size:11px">
-        Sends your verification code via Discord DM to the account whose Roblox name matches.
+        Must match your Discord username. Used to send the code to the right account.
       </div>
 
       <div class="row" style="margin-top:14px">
@@ -595,7 +590,16 @@
         </div>
       </div>
 
-      <button type="button" class="btn" id="verifySubmit" style="margin-top:16px">Complete Verification</button>
+      <button type="button" class="btn" id="verifySendCode" style="margin-top:16px">Send Verification Code</button>
+
+      <div id="verifyCodeStep" class="hidden" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
+        <label>Verification code <span class="badge err" style="margin-left:6px">Required</span></label>
+        <input id="verifyCode" placeholder="6-character code from Discord DM" maxlength="12" autocomplete="off"
+          style="letter-spacing:4px;text-transform:uppercase;font-family:var(--mono)" />
+        <div class="muted" style="margin-top:6px;font-size:11px">Check your Discord DMs. Expires in 10 minutes.</div>
+        <button type="button" class="btn ok" id="verifyConfirmCode" style="margin-top:12px">Confirm Verification</button>
+      </div>
+
       <div id="verifyResult" class="muted" style="margin-top:12px"></div>
     </div>
 
@@ -610,7 +614,6 @@
   </div>
 </section>
 
-<!-- ============ PROFILES ============ -->
 <section class="view" id="view-profiles">
   <h1>Profiles &amp; Directory</h1>
   <div class="grid cols-2">
@@ -647,7 +650,6 @@
   </div>
 </section>
 
-<!-- ============ STUDIO ============ -->
 <section class="view" id="view-studio">
   <h1>Chief Command Handbook Studio</h1>
   <div class="deny hidden" id="studioDeny">🔒 Chief Command ([CC]+) rank required. The server enforces this on publish.</div>
@@ -684,7 +686,6 @@
   </div>
 </section>
 
-<!-- ============ DASHBOARD ============ -->
 <section class="view" id="view-dashboard">
   <h1>Command Dashboard</h1>
   <div class="deny hidden" id="dashboardDeny">🔒 Admin Command+ ([AC]+) rank required.</div>
@@ -710,17 +711,16 @@
   </div>
   <div class="card" style="margin-top:18px">
     <h2>Moderation Audit Feed</h2>
-    <p class="muted">Every privileged action is tracked server-side — rank changes, mutes, syncs, ticket actions, DMs, handbooks, announcements, events, Roblox hooks, and AI commits.</p>
+    <p class="muted">Every privileged action is tracked server-side.</p>
     <button type="button" class="btn small ghost" id="logsRefresh">Refresh</button>
     <div class="log-list" id="logsList" style="margin-top:12px"><div class="muted">No logs loaded.</div></div>
   </div>
 </section>
 
-<!-- ============ TICKETS ============ -->
 <section class="view" id="view-tickets">
   <h1>Tickets</h1>
   <div class="deny hidden" id="ticketsDeny">🔒 Admin Command+ ([AC]+) rank required.</div>
-  <p class="muted">[TSA] ticket handlers and Admin Command+. Ticket DM relay. Ticket log channel: 1585543823482818611.</p>
+  <p class="muted">[TSA] ticket handlers and Admin Command+. Ticket log channel: 1585543823482818611.</p>
   <div class="card">
     <label>Ticket ID</label><input id="tkId" placeholder="e.g. 4821" />
     <label style="margin-top:10px">Close reason</label>
@@ -736,7 +736,6 @@
   </div>
 </section>
 
-<!-- ============ ADMIN DM ============ -->
 <section class="view" id="view-dm">
   <h1>Admin DM</h1>
   <div class="deny hidden" id="dmDeny">🔒 Admin Command+ ([AC]+) rank required.</div>
@@ -752,14 +751,13 @@
   </div>
 </section>
 
-<!-- ============ EVENTS ============ -->
 <section class="view" id="view-events">
   <h1>Roblox Hooks</h1>
   <div class="ref-line">
     <strong>Destination reference</strong> · Guild: <strong>1471794985857847382</strong> · Event Logs: <strong>1585543400239931493</strong><br>
     Logs are manual only. Training/tryout hooks post to Event Logs when submitted here or from Roblox via authenticated POST.
   </div>
-  <div class="deny hidden" id="eventsDeny">🔒 Admin Command+ ([AC]+) rank required. Hooks are logged server-side and announced to Discord by coazt.js.</div>
+  <div class="deny hidden" id="eventsDeny">🔒 Admin Command+ ([AC]+) rank required.</div>
   <div class="grid cols-2">
     <div class="card">
       <h2>Training Complete (Auto-Pass)</h2>
@@ -792,11 +790,10 @@
   </div>
 </section>
 
-<!-- ============ AI ============ -->
 <section class="view" id="view-ai">
   <h1>AI Architect 🤖</h1>
   <div class="deny hidden" id="aiDeny">🔒 Admin Command+ ([AC]+) rank required, plus the client-side AI unlock (<code>?ai=ak1</code>).</div>
-  <p class="muted">Drafts are shown before any mutation — nothing commits until you approve. The server checks your rank on every call.</p>
+  <p class="muted">Drafts are shown before any mutation — nothing commits until you approve.</p>
   <div class="card">
     <h2>Conversation</h2>
     <div id="aiThread" class="thread">
@@ -831,33 +828,16 @@
 <div class="toast" id="toast"></div>
 
 <script>
-/* ============================================================
-   CoaztGuard Academy — Portal (v9 — self-diagnostic)
-   • Boot diagnostic banner (API / CORS / stale-Pages / guild)
-   • Token + Roblox username required
-   • Remember-me across localStorage + sessionStorage + IndexedDB
-   • 6 themes × 6 layouts
-   ============================================================ */
 (function(){
 'use strict';
 
 const LS = {
-  apiBase:   'cga.apiBase',
-  prefs:     'cga.displayPrefs',
-  profile:   'cga.profile',
-  memberTok: 'cga.memberToken',
-  directory: 'cga.directory',
-  studio:    'cga.hbState',
-  divisions: 'cga.divisionsCache',
-  theme:     'cga.theme',
-  layout:    'cga.layout',
-  lastView:  'cga.lastView'
+  apiBase:'cga.apiBase', prefs:'cga.displayPrefs', profile:'cga.profile',
+  memberTok:'cga.memberToken', directory:'cga.directory', studio:'cga.hbState',
+  divisions:'cga.divisionsCache', theme:'cga.theme', layout:'cga.layout',
+  lastView:'cga.lastView'
 };
-const SS = {
-  session:   'cga.sessionToken',
-  aiUnlock:  'cga.aiUnlock',
-  profileSS: 'cga.profile.ss'
-};
+const SS = { session:'cga.sessionToken', aiUnlock:'cga.aiUnlock', profileSS:'cga.profile.ss' };
 const DEFAULT_API_BASE = 'https://rochesswispuno.wispbyte.app';
 const GUILD_ID = '1471794985857847382';
 const EVENT_LOG_CHANNEL_ID = '1585543400239931493';
@@ -868,26 +848,15 @@ let API_BASE = (localStorage.getItem(LS.apiBase) || DEFAULT_API_BASE).replace(/\
 if (!localStorage.getItem(LS.apiBase)) localStorage.setItem(LS.apiBase, API_BASE);
 
 const RANK_ORDER = ['LC','MO','HC','AC','CC','OC'];
-const RANK_REQ = {
-  announce: 'AC', dashboard: 'AC', tickets: 'AC', dm: 'AC',
-  events: 'AC', ai: 'AC', studio: 'CC'
-};
+const RANK_REQ = { announce:'AC', dashboard:'AC', tickets:'AC', dm:'AC', events:'AC', ai:'AC', studio:'CC' };
 
 const state = {
-  view: 'home',
-  divisionFilter: 'all',
-  rules: null,
-  divisions: null,
-  user: null,
+  view:'home', divisionFilter:'all', rules:null, divisions:null, user:null,
   sessionToken: sessionStorage.getItem(SS.session) || '',
   aiUnlocked: sessionStorage.getItem(SS.aiUnlock) === '1',
-  aiDraft: null,
-  aiThread: [],
-  hbTemplate: 'SOP',
-  hbMode: 'live-portal',
-  pubKind: 'announcement',
-  memberToken: localStorage.getItem(LS.memberTok) || '',
-  diag: { api: 'pending', cors: 'pending' }
+  aiDraft:null, aiThread:[], hbTemplate:'SOP', hbMode:'live-portal',
+  pubKind:'announcement', memberToken: localStorage.getItem(LS.memberTok) || '',
+  diag:{ api:'pending', cors:'pending' }
 };
 
 const $  = (s, r=document) => r.querySelector(s);
@@ -898,60 +867,28 @@ const esc = s => String(s == null ? '' : s)
 
 function toast(msg, kind=''){
   const el = $('#toast');
-  el.textContent = msg;
-  el.className = 'toast show ' + kind;
+  el.textContent = msg; el.className = 'toast show ' + kind;
   clearTimeout(el._t);
   el._t = setTimeout(()=> el.className = 'toast ' + kind, 3200);
 }
 
-/* ============================================================
-   DIAGNOSTIC BANNER — makes "not loading" obvious and actionable
-   ============================================================ */
 function renderDiag(){
   const el = $('#diagBanner');
   if (!el) return;
-  const { api, cors } = state.diag;
-
-  if (api === 'pending') { el.classList.add('hidden'); return; }
-
+  const { api } = state.diag;
+  if (api === 'pending' || api === 'ok') { el.classList.add('hidden'); return; }
   let cls = 'diag', html = '';
-  if (api === 'ok') {
-    el.classList.add('hidden');
-    return;
-  }
   if (api === 'cors') {
     cls = 'diag warn';
-    html = `<strong>CORS blocked.</strong> The Wispbyte API responded but the browser rejected it.
-      Add <code>https://mrsquidsquid85-sys.github.io</code> to <code>ALLOWED_ORIGINS</code> in <code>coazt.js</code> and restart the bot.`;
+    html = `<strong>CORS blocked.</strong> Add <code>https://mrsquidsquid85-sys.github.io</code> to <code>ALLOWED_ORIGINS</code> in <code>coazt.js</code>.`;
   } else if (api === 'timeout' || api === 'network') {
-    cls = 'diag';
-    html = `<strong>Cannot reach the Wispbyte API.</strong> Tested:
-      <code>${esc(API_BASE)}/api/health</code>.<br>
-      Possible causes: (1) Wispbyte container not exposed on port <code>13614</code>;
-      (2) external URL mismatch — try opening the URL above in a new tab;
-      (3) bot not running (check Wispbyte console for
-      <code>🌐 Portal API running</code>).`;
-  } else if (api === 'stale') {
-    cls = 'diag warn';
-    html = `<strong>Stale GitHub Pages file.</strong> This page is the old build — it doesn't know about the required Roblox username rule.
-      Push the new <code>index.html</code> to the GitHub Pages repo and hard-reload
-      (<code>Ctrl/Cmd + Shift + R</code>).`;
-  } else if (api === 'guild_down') {
-    cls = 'diag warn';
-    html = `<strong>Bot reachable but guild unavailable.</strong> Wait a few seconds and reload.
-      If it persists, confirm <code>GUILD_ID</code> in <code>coazt.js</code> equals
-      <code>${esc(GUILD_ID)}</code> and the bot is in that server.`;
+    html = `<strong>Cannot reach the Wispbyte API.</strong> Tested: <code>${esc(API_BASE)}/api/health</code>.<br>Check Wispbyte console for <code>🌐 Portal API running</code>.`;
   } else {
-    cls = 'diag warn';
-    html = `<strong>API status unknown.</strong> Open <code>${esc(API_BASE)}/api/health</code> in a new tab to check.`;
+    html = `<strong>API status unknown.</strong> Check <code>${esc(API_BASE)}/api/health</code> in a new tab.`;
   }
-  el.className = cls;
-  el.innerHTML = html;
+  el.className = cls; el.innerHTML = html;
 }
 
-/* ============================================================
-   THEME + LAYOUT
-   ============================================================ */
 function applyTheme(name){
   if (!THEMES.includes(name)) name = 'midnight';
   document.documentElement.setAttribute('data-theme', name);
@@ -966,33 +903,24 @@ function applyLayout(name){
   $$('.layout-swatch').forEach(b => b.classList.toggle('active', b.dataset.l === name));
 }
 function initAppearance(){
-  let savedTheme = 'midnight', savedLayout = 'classic';
-  try {
-    savedTheme  = localStorage.getItem(LS.theme)  || 'midnight';
-    savedLayout = localStorage.getItem(LS.layout) || 'classic';
-  } catch(_){}
-  applyTheme(savedTheme);
-  applyLayout(savedLayout);
-  const toggle = $('#appearanceToggle');
-  const panel  = $('#appearancePanel');
-  toggle.addEventListener('click', ()=> panel.classList.toggle('collapsed'));
+  let st = 'midnight', sl = 'classic';
+  try { st = localStorage.getItem(LS.theme) || 'midnight'; sl = localStorage.getItem(LS.layout) || 'classic'; } catch(_){}
+  applyTheme(st); applyLayout(sl);
+  $('#appearanceToggle').addEventListener('click', ()=> $('#appearancePanel').classList.toggle('collapsed'));
   $$('.theme-swatch').forEach(b => b.addEventListener('click', ()=> applyTheme(b.dataset.t)));
   $$('.layout-swatch').forEach(b => b.addEventListener('click', ()=> applyLayout(b.dataset.l)));
 }
 
-/* ---------- Rank helpers ---------- */
 function rankAtLeast(actual, required){
   const a = RANK_ORDER.indexOf(String(actual || '').toUpperCase());
   const r = RANK_ORDER.indexOf(String(required || '').toUpperCase());
-  if (a < 0 || r < 0) return false;
-  return a >= r;
+  return a >= 0 && r >= 0 && a >= r;
 }
 function can(req){ return !!(state.user && state.user.rankTier && rankAtLeast(state.user.rankTier, req)); }
 function isVerified(){ return !!(state.user && state.user.discordId); }
 
-/* ---------- API ---------- */
 async function api(path, opts={}){
-  const url = (API_BASE ? API_BASE.replace(/\/$/,'') : '') + path;
+  const url = (API_BASE || DEFAULT_API_BASE).replace(/\/$/,'') + path;
   const headers = Object.assign({'Content-Type':'application/json'}, opts.headers||{});
   if (state.sessionToken) headers['Authorization'] = 'Bearer ' + state.sessionToken;
   if (state.memberToken)  headers['x-member-token'] = state.memberToken;
@@ -1005,14 +933,11 @@ async function api(path, opts={}){
   if (ct.includes('application/json')) { try { body = await res.json(); } catch(_) { body = null; } }
   else { body = await res.text().catch(()=>null); }
   if (res.status === 401) {
-    state.sessionToken = '';
-    sessionStorage.removeItem(SS.session);
+    state.sessionToken = ''; sessionStorage.removeItem(SS.session);
   }
   if (!res.ok) {
     const msg = (body && body.error) || (typeof body === 'string' && body) || `HTTP ${res.status}`;
-    const err = new Error(msg);
-    err.code = body && body.code;
-    err.status = res.status;
+    const err = new Error(msg); err.code = body && body.code; err.status = res.status;
     throw err;
   }
   return body;
@@ -1021,20 +946,14 @@ async function api(path, opts={}){
 function downloadFile(name, content, mime){
   const blob = new Blob([content], {type: mime});
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
+  a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click();
   setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 
-/* ============================================================
-   REMEMBER-ME
-   ============================================================ */
 const Remember = (()=>{
-  const IDB_NAME = 'cga-remember';
-  const IDB_STORE = 'kv';
+  const IDB_NAME = 'cga-remember', IDB_STORE = 'kv';
   let _db = null;
-
   function openIDB(){
     return new Promise((resolve)=>{
       if (!('indexedDB' in window)) return resolve(null);
@@ -1045,48 +964,29 @@ const Remember = (()=>{
     });
   }
   async function idbSet(k, v){
-    const db = _db || await openIDB();
-    if (!db) return;
-    try {
-      await new Promise((res, rej)=>{
-        const tx = db.transaction(IDB_STORE, 'readwrite');
-        tx.objectStore(IDB_STORE).put(v, k);
-        tx.oncomplete = res; tx.onerror = rej;
-      });
-    } catch(_){}
+    const db = _db || await openIDB(); if (!db) return;
+    try { await new Promise((res, rej)=>{ const tx = db.transaction(IDB_STORE,'readwrite'); tx.objectStore(IDB_STORE).put(v,k); tx.oncomplete=res; tx.onerror=rej; }); } catch(_){}
   }
   async function idbGet(k){
-    const db = _db || await openIDB();
-    if (!db) return null;
-    try {
-      return await new Promise((res, rej)=>{
-        const tx = db.transaction(IDB_STORE, 'readonly');
-        const r = tx.objectStore(IDB_STORE).get(k);
-        r.onsuccess = ()=> res(r.result ?? null);
-        r.onerror   = rej;
-      });
-    } catch(_){ return null; }
+    const db = _db || await openIDB(); if (!db) return null;
+    try { return await new Promise((res, rej)=>{ const tx = db.transaction(IDB_STORE,'readonly'); const r = tx.objectStore(IDB_STORE).get(k); r.onsuccess=()=>res(r.result??null); r.onerror=rej; }); } catch(_){ return null; }
   }
-
   function readAll(){
     let profile = null, token = null;
     try { profile = JSON.parse(localStorage.getItem(LS.profile) || 'null'); } catch(_){}
     try { token = localStorage.getItem(LS.memberTok) || ''; } catch(_){}
-    if (!profile) {
-      try { profile = JSON.parse(sessionStorage.getItem(SS.profileSS) || 'null'); } catch(_){}
-    }
+    if (!profile) { try { profile = JSON.parse(sessionStorage.getItem(SS.profileSS) || 'null'); } catch(_){} }
     return { profile, token };
   }
   async function save(user, token){
-    try { if (user)   localStorage.setItem(LS.profile, JSON.stringify(user)); } catch(_){}
-    try { if (token)  localStorage.setItem(LS.memberTok, token); } catch(_){}
-    try { if (user)   sessionStorage.setItem(SS.profileSS, JSON.stringify(user)); } catch(_){}
+    try { if (user)  localStorage.setItem(LS.profile, JSON.stringify(user)); } catch(_){}
+    try { if (token) localStorage.setItem(LS.memberTok, token); } catch(_){}
+    try { if (user)  sessionStorage.setItem(SS.profileSS, JSON.stringify(user)); } catch(_){}
     if (user)  await idbSet('profile', user);
     if (token) await idbSet('token', token);
   }
   async function hydrateFromIDB(){
-    const p = await idbGet('profile');
-    const t = await idbGet('token');
+    const p = await idbGet('profile'), t = await idbGet('token');
     if (p && !localStorage.getItem(LS.profile)) { try { localStorage.setItem(LS.profile, JSON.stringify(p)); } catch(_){} }
     if (t && !localStorage.getItem(LS.memberTok)) { try { localStorage.setItem(LS.memberTok, t); } catch(_){} }
     if (p) state.user = state.user || p;
@@ -1096,122 +996,69 @@ const Remember = (()=>{
     try { localStorage.removeItem(LS.profile); } catch(_){}
     try { localStorage.removeItem(LS.memberTok); } catch(_){}
     try { sessionStorage.removeItem(SS.profileSS); } catch(_){}
-    idbSet('profile', null);
-    idbSet('token', null);
-    state.user = null;
-    state.memberToken = '';
+    idbSet('profile', null); idbSet('token', null);
+    state.user = null; state.memberToken = '';
   }
   return { readAll, save, hydrateFromIDB, clear };
 })();
 
-/* ============================================================
-   API HEALTH + DIAGNOSTICS
-   ============================================================ */
 async function checkHealth(){
   const pill = $('#apiStatus'), txt = $('#apiStatusText');
-  pill.className = 'status-pill';
-  txt.textContent = 'Checking API…';
+  pill.className = 'status-pill'; txt.textContent = 'Checking API…';
   state.diag.api = 'pending';
-
   const url = (API_BASE || DEFAULT_API_BASE).replace(/\/$/,'') + '/api/health';
-
-  // 10s timeout — Wispbyte can be slow to cold-start
   const ctrl = new AbortController();
   const timer = setTimeout(()=> ctrl.abort(), 10000);
-
   try {
     const res = await fetch(url, { signal: ctrl.signal });
     clearTimeout(timer);
-
-    if (!res.ok) {
-      state.diag.api = 'network';
-      pill.className = 'status-pill bad';
-      txt.textContent = `API error (HTTP ${res.status})`;
-      loadFallbackRules();
-      renderDiag();
-      return;
-    }
+    if (!res.ok) { state.diag.api = 'network'; pill.className = 'status-pill bad'; txt.textContent = `API error (HTTP ${res.status})`; loadFallbackRules(); renderDiag(); return; }
     const h = await res.json().catch(()=>null);
     state.diag.api = 'ok';
     pill.className = 'status-pill ok';
     txt.textContent = `Online · ${h?.slashCommands ?? '?'} slash · ${Math.floor((h?.uptime||0)/60)}m`;
     renderDiag();
-  } catch (e) {
+  } catch(e){
     clearTimeout(timer);
     const msg = (e && e.message) || '';
-
-    if (msg.includes('aborted') || msg.includes('AbortError')) {
-      state.diag.api = 'timeout';
-    } else if (/failed to fetch|network|load failed/i.test(msg)) {
-      // Could be CORS or unreachable. Try a no-cors probe to distinguish.
-      try {
-        await fetch(url, { mode: 'no-cors' });
-        state.diag.api = 'cors';
-      } catch(_) {
-        state.diag.api = 'network';
-      }
-    } else {
-      state.diag.api = 'network';
-    }
+    if (msg.includes('aborted') || msg.includes('AbortError')) state.diag.api = 'timeout';
+    else if (/failed to fetch|network|load failed/i.test(msg)) {
+      try { await fetch(url, { mode:'no-cors' }); state.diag.api = 'cors'; }
+      catch(_) { state.diag.api = 'network'; }
+    } else state.diag.api = 'network';
     pill.className = 'status-pill bad';
-    txt.textContent = state.diag.api === 'cors'
-      ? 'CORS blocked — see banner'
-      : 'Offline (using local fallback)';
-    loadFallbackRules();
-    renderDiag();
+    txt.textContent = state.diag.api === 'cors' ? 'CORS blocked' : 'Offline';
+    loadFallbackRules(); renderDiag();
   }
 }
 
-/* ---------- Identity UI ---------- */
 function refreshIdentityUI(){
   const who = $('#whoBox');
   if (isVerified()) {
     const tier = String(state.user.rankTier || '').toUpperCase();
     const cls = tier ? tier.toLowerCase() : 'lc';
     const label = state.user.displayLabel || state.user.username || state.user.displayName || state.user.discordId;
-    who.innerHTML = `<span class="badge ${esc(cls)}">${esc(state.user.rank || tier || 'Member')}</span>
-      <span>${esc(label)}</span>`;
-  } else {
-    who.innerHTML = '<span class="muted">Not verified — verify from Discord</span>';
-  }
-  const navMap = {
-    studio: RANK_REQ.studio, dashboard: RANK_REQ.dashboard, tickets: RANK_REQ.tickets,
-    dm: RANK_REQ.dm, events: RANK_REQ.events, ai: RANK_REQ.ai
-  };
-  Object.keys(navMap).forEach(v => {
-    const btn = $(`nav.tabs button[data-view="${v}"]`);
-    if (!btn) return;
-    btn.classList.toggle('hidden', !can(navMap[v]));
-  });
-  const setDeny = (id, req) => {
-    const el = $(id);
-    if (el) el.classList.toggle('hidden', can(req));
-  };
-  setDeny('#publishDeny', 'AC');
-  setDeny('#studioDeny', 'CC');
-  setDeny('#dashboardDeny', 'AC');
-  setDeny('#ticketsDeny', 'AC');
-  setDeny('#dmDeny', 'AC');
-  setDeny('#eventsDeny', 'AC');
-  setDeny('#aiDeny', 'AC');
+    who.innerHTML = `<span class="badge ${esc(cls)}">${esc(state.user.rank || tier || 'Member')}</span><span>${esc(label)}</span>`;
+  } else who.innerHTML = '<span class="muted">Not verified — verify from Discord</span>';
+
+  const navMap = { studio:RANK_REQ.studio, dashboard:RANK_REQ.dashboard, tickets:RANK_REQ.tickets, dm:RANK_REQ.dm, events:RANK_REQ.events, ai:RANK_REQ.ai };
+  Object.keys(navMap).forEach(v => { const btn = $(`nav.tabs button[data-view="${v}"]`); if (btn) btn.classList.toggle('hidden', !can(navMap[v])); });
+
+  const setDeny = (id, req) => { const el = $(id); if (el) el.classList.toggle('hidden', can(req)); };
+  setDeny('#publishDeny','AC'); setDeny('#studioDeny','CC'); setDeny('#dashboardDeny','AC');
+  setDeny('#ticketsDeny','AC'); setDeny('#dmDeny','AC'); setDeny('#eventsDeny','AC'); setDeny('#aiDeny','AC');
 
   const rs = $('#rememberState');
   if (rs) {
-    if (isVerified()) {
-      rs.textContent = state.memberToken
-        ? '✓ Remembered on this device — refreshes on load.'
-        : 'Verified this session — not yet remembered (missing memberToken).';
-    } else rs.textContent = '';
+    if (isVerified()) rs.textContent = state.memberToken ? '✓ Remembered on this device — refreshes on load.' : 'Verified this session — not yet remembered.';
+    else rs.textContent = '';
   }
   if (navMap[state.view] && !can(navMap[state.view])) switchView('home');
 }
 
 async function refreshSession(){
   if (!state.sessionToken) { refreshIdentityUI(); return; }
-  try {
-    const r = await api('/api/session');
-    state.user = r.user || state.user;
-  } catch(_) {}
+  try { const r = await api('/api/session'); state.user = r.user || state.user; } catch(_){}
   refreshIdentityUI();
 }
 
@@ -1219,12 +1066,7 @@ async function rehydrateMember({silent=true}={}){
   const stored = Remember.readAll();
   if (stored.profile && !state.user) state.user = stored.profile;
   if (stored.token && !state.memberToken) state.memberToken = stored.token;
-
-  if (!state.memberToken) {
-    refreshIdentityUI();
-    if (!silent) renderProfile();
-    return;
-  }
+  if (!state.memberToken) { refreshIdentityUI(); if (!silent) renderProfile(); return; }
   try {
     const r = await api('/api/verify/status?token=' + encodeURIComponent(state.memberToken));
     if (r && r.verified && r.user) {
@@ -1232,61 +1074,37 @@ async function rehydrateMember({silent=true}={}){
       await Remember.save(r.user, state.memberToken);
       if (!silent) toast('Member status refreshed', 'ok');
     } else {
-      state.memberToken = '';
-      try { localStorage.removeItem(LS.memberTok); } catch(_){}
+      state.memberToken = ''; try { localStorage.removeItem(LS.memberTok); } catch(_){}
       if (!silent) toast('Remembered session expired — verify again.', 'warn');
     }
-  } catch(_) {}
+  } catch(_){}
   refreshIdentityUI();
   if (state.view === 'profiles') renderProfile();
 }
 
-/* ---------- Rules ---------- */
 const FALLBACK_RULES = {
-  serverRules: [
-    'Respect all members and staff.',
-    'No exploiting, hacking, or unauthorized third-party tools.',
-    'Follow CGPC doctrine during trainings, patrols, and tryouts.',
-    'No griefing or interfering with active drills.'
-  ],
-  communityRules: [
-    'Your Roblox username must match your Discord username (case-insensitive). This is required to verify.',
-    'Use appropriate language in all channels.',
-    'No harassment, discrimination, or hate speech.',
-    'Report issues via tickets — do not handle them publicly.'
-  ],
-  websiteRules: [
-    'Never share verification tokens.',
-    'Verification tokens are single-use and expire in 15 minutes.',
-    'Roblox username is required to verify.',
-    'Handbook publishing requires Chief Command tier.',
-    'All privileged actions are audited.'
-  ]
+  serverRules: ['Respect all members and staff.','No exploiting, hacking, or unauthorized third-party tools.','Follow CGPC doctrine during trainings, patrols, and tryouts.','No griefing or interfering with active drills.'],
+  communityRules: ['Your Roblox username must match your Discord username (case-insensitive). This is required to verify.','Use appropriate language in all channels.','No harassment, discrimination, or hate speech.','Report issues via tickets — do not handle them publicly.'],
+  websiteRules: ['Never share verification tokens.','Verification tokens are single-use and expire in 15 minutes.','Roblox username is required to verify.','Handbook publishing requires Chief Command tier.','All privileged actions are audited.']
 };
 function renderRules(r){
   const list = arr => (arr||[]).map(x => `<li>${esc(typeof x==='string'?x:(x.text||x.title||JSON.stringify(x)))}</li>`).join('') || '<li class="muted">No rules configured.</li>';
-  $('#rulesServer').innerHTML    = '<ul>'+list(r.serverRules)+'</ul>';
+  $('#rulesServer').innerHTML = '<ul>'+list(r.serverRules)+'</ul>';
   $('#rulesCommunity').innerHTML = '<ul>'+list(r.communityRules)+'</ul>';
-  $('#rulesWebsite').innerHTML   = '<ul>'+list(r.websiteRules)+'</ul>';
+  $('#rulesWebsite').innerHTML = '<ul>'+list(r.websiteRules)+'</ul>';
 }
 function loadFallbackRules(){ state.rules = FALLBACK_RULES; renderRules(FALLBACK_RULES); }
 async function loadRules(){
   try { const r = await api('/api/portal/rules'); state.rules = r; renderRules(r); }
-  catch(_) { loadFallbackRules(); }
+  catch(_){ loadFallbackRules(); }
 }
 
-/* ---------- Divisions ---------- */
 const FALLBACK_DIVISIONS = {
   handbooks: [
-    { id:'hb-d1', title:'Division 1 Patrol Lane SOP', division:'1', template:'SOP', mode:'live-portal',
-      body:'Coastal patrol lanes, radar watch rotation, perimeter enforcement, entry-to-mid readiness drills.' },
-    { id:'hb-d2', title:'Division 2 SAR Doctrine', division:'2', template:'SOP', mode:'live-portal',
-      body:'Search-and-rescue, boarding/interdiction support, specialized equipment audits, rapid response.' }
+    { id:'hb-d1', title:'Division 1 Patrol Lane SOP', division:'1', template:'SOP', mode:'live-portal', body:'Coastal patrol lanes, radar watch rotation, perimeter enforcement, entry-to-mid readiness drills.' },
+    { id:'hb-d2', title:'Division 2 SAR Doctrine', division:'2', template:'SOP', mode:'live-portal', body:'Search-and-rescue, boarding/interdiction support, specialized equipment audits, rapid response.' }
   ],
-  announcements: [
-    { id:'an-welcome', title:'Welcome to CoaztGuard Academy', division:'all',
-      hostTier:'[OC]', body:'Portal online. Verify via Discord to unlock division content.', timestamp:'' }
-  ],
+  announcements: [{ id:'an-welcome', title:'Welcome to CoaztGuard Academy', division:'all', hostTier:'[OC]', body:'Portal online. Verify via Discord to unlock division content.', timestamp:'' }],
   events: []
 };
 async function loadDivisions(){
@@ -1295,9 +1113,8 @@ async function loadDivisions(){
     state.divisions = d;
     try { localStorage.setItem(LS.divisions, JSON.stringify(d)); } catch(_){}
     renderDivisions();
-  } catch(_) {
-    let cached = null;
-    try { cached = JSON.parse(localStorage.getItem(LS.divisions) || 'null'); } catch(_){}
+  } catch(_){
+    let cached = null; try { cached = JSON.parse(localStorage.getItem(LS.divisions) || 'null'); } catch(_){}
     state.divisions = cached || FALLBACK_DIVISIONS;
     renderDivisions();
   }
@@ -1313,69 +1130,31 @@ function renderDivisions(){
   const hb = filterByDivision(d.handbooks, div);
   const an = filterByDivision(d.announcements, div);
   const ev = filterByDivision(d.events, div);
-  const hbItem = h => `<div style="padding:10px 0;border-bottom:1px solid var(--line)">
-      <strong>${esc(h.title||h.id||'Untitled')}</strong>
-      <span class="badge ${esc((h.division||'all')==='all'?'hc':'mo')}">${esc(h.division||'all')}</span>
-      <div class="muted" style="margin-top:4px">${esc(h.template||'')} · ${esc(h.mode||'')}</div>
-      <div style="margin-top:6px">${esc((h.body||'').slice(0,180))}${(h.body||'').length>180?'…':''}</div>
-    </div>`;
-  const anItem = a => `<div style="padding:10px 0;border-bottom:1px solid var(--line)">
-      <strong>${esc(a.title||'Announcement')}</strong>
-      <div class="muted" style="margin-top:4px">${esc(a.hostTier||a.actor||'')} · ${esc(a.division||'all')} · ${esc(a.schedule||a.timestamp||'')}</div>
-      <div style="margin-top:6px">${esc(a.body||a.text||'')}</div>
-    </div>`;
-  const evItem = e => `<div style="padding:10px 0;border-bottom:1px solid var(--line)">
-      <strong>${esc(e.title||e.name||'Event')}</strong>
-      <div class="muted" style="margin-top:4px">${esc(e.hostTier||e.host||'')} · ${esc(e.division||'all')} · ${esc(e.schedule||'')}</div>
-      <div style="margin-top:6px">${esc(e.notes||e.body||'')}</div>
-    </div>`;
-  const section = (title, items, fn) => `
-    <div class="card">
-      <h2>${esc(title)}</h2>
-      ${items.length ? items.map(fn).join('') : '<p class="muted">None yet.</p>'}
-    </div>`;
-  $('#divContent').innerHTML =
-    section('Handbooks', hb, hbItem) +
-    section('Announcements', an, anItem) +
-    section('Events', ev, evItem);
+  const hbItem = h => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>${esc(h.title||h.id||'Untitled')}</strong> <span class="badge ${esc((h.division||'all')==='all'?'hc':'mo')}">${esc(h.division||'all')}</span><div class="muted" style="margin-top:4px">${esc(h.template||'')} · ${esc(h.mode||'')}</div><div style="margin-top:6px">${esc((h.body||'').slice(0,180))}${(h.body||'').length>180?'…':''}</div></div>`;
+  const anItem = a => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>${esc(a.title||'Announcement')}</strong><div class="muted" style="margin-top:4px">${esc(a.hostTier||a.actor||'')} · ${esc(a.division||'all')} · ${esc(a.schedule||a.timestamp||'')}</div><div style="margin-top:6px">${esc(a.body||a.text||'')}</div></div>`;
+  const evItem = e => `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>${esc(e.title||e.name||'Event')}</strong><div class="muted" style="margin-top:4px">${esc(e.hostTier||e.host||'')} · ${esc(e.division||'all')} · ${esc(e.schedule||'')}</div><div style="margin-top:6px">${esc(e.notes||e.body||'')}</div></div>`;
+  const section = (title, items, fn) => `<div class="card"><h2>${esc(title)}</h2>${items.length ? items.map(fn).join('') : '<p class="muted">None yet.</p>'}</div>`;
+  $('#divContent').innerHTML = section('Handbooks', hb, hbItem) + section('Announcements', an, anItem) + section('Events', ev, evItem);
 }
 
-/* ---------- Profiles / Directory ---------- */
 function loadPrefs(){ try { return JSON.parse(localStorage.getItem(LS.prefs) || '{}'); } catch(_){ return {}; } }
 function savePrefs(p){ localStorage.setItem(LS.prefs, JSON.stringify(p)); renderProfile(); }
 function renderProfile(){
-  const box = $('#profileCard');
-  const prefs = loadPrefs();
-  if (!isVerified()) {
-    box.innerHTML = '<span class="muted">Not verified yet. Complete verification from Discord first.</span>';
-    return;
-  }
+  const box = $('#profileCard'), prefs = loadPrefs();
+  if (!isVerified()) { box.innerHTML = '<span class="muted">Not verified yet. Complete verification from Discord first.</span>'; return; }
   const u = state.user;
   const displayLabel = u.displayLabel || prefs.displayLabel || u.username || u.displayName || u.discordId;
   const avatar = prefs.avatar ? `<img src="${esc(prefs.avatar)}" class="avatar-preview" style="display:block" alt="">` : '';
-  box.innerHTML = `${avatar}
-    <dl class="kv">
-      <dt>Display</dt><dd>${esc(displayLabel||'—')}</dd>
-      <dt>Discord</dt><dd>${esc(u.discordId||'—')}</dd>
-      <dt>Username</dt><dd>${esc(u.username||u.displayName||'—')}</dd>
-      <dt>Rank</dt><dd>${esc(u.rank||'—')}</dd>
-      <dt>Tier</dt><dd>${esc(u.rankTier||'—')}</dd>
-      <dt>Division</dt><dd>${esc(u.division||'—')}</dd>
-      <dt>Roblox</dt><dd>${esc(u.robloxUsername||'—')}${u.robloxId?' ('+esc(u.robloxId)+')':''}</dd>
-      <dt>Verified</dt><dd>${esc(u.verifiedAt||'—')}</dd>
-      <dt>Bio</dt><dd>${esc(prefs.bio||'—')}</dd>
-    </dl>`;
+  box.innerHTML = `${avatar}<dl class="kv"><dt>Display</dt><dd>${esc(displayLabel||'—')}</dd><dt>Discord</dt><dd>${esc(u.discordId||'—')}</dd><dt>Username</dt><dd>${esc(u.username||u.displayName||'—')}</dd><dt>Rank</dt><dd>${esc(u.rank||'—')}</dd><dt>Tier</dt><dd>${esc(u.rankTier||'—')}</dd><dt>Division</dt><dd>${esc(u.division||'—')}</dd><dt>Roblox</dt><dd>${esc(u.robloxUsername||'—')}${u.robloxId?' ('+esc(u.robloxId)+')':''}</dd><dt>Verified</dt><dd>${esc(u.verifiedAt||'—')}</dd><dt>Bio</dt><dd>${esc(prefs.bio||'—')}</dd></dl>`;
   $('#editLabel').value = prefs.displayLabel || u.displayLabel || '';
   $('#editBio').value = prefs.bio || '';
   $('#editAvatar').value = prefs.avatar || '';
   updateAvatarPreview();
 }
 function updateAvatarPreview(){
-  const url = $('#editAvatar').value.trim();
-  const img = $('#avatarPreview');
+  const url = $('#editAvatar').value.trim(), img = $('#avatarPreview');
   img.onerror = () => { img.removeAttribute('src'); img.style.display = 'none'; };
-  if (url) { img.src = url; img.style.display = 'block'; }
-  else { img.removeAttribute('src'); img.style.display = 'none'; }
+  if (url) { img.src = url; img.style.display = 'block'; } else { img.removeAttribute('src'); img.style.display = 'none'; }
 }
 function loadDirectory(){ try { return JSON.parse(localStorage.getItem(LS.directory) || '[]'); } catch(_){ return []; } }
 function saveDirectory(arr){ localStorage.setItem(LS.directory, JSON.stringify(arr)); renderDirectory($('#dirSearch').value); }
@@ -1386,26 +1165,14 @@ function renderDirectory(filter=''){
   const box = $('#directoryTable');
   if (!all.length) { box.innerHTML = '<span class="muted">No directory loaded. Click Refresh from API.</span>'; return; }
   if (!list.length) { box.innerHTML = '<span class="muted">No matches.</span>'; return; }
-  box.innerHTML = `<table>
-    <thead><tr><th>Display</th><th>Discord</th><th>Roblox</th><th>Rank</th><th>Division</th></tr></thead>
-    <tbody>${list.slice(0,100).map(u=>`
-      <tr><td>${esc(u.displayLabel||u.username||'')}</td><td>${esc(u.discordId||'')}</td>
-      <td>${esc(u.robloxUsername||'')}</td><td>${esc(u.rank||'')}</td><td>${esc(u.division||'')}</td></tr>`).join('')}
-    </tbody></table>`;
+  box.innerHTML = `<table><thead><tr><th>Display</th><th>Discord</th><th>Roblox</th><th>Rank</th><th>Division</th></tr></thead><tbody>${list.slice(0,100).map(u=>`<tr><td>${esc(u.displayLabel||u.username||'')}</td><td>${esc(u.discordId||'')}</td><td>${esc(u.robloxUsername||'')}</td><td>${esc(u.rank||'')}</td><td>${esc(u.division||'')}</td></tr>`).join('')}</tbody></table>`;
 }
 
-/* ---------- Views ---------- */
 const VIEW_LOADERS = {
-  home:      ()=> loadRules(),
-  divisions: ()=> loadDivisions(),
-  verify:    ()=>{},
-  profiles:  ()=> { renderProfile(); renderDirectory($('#dirSearch').value); },
-  studio:    ()=> renderStudio(),
-  dashboard: ()=>{},
-  tickets:   ()=>{},
-  dm:        ()=>{},
-  events:    ()=>{},
-  ai:        ()=> aiThreadRender()
+  home: ()=> loadRules(), divisions: ()=> loadDivisions(), verify: ()=>{},
+  profiles: ()=> { renderProfile(); renderDirectory($('#dirSearch').value); },
+  studio: ()=> renderStudio(), dashboard: ()=>{}, tickets: ()=>{}, dm: ()=>{},
+  events: ()=>{}, ai: ()=> aiThreadRender()
 };
 function switchView(name){
   const req = { studio:'CC', dashboard:'AC', tickets:'AC', dm:'AC', events:'AC', ai:'AC' }[name];
@@ -1418,7 +1185,9 @@ function switchView(name){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
-/* ---------- Verify ---------- */
+/* ---------- Verify — two-step: start → confirm ---------- */
+let pendingVerifyDiscordId = null;
+
 async function submitVerify(){
   const token = $('#verifyToken').value.trim();
   const rName = $('#verifyRobloxName').value.trim();
@@ -1433,69 +1202,105 @@ async function submitVerify(){
   if (rId)   payload.robloxId        = rId;
 
   const out = $('#verifyResult');
-  out.textContent = 'Submitting…';
-  try {
-    const res = await api('/api/verify/complete', { method:'POST', body: JSON.stringify(payload) });
-    if (!res || !res.user) throw new Error('Server did not return a user.');
-    state.user = res.user;
-    if (res.sessionToken) { state.sessionToken = res.sessionToken; sessionStorage.setItem(SS.session, res.sessionToken); }
-    if (res.memberToken) { state.memberToken = res.memberToken; await Remember.save(res.user, res.memberToken); }
-    else { await Remember.save(res.user, state.memberToken); }
+  out.textContent = 'Sending verification code…';
 
-    const accepted = [];
-    if (res.user.robloxUsername) accepted.push(`Roblox: ${res.user.robloxUsername}`);
-    if (res.user.robloxId)       accepted.push(`Roblox ID: ${res.user.robloxId}`);
-    if (res.user.username)       accepted.push(`Discord: ${res.user.username}`);
-    if (res.user.discordId)      accepted.push(`Discord ID: ${res.user.discordId}`);
-    out.innerHTML = '<span class="badge ok">Verified</span> ' +
-      esc(res.message || 'Verification complete.') +
-      (accepted.length ? `<div class="muted" style="margin-top:6px">Linked: ${esc(accepted.join(' · '))}</div>` : '');
-    refreshIdentityUI();
-    if (can('AC')) switchView('dashboard'); else switchView('divisions');
+  try {
+    const res = await api('/api/verify/start', { method:'POST', body: JSON.stringify(payload) });
+    if (!res || !res.codeSent) throw new Error('Server did not send a code.');
+
+    pendingVerifyDiscordId = res.discordId || (dId ? String(dId).trim() : null) || null;
+
+    if (!pendingVerifyDiscordId) {
+      out.innerHTML = '<span class="badge warn">Code sent</span> Enter your Discord ID above and click Send Verification Code again.';
+      return;
+    }
+
+    out.innerHTML = '<span class="badge ok">Code sent</span> Check your Discord DMs for the 6-character code, then enter it below.';
+    $('#verifyCodeStep').classList.remove('hidden');
+    $('#verifyCode').focus();
+    toast('Verification code sent to your Discord DMs', 'ok');
   } catch(e){
     let msg = e.message || 'Verification failed';
     if (e.code === 'NOT_IN_GUILD') msg = 'You are not in the CoaztGuard Academy Discord server. Join first, then verify.';
-    else if (e.code === 'USERNAME_MISMATCH') msg = 'Your Roblox username must match your Discord username (case-insensitive). Rename on Roblox and retry.';
+    else if (e.code === 'USERNAME_MISMATCH') msg = 'Your Roblox username must match your Discord username (case-insensitive).';
     else if (e.code === 'TOKEN_INVALID') msg = 'Invalid verification token. Return to Discord and click Verify again.';
     else if (e.code === 'TOKEN_EXPIRED') msg = 'Verification token expired. Return to Discord and click Verify again.';
+    else if (e.code === 'DM_FAILED') msg = 'Could not DM you on Discord. Enable DMs from server members and try again.';
+    else if (e.code === 'RBX_NOT_FOUND') msg = 'Could not find that Roblox username. Double-check the spelling.';
+    out.innerHTML = '<span class="badge err">Failed</span> ' + esc(msg);
+  }
+}
+
+async function confirmVerifyCode(){
+  const code = $('#verifyCode').value.trim().toUpperCase();
+  const out = $('#verifyResult');
+  if (!code) { toast('Enter the code from your Discord DM', 'err'); $('#verifyCode').focus(); return; }
+  if (!pendingVerifyDiscordId) {
+    pendingVerifyDiscordId = ($('#verifyDiscordId')?.value || '').trim() || null;
+    if (!pendingVerifyDiscordId) {
+      out.innerHTML = '<span class="badge err">Missing Discord ID</span> Fill the optional Discord ID field and click Send Verification Code again.';
+      return;
+    }
+  }
+  out.textContent = 'Confirming…';
+
+  try {
+    const res = await api('/api/verify/confirm', {
+      method:'POST',
+      body: JSON.stringify({ discordId: pendingVerifyDiscordId, code })
+    });
+    if (!res || !res.user) throw new Error('Server did not return a user.');
+
+    state.user = res.user;
+    if (res.memberToken) {
+      state.memberToken = res.memberToken;
+      await Remember.save(res.user, res.memberToken);
+    } else {
+      await Remember.save(res.user, state.memberToken);
+    }
+
+    out.innerHTML = '<span class="badge ok">Verified</span> ' +
+      esc(res.message || 'Verification complete. Welcome to CoaztGuard Academy.') +
+      `<div class="muted" style="margin-top:6px">Rank: ${esc(res.user.rank || '—')} · Tier: ${esc(res.user.rankTier || '—')} · Roblox: ${esc(res.user.robloxUsername || '—')}</div>`;
+
+    $('#verifyCodeStep').classList.add('hidden');
+    $('#verifyCode').value = '';
+    pendingVerifyDiscordId = null;
+
+    refreshIdentityUI();
+    if (can('AC')) switchView('dashboard'); else switchView('divisions');
+  } catch(e){
+    let msg = e.message || 'Confirmation failed';
+    if (e.code === 'CODE_WRONG') msg = 'That code is incorrect. Check your Discord DMs and try again.';
+    else if (e.code === 'CODE_EXPIRED') msg = 'The code expired (10 minutes). Click Send Verification Code to get a new one.';
+    else if (e.code === 'CODE_INVALID') msg = 'No pending code. Click Send Verification Code first.';
     out.innerHTML = '<span class="badge err">Failed</span> ' + esc(msg);
   }
 }
 
 async function forgetMember(){
   const tok = state.memberToken;
-  Remember.clear();
-  refreshIdentityUI();
-  renderProfile();
+  Remember.clear(); refreshIdentityUI(); renderProfile();
   toast('Remembered member cleared on this device.', 'ok');
   if (tok) { try { await api('/api/verify/forget', { method:'POST', body: JSON.stringify({ token: tok }) }); } catch(_){} }
 }
 
-/* ---------- Roblox lookup ---------- */
 async function robloxLookup(){
-  const q = $('#rlQuery').value.trim();
-  const out = $('#rlResult');
+  const q = $('#rlQuery').value.trim(), out = $('#rlResult');
   if (!q) { toast('Enter username or ID', 'err'); return; }
   out.textContent = 'Looking up…';
   try {
     const res = await api('/api/roblox/lookup', { method:'POST',
       body: JSON.stringify(/^\d+$/.test(q) ? { robloxId:q } : { robloxUsername:q }) });
     const u = res.user || res;
-    out.innerHTML = `<dl class="kv">
-      <dt>ID</dt><dd>${esc(u.id||'—')}</dd>
-      <dt>Username</dt><dd>${esc(u.name||u.robloxUsername||'—')}</dd>
-      <dt>Display</dt><dd>${esc(u.displayName||'—')}</dd>
-      <dt>Created</dt><dd>${esc((u.created||'').slice(0,10)||'—')}</dd>
-    </dl>`;
+    out.innerHTML = `<dl class="kv"><dt>ID</dt><dd>${esc(u.id||'—')}</dd><dt>Username</dt><dd>${esc(u.name||u.robloxUsername||'—')}</dd><dt>Display</dt><dd>${esc(u.displayName||'—')}</dd><dt>Created</dt><dd>${esc((u.created||'').slice(0,10)||'—')}</dd></dl>`;
   } catch(e){ out.innerHTML = '<span class="badge err">Lookup failed</span> ' + esc(e.message); }
 }
 
-/* ---------- Dashboard ---------- */
 async function rankChange(){
   try {
     const r = await api('/api/rank/change', { method:'POST', body: JSON.stringify({
-      discordId: $('#rcId').value.trim(), action: $('#rcAction').value,
-      reason: $('#rcReason').value.trim()
+      discordId: $('#rcId').value.trim(), action: $('#rcAction').value, reason: $('#rcReason').value.trim()
     })});
     toast('Rank updated: ' + (r.user?.rank || 'ok'), 'ok'); loadLogs();
   } catch(e){ toast(e.message, 'err'); }
@@ -1503,9 +1308,7 @@ async function rankChange(){
 async function muteUser(){
   try {
     await api('/api/discipline/mute', { method:'POST', body: JSON.stringify({
-      discordId: $('#mtId').value.trim(),
-      durationMinutes: Number($('#mtMin').value),
-      reason: $('#mtReason').value.trim()
+      discordId: $('#mtId').value.trim(), durationMinutes: Number($('#mtMin').value), reason: $('#mtReason').value.trim()
     })});
     toast('User muted', 'ok'); loadLogs();
   } catch(e){ toast(e.message, 'err'); }
@@ -1533,17 +1336,10 @@ async function loadLogs(){
     const r = await api('/api/logs/mod');
     const logs = (r && r.logs) || [];
     if (!logs.length) { box.innerHTML = '<div class="muted">No logs.</div>'; return; }
-    box.innerHTML = logs.slice(0,100).map(l => `
-      <div><span class="ts">${esc(l.timestamp||l.ts||'')}</span>
-        <span class="badge ac">${esc(l.type||l.action||'log')}</span>
-        ${esc(l.actorName||l.actor||'system')} — ${esc(l.summary||l.reason||l.message||'')}</div>
-    `).join('');
-  } catch(e){
-    box.innerHTML = '<div class="muted">Logs unavailable: ' + esc(e.message) + '</div>';
-  }
+    box.innerHTML = logs.slice(0,100).map(l => `<div><span class="ts">${esc(l.timestamp||l.ts||'')}</span> <span class="badge ac">${esc(l.type||l.action||'log')}</span> ${esc(l.actorName||l.actor||'system')} — ${esc(l.summary||l.reason||l.message||'')}</div>`).join('');
+  } catch(e){ box.innerHTML = '<div class="muted">Logs unavailable: ' + esc(e.message) + '</div>'; }
 }
 
-/* ---------- Tickets ---------- */
 async function ticketAction(kind){
   const id = $('#tkId').value.trim();
   if (!id) return toast('Ticket ID required', 'err');
@@ -1551,42 +1347,28 @@ async function ticketAction(kind){
   try {
     let res;
     if (kind === 'claim') res = await api(`/api/tickets/${encodeURIComponent(id)}/claim`, { method:'POST', body:'{}' });
-    else if (kind === 'close') {
-      const reason = $('#tkCloseReason').value.trim() || 'closed via portal';
-      res = await api(`/api/tickets/${encodeURIComponent(id)}/close`, { method:'POST', body: JSON.stringify({ reason }) });
-    } else if (kind === 'reply') {
-      res = await api(`/api/tickets/${encodeURIComponent(id)}/message`, { method:'POST', body: JSON.stringify({ message: $('#tkMsg').value }) });
-      $('#tkMsg').value = '';
-    }
+    else if (kind === 'close') { const reason = $('#tkCloseReason').value.trim() || 'closed via portal'; res = await api(`/api/tickets/${encodeURIComponent(id)}/close`, { method:'POST', body: JSON.stringify({ reason }) }); }
+    else if (kind === 'reply') { res = await api(`/api/tickets/${encodeURIComponent(id)}/message`, { method:'POST', body: JSON.stringify({ message: $('#tkMsg').value }) }); $('#tkMsg').value = ''; }
     out.innerHTML = '<span class="badge ok">' + esc(kind) + '</span> ' + esc(res?.message || 'OK');
-  } catch(e){
-    out.innerHTML = '<span class="badge err">' + esc(kind) + ' failed</span> ' + esc(e.message);
-  }
+  } catch(e){ out.innerHTML = '<span class="badge err">' + esc(kind) + ' failed</span> ' + esc(e.message); }
 }
 
-/* ---------- Admin DM ---------- */
 async function dmSend(){
-  const id = $('#dmId').value.trim();
+  const id = $('#dmId').value.trim(), out = $('#dmResult');
   if (!id) return toast('Recipient ID required', 'err');
-  const out = $('#dmResult');
   try {
-    const res = await api('/api/dm/' + encodeURIComponent(id) + '/send', { method:'POST',
-      body: JSON.stringify({ message: $('#dmMsg').value }) });
+    const res = await api('/api/dm/' + encodeURIComponent(id) + '/send', { method:'POST', body: JSON.stringify({ message: $('#dmMsg').value }) });
     out.innerHTML = '<span class="badge ok">Sent</span> ' + esc(res?.message || 'DM sent.');
     $('#dmMsg').value = '';
   } catch(e){ out.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); }
 }
 async function dmBlock(){
-  const id = $('#dmId').value.trim();
+  const id = $('#dmId').value.trim(), out = $('#dmResult');
   if (!id) return toast('Recipient ID required', 'err');
-  const out = $('#dmResult');
-  try {
-    await api('/api/dm/' + encodeURIComponent(id) + '/block', { method:'POST', body: JSON.stringify({ blocked:true }) });
-    out.innerHTML = '<span class="badge warn">Blocked</span> DM thread blocked.';
-  } catch(e){ out.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); }
+  try { await api('/api/dm/' + encodeURIComponent(id) + '/block', { method:'POST', body: JSON.stringify({ blocked:true }) }); out.innerHTML = '<span class="badge warn">Blocked</span> DM thread blocked.'; }
+  catch(e){ out.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); }
 }
 
-/* ---------- Roblox hooks ---------- */
 async function trainingComplete(){
   const out = $('#trResult');
   const attendees = $('#trAttendees').value.split(',').map(x=>x.trim()).filter(Boolean);
@@ -1594,13 +1376,10 @@ async function trainingComplete(){
   const eventId = 'tr-' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
   try {
     const res = await api('/api/roblox/training/complete', { method:'POST', body: JSON.stringify({
-      trainingName: $('#trName').value.trim(),
-      instructorId: $('#trInst').value.trim(),
+      trainingName: $('#trName').value.trim(), instructorId: $('#trInst').value.trim(),
       attendeeIds: attendees, notes: $('#trNotes').value.trim(), eventId
     })});
-    out.innerHTML = '<span class="badge ok">Logged</span> ' +
-      esc(res?.message || `Promoted ${res?.promoted?.length ?? attendees.length} attendee(s).`) +
-      `<div class="muted" style="margin-top:6px">eventId: <code>${esc(res?.eventId || eventId)}</code> · channel ${esc(EVENT_LOG_CHANNEL_ID)}</div>`;
+    out.innerHTML = '<span class="badge ok">Logged</span> ' + esc(res?.message || `Promoted ${res?.promoted?.length ?? attendees.length} attendee(s).`) + `<div class="muted" style="margin-top:6px">eventId: <code>${esc(res?.eventId || eventId)}</code> · channel ${esc(EVENT_LOG_CHANNEL_ID)}</div>`;
     loadLogs();
   } catch(e){ out.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); }
 }
@@ -1610,86 +1389,30 @@ async function tryoutComplete(){
   const eventId = 'ty-' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
   try {
     const res = await api('/api/roblox/tryout/complete', { method:'POST', body: JSON.stringify({
-      tryoutName: $('#tyName').value.trim(), division: $('#tyDiv').value,
-      hostId: $('#tyHost').value.trim(), passedIds: passed,
-      assets: $('#tyAssets').value.split(',').map(x=>x.trim()).filter(Boolean),
+      tryoutName: $('#tyName').value.trim(), division: $('#tyDiv').value, hostId: $('#tyHost').value.trim(),
+      passedIds: passed, assets: $('#tyAssets').value.split(',').map(x=>x.trim()).filter(Boolean),
       notes: $('#tyNotes').value.trim(), eventId
     })});
-    out.innerHTML = '<span class="badge ok">Logged</span> ' +
-      esc(res?.message || `Recorded tryout · passed ${res?.count ?? passed.length}.`) +
-      `<div class="muted" style="margin-top:6px">eventId: <code>${esc(res?.eventId || eventId)}</code> · channel ${esc(EVENT_LOG_CHANNEL_ID)}</div>`;
+    out.innerHTML = '<span class="badge ok">Logged</span> ' + esc(res?.message || `Recorded tryout · passed ${res?.count ?? passed.length}.`) + `<div class="muted" style="margin-top:6px">eventId: <code>${esc(res?.eventId || eventId)}</code> · channel ${esc(EVENT_LOG_CHANNEL_ID)}</div>`;
     loadLogs();
   } catch(e){ out.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); }
 }
 
-/* ---------- Studio ---------- */
 const HB_TEMPLATES = ['SOP','Training','Tryout','Comms','Safety','Command'];
-const HB_MODES = [
-  { id:'live-portal',  label:'LIVE' },
-  { id:'draft-queue',  label:'DRAFT' },
-  { id:'pinned-alert', label:'PIN' },
-  { id:'discord-sync', label:'DISC' },
-  { id:'md-export',    label:'MD' },
-  { id:'html-export',  label:'HTML' }
-];
+const HB_MODES = [{id:'live-portal',label:'LIVE'},{id:'draft-queue',label:'DRAFT'},{id:'pinned-alert',label:'PIN'},{id:'discord-sync',label:'DISC'},{id:'md-export',label:'MD'},{id:'html-export',label:'HTML'}];
 function renderMatrix(){
-  const tplBox = $('#hbTemplateMatrix');
-  const modeBox = $('#hbModeMatrix');
-  tplBox.innerHTML = HB_TEMPLATES.map(t =>
-    `<button type="button" data-tpl="${esc(t)}" class="${state.hbTemplate===t?'active':''}">${esc(t)}</button>`).join('');
-  modeBox.innerHTML = HB_MODES.map(m =>
-    `<button type="button" data-mode="${esc(m.id)}" class="${state.hbMode===m.id?'active':''}">${esc(m.label)}</button>`).join('');
-  tplBox.querySelectorAll('button').forEach(b => b.addEventListener('click', ()=>{
-    state.hbTemplate = b.dataset.tpl; renderMatrix(); autosaveDraft();
-  }));
-  modeBox.querySelectorAll('button').forEach(b => b.addEventListener('click', ()=>{
-    state.hbMode = b.dataset.mode; renderMatrix(); autosaveDraft();
-  }));
+  const tplBox = $('#hbTemplateMatrix'), modeBox = $('#hbModeMatrix');
+  tplBox.innerHTML = HB_TEMPLATES.map(t => `<button type="button" data-tpl="${esc(t)}" class="${state.hbTemplate===t?'active':''}">${esc(t)}</button>`).join('');
+  modeBox.innerHTML = HB_MODES.map(m => `<button type="button" data-mode="${esc(m.id)}" class="${state.hbMode===m.id?'active':''}">${esc(m.label)}</button>`).join('');
+  tplBox.querySelectorAll('button').forEach(b => b.addEventListener('click', ()=>{ state.hbTemplate = b.dataset.tpl; renderMatrix(); autosaveDraft(); }));
+  modeBox.querySelectorAll('button').forEach(b => b.addEventListener('click', ()=>{ state.hbMode = b.dataset.mode; renderMatrix(); autosaveDraft(); }));
 }
-function collectHandbook(){
-  return { id: 'hb-' + Date.now(), title: $('#hbTitle').value.trim(),
-    template: state.hbTemplate, division: $('#hbDivision').value,
-    mode: state.hbMode, body: $('#hbBody').value };
-}
-function renderHbPreview(h){
-  $('#hbPreviewBox').innerHTML = `
-    <h3>${esc(h.title || 'Untitled')}</h3>
-    <div class="pill-row">
-      <span class="pill">${esc(h.template)}</span>
-      <span class="pill">${esc(h.division==='all'?'Academy-Wide':'Division '+h.division)}</span>
-      <span class="pill">${esc(h.mode)}</span>
-    </div>
-    <pre style="white-space:pre-wrap;font-family:var(--mono);font-size:12px;color:var(--ink);margin-top:12px">${esc(h.body)}</pre>`;
-}
-function autosaveDraft(){
-  try {
-    localStorage.setItem(LS.studio, JSON.stringify({
-      title: $('#hbTitle').value, body: $('#hbBody').value,
-      division: $('#hbDivision').value, template: state.hbTemplate, mode: state.hbMode
-    }));
-  } catch(_){}
-}
-function restoreDraft(){
-  try {
-    const d = JSON.parse(localStorage.getItem(LS.studio) || 'null');
-    if (!d) return;
-    $('#hbTitle').value = d.title || ''; $('#hbBody').value = d.body || '';
-    $('#hbDivision').value = d.division || 'all';
-    state.hbTemplate = d.template || 'SOP'; state.hbMode = d.mode || 'live-portal';
-  } catch(_){}
-}
+function collectHandbook(){ return { id:'hb-'+Date.now(), title:$('#hbTitle').value.trim(), template:state.hbTemplate, division:$('#hbDivision').value, mode:state.hbMode, body:$('#hbBody').value }; }
+function renderHbPreview(h){ $('#hbPreviewBox').innerHTML = `<h3>${esc(h.title||'Untitled')}</h3><div class="pill-row"><span class="pill">${esc(h.template)}</span><span class="pill">${esc(h.division==='all'?'Academy-Wide':'Division '+h.division)}</span><span class="pill">${esc(h.mode)}</span></div><pre style="white-space:pre-wrap;font-family:var(--mono);font-size:12px;color:var(--ink);margin-top:12px">${esc(h.body)}</pre>`; }
+function autosaveDraft(){ try { localStorage.setItem(LS.studio, JSON.stringify({ title:$('#hbTitle').value, body:$('#hbBody').value, division:$('#hbDivision').value, template:state.hbTemplate, mode:state.hbMode })); } catch(_){} }
+function restoreDraft(){ try { const d = JSON.parse(localStorage.getItem(LS.studio) || 'null'); if (!d) return; $('#hbTitle').value = d.title||''; $('#hbBody').value = d.body||''; $('#hbDivision').value = d.division||'all'; state.hbTemplate = d.template||'SOP'; state.hbMode = d.mode||'live-portal'; } catch(_){} }
 function renderStudio(){ restoreDraft(); renderMatrix(); }
-function buildStyledHtml(h){
-  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(h.title)}</title>
-<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#111}
-h1{border-bottom:2px solid #c9a227;padding-bottom:8px}
-.meta{color:#666;font-size:13px;margin-bottom:20px}
-pre{background:#f4f4f4;padding:14px;border-radius:8px;white-space:pre-wrap;font-family:ui-monospace,monospace}
-</style></head><body>
-<h1>${esc(h.title)}</h1>
-<p class="meta">${esc(h.template)} · ${esc(h.division==='all'?'Academy-Wide':'Division '+h.division)} · ${esc(h.mode)}</p>
-<pre>${esc(h.body)}</pre></body></html>`;
-}
+function buildStyledHtml(h){ return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(h.title)}</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#111}h1{border-bottom:2px solid #c9a227;padding-bottom:8px}.meta{color:#666;font-size:13px;margin-bottom:20px}pre{background:#f4f4f4;padding:14px;border-radius:8px;white-space:pre-wrap;font-family:ui-monospace,monospace}</style></head><body><h1>${esc(h.title)}</h1><p class="meta">${esc(h.template)} · ${esc(h.division==='all'?'Academy-Wide':'Division '+h.division)} · ${esc(h.mode)}</p><pre>${esc(h.body)}</pre></body></html>`; }
 async function hbPublish(){
   if (!can('CC')) return toast('Chief Command rank required.', 'err');
   const h = collectHandbook();
@@ -1701,43 +1424,28 @@ async function hbPublish(){
     await api('/api/portal/handbooks', { method:'POST', body: JSON.stringify(h) });
     const label = { 'live-portal':'Published live','draft-queue':'Queued as draft','pinned-alert':'Published + pinned','discord-sync':'Published + Discord sync' }[h.mode] || h.mode;
     toast(label, 'ok');
-    const indicator =
-      (h.mode === 'pinned-alert' ? '<span class="badge hc">PINNED</span> ' : '') +
-      (h.mode === 'draft-queue'  ? '<span class="badge warn">DRAFT QUEUE</span> ' : '') +
-      (h.mode === 'discord-sync' ? '<span class="badge ok">DISCORD SYNC</span> ' : '');
-    $('#hbPreviewBox').insertAdjacentHTML('afterbegin',
-      `<div style="margin-bottom:10px">${indicator}<span class="badge ok">${esc(label)}</span></div>`);
+    const indicator = (h.mode==='pinned-alert'?'<span class="badge hc">PINNED</span> ':'') + (h.mode==='draft-queue'?'<span class="badge warn">DRAFT QUEUE</span> ':'') + (h.mode==='discord-sync'?'<span class="badge ok">DISCORD SYNC</span> ':'');
+    $('#hbPreviewBox').insertAdjacentHTML('afterbegin', `<div style="margin-bottom:10px">${indicator}<span class="badge ok">${esc(label)}</span></div>`);
     loadDivisions();
   } catch(e){ toast(e.message, 'err'); }
 }
 
-/* ---------- AI ---------- */
 function aiThreadRender(){
   const box = $('#aiThread');
   if (!box) return;
   const thread = state.aiThread || [];
   if (!thread.length) { box.innerHTML = '<div class="muted">No messages yet.</div>'; return; }
-  box.innerHTML = thread.map(m => `
-    <div class="msg">
-      <span class="badge ${m.role==='user'?'mo':'ac'}">${esc(m.role)}</span>
-      <span class="muted"> ${esc(m.ts)}</span>
-      <div style="margin-top:6px;white-space:pre-wrap">${esc(m.text)}</div>
-    </div>`).join('');
+  box.innerHTML = thread.map(m => `<div class="msg"><span class="badge ${m.role==='user'?'mo':'ac'}">${esc(m.role)}</span><span class="muted"> ${esc(m.ts)}</span><div style="margin-top:6px;white-space:pre-wrap">${esc(m.text)}</div></div>`).join('');
   box.scrollTop = box.scrollHeight;
 }
-function aiThreadPush(role, text){
-  state.aiThread = state.aiThread || [];
-  state.aiThread.push({ role, text, ts: new Date().toLocaleTimeString() });
-  aiThreadRender();
-}
+function aiThreadPush(role, text){ state.aiThread = state.aiThread || []; state.aiThread.push({ role, text, ts: new Date().toLocaleTimeString() }); aiThreadRender(); }
 async function aiDraft(){
   if (!can('AC')) return toast('Admin Command+ rank required.', 'err');
   if (!state.aiUnlocked) return toast('AI Architect not unlocked (?ai=ak1).', 'err');
   const prompt = $('#aiPrompt').value.trim();
   if (!prompt) return toast('Enter a request', 'err');
   aiThreadPush('user', prompt);
-  const box = $('#aiDraftBox');
-  box.innerHTML = '<span class="muted">Drafting…</span>';
+  const box = $('#aiDraftBox'); box.innerHTML = '<span class="muted">Drafting…</span>';
   try {
     const history = (state.aiThread || []).slice(-10).map(m => ({ role:m.role, content:m.text }));
     const res = await api('/api/ai/architect', { method:'POST', body: JSON.stringify({ prompt, mode:'draft', history }) });
@@ -1746,18 +1454,13 @@ async function aiDraft(){
     aiThreadPush('architect', summary);
     box.innerHTML = `<pre style="white-space:pre-wrap;font-family:var(--mono);font-size:12px;color:var(--ink)">${esc(JSON.stringify(res, null, 2))}</pre>`;
     $('#aiPrompt').value = '';
-  } catch(e){
-    aiThreadPush('architect', 'ERROR: ' + e.message);
-    box.innerHTML = '<span class="badge err">Draft failed</span> ' + esc(e.message);
-  }
+  } catch(e){ aiThreadPush('architect', 'ERROR: ' + e.message); box.innerHTML = '<span class="badge err">Draft failed</span> ' + esc(e.message); }
 }
 async function aiCommit(){
   if (!state.aiDraft) return;
   const lastUser = (state.aiThread || []).filter(m=>m.role==='user').slice(-1)[0];
   try {
-    const res = await api('/api/ai/architect', { method:'POST', body: JSON.stringify({
-      prompt: lastUser ? lastUser.text : '', mode:'commit', draft: state.aiDraft
-    })});
+    const res = await api('/api/ai/architect', { method:'POST', body: JSON.stringify({ prompt: lastUser?lastUser.text:'', mode:'commit', draft: state.aiDraft }) });
     const rev = res && res.revisionId ? ` (rev ${res.revisionId})` : '';
     aiThreadPush('architect', 'Committed' + rev);
     toast('Committed' + rev, 'ok');
@@ -1768,34 +1471,21 @@ async function aiCommit(){
   } catch(e){ toast(e.message, 'err'); }
 }
 
-/* ---------- Publish announcements / events ---------- */
 async function postAnnouncement(){
   if (!can('AC')) return toast('Admin Command+ rank required.', 'err');
-  const payload = { title: $('#anTitle').value.trim(), body: $('#anBody').value.trim(),
-    division: $('#anDiv').value, timestamp: new Date().toISOString() };
+  const payload = { title:$('#anTitle').value.trim(), body:$('#anBody').value.trim(), division:$('#anDiv').value, timestamp:new Date().toISOString() };
   if (!payload.title || !payload.body) return toast('Title and body required', 'err');
-  try {
-    await api('/api/portal/announcements', { method:'POST', body: JSON.stringify(payload) });
-    toast('Announcement posted', 'ok');
-    $('#anTitle').value = ''; $('#anBody').value = '';
-    loadDivisions();
-  } catch(e){ toast(e.message, 'err'); }
+  try { await api('/api/portal/announcements', { method:'POST', body: JSON.stringify(payload) }); toast('Announcement posted', 'ok'); $('#anTitle').value=''; $('#anBody').value=''; loadDivisions(); }
+  catch(e){ toast(e.message, 'err'); }
 }
 async function postEvent(){
   if (!can('AC')) return toast('Admin Command+ rank required.', 'err');
-  const payload = { title: $('#evTitle').value.trim(), notes: $('#evNotes').value.trim(),
-    division: $('#evDiv').value, schedule: $('#evSchedule').value.trim(),
-    attendance: $('#evAttend').value.trim() };
+  const payload = { title:$('#evTitle').value.trim(), notes:$('#evNotes').value.trim(), division:$('#evDiv').value, schedule:$('#evSchedule').value.trim(), attendance:$('#evAttend').value.trim() };
   if (!payload.title) return toast('Title required', 'err');
-  try {
-    await api('/api/portal/events', { method:'POST', body: JSON.stringify(payload) });
-    toast('Event posted', 'ok');
-    $('#evTitle').value = ''; $('#evNotes').value = '';
-    loadDivisions();
-  } catch(e){ toast(e.message, 'err'); }
+  try { await api('/api/portal/events', { method:'POST', body: JSON.stringify(payload) }); toast('Event posted', 'ok'); $('#evTitle').value=''; $('#evNotes').value=''; loadDivisions(); }
+  catch(e){ toast(e.message, 'err'); }
 }
 
-/* ---------- Wire up ---------- */
 function init(){
   $('#footerYear').textContent = new Date().getFullYear();
   initAppearance();
@@ -1803,123 +1493,67 @@ function init(){
   $$('nav.tabs button').forEach(b => b.addEventListener('click', ()=> switchView(b.dataset.view)));
   $$('a[data-goto]').forEach(a => a.addEventListener('click', e=>{ e.preventDefault(); switchView(a.dataset.goto); }));
 
-  $$('#divTabs button').forEach(b => b.addEventListener('click', ()=>{
-    $$('#divTabs button').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    state.divisionFilter = b.dataset.div;
-    renderDivisions();
-  }));
-  $$('#pubTabs button').forEach(b => b.addEventListener('click', ()=>{
-    $$('#pubTabs button').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    state.pubKind = b.dataset.pub;
-    $('#pubAnnouncement').style.display = state.pubKind === 'announcement' ? 'block' : 'none';
-    $('#pubEvent').style.display = state.pubKind === 'event' ? 'block' : 'none';
-  }));
+  $$('#divTabs button').forEach(b => b.addEventListener('click', ()=>{ $$('#divTabs button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); state.divisionFilter = b.dataset.div; renderDivisions(); }));
+  $$('#pubTabs button').forEach(b => b.addEventListener('click', ()=>{ $$('#pubTabs button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); state.pubKind = b.dataset.pub; $('#pubAnnouncement').style.display = state.pubKind === 'announcement' ? 'block' : 'none'; $('#pubEvent').style.display = state.pubKind === 'event' ? 'block' : 'none'; }));
 
-  $('#verifySubmit').addEventListener('click', submitVerify);
+  const sendBtn = $('#verifySendCode') || $('#verifySubmit');
+  if (sendBtn) sendBtn.addEventListener('click', submitVerify);
+  const confirmBtn = $('#verifyConfirmCode');
+  if (confirmBtn) confirmBtn.addEventListener('click', confirmVerifyCode);
   $('#rlSubmit').addEventListener('click', robloxLookup);
 
-  $('#profileExport').addEventListener('click', ()=>{
-    if (!isVerified()) return toast('Nothing to export', 'err');
-    downloadFile('coazt-profile.json', JSON.stringify({
-      user: state.user, prefs: loadPrefs(), memberToken: state.memberToken
-    }, null, 2), 'application/json');
-  });
+  $('#profileExport').addEventListener('click', ()=>{ if (!isVerified()) return toast('Nothing to export', 'err'); downloadFile('coazt-profile.json', JSON.stringify({ user: state.user, prefs: loadPrefs(), memberToken: state.memberToken }, null, 2), 'application/json'); });
   $('#profileForget').addEventListener('click', forgetMember);
-  $('#editSave').addEventListener('click', ()=>{
-    savePrefs({
-      displayLabel: $('#editLabel').value.trim(),
-      bio: $('#editBio').value.trim(),
-      avatar: $('#editAvatar').value.trim()
-    });
-    toast('Display preferences saved', 'ok');
-  });
+  $('#editSave').addEventListener('click', ()=>{ savePrefs({ displayLabel: $('#editLabel').value.trim(), bio: $('#editBio').value.trim(), avatar: $('#editAvatar').value.trim() }); toast('Display preferences saved', 'ok'); });
   $('#editAvatar').addEventListener('input', updateAvatarPreview);
 
   $('#dirSearch').addEventListener('input', e => renderDirectory(e.target.value));
   $('#dirSync').addEventListener('click', async ()=>{
-    try {
-      const d = await api('/api/portal/directory');
-      const arr = Array.isArray(d) ? d : (d.directory || d.users || []);
-      saveDirectory(arr);
-      toast(`Directory refreshed (${arr.length})`, 'ok');
-    } catch(e){ toast('Directory refresh failed: ' + e.message, 'err'); }
+    try { const d = await api('/api/portal/directory'); const arr = Array.isArray(d) ? d : (d.directory || d.users || []); saveDirectory(arr); toast(`Directory refreshed (${arr.length})`, 'ok'); }
+    catch(e){ toast('Directory refresh failed: ' + e.message, 'err'); }
   });
 
   $('#hbPreview').addEventListener('click', ()=> renderHbPreview(collectHandbook()));
   $('#hbPublish').addEventListener('click', hbPublish);
-  $('#hbDownloadMd').addEventListener('click', ()=>{
-    const h = collectHandbook(); downloadFile((h.title||'handbook') + '.md', h.body, 'text/markdown');
-  });
-  $('#hbDownloadHtml').addEventListener('click', ()=>{
-    const h = collectHandbook(); downloadFile((h.title||'handbook') + '.html', buildStyledHtml(h), 'text/html');
-  });
-  $('#hbCopyJson').addEventListener('click', ()=>{
-    const h = collectHandbook();
-    navigator.clipboard?.writeText(JSON.stringify(h, null, 2))
-      .then(()=>toast('JSON copied', 'ok'))
-      .catch(()=>toast('Clipboard unavailable', 'err'));
-  });
+  $('#hbDownloadMd').addEventListener('click', ()=>{ const h = collectHandbook(); downloadFile((h.title||'handbook') + '.md', h.body, 'text/markdown'); });
+  $('#hbDownloadHtml').addEventListener('click', ()=>{ const h = collectHandbook(); downloadFile((h.title||'handbook') + '.html', buildStyledHtml(h), 'text/html'); });
+  $('#hbCopyJson').addEventListener('click', ()=>{ const h = collectHandbook(); navigator.clipboard?.writeText(JSON.stringify(h, null, 2)).then(()=>toast('JSON copied', 'ok')).catch(()=>toast('Clipboard unavailable', 'err')); });
   ['#hbTitle','#hbBody','#hbDivision'].forEach(sel => $(sel).addEventListener('input', autosaveDraft));
 
   $('#anSubmit').addEventListener('click', postAnnouncement);
   $('#evSubmit').addEventListener('click', postEvent);
-
   $('#rcSubmit').addEventListener('click', rankChange);
   $('#mtSubmit').addEventListener('click', muteUser);
   $('#sySubmit').addEventListener('click', syncMember);
   $('#logsRefresh').addEventListener('click', loadLogs);
-
   $('#tkClaim').addEventListener('click', ()=>ticketAction('claim'));
   $('#tkReply').addEventListener('click', ()=>ticketAction('reply'));
   $('#tkClose').addEventListener('click', ()=>ticketAction('close'));
-
   $('#dmSend').addEventListener('click', dmSend);
   $('#dmBlock').addEventListener('click', dmBlock);
-
   $('#trSubmit').addEventListener('click', trainingComplete);
   $('#tySubmit').addEventListener('click', tryoutComplete);
-
   $('#aiDraft').addEventListener('click', aiDraft);
   $('#aiCommit').addEventListener('click', aiCommit);
-  $('#aiClear').addEventListener('click', ()=>{
-    state.aiThread = []; state.aiDraft = null; aiThreadRender();
-    $('#aiDraftBox').innerHTML = 'No draft yet.';
-    $('#aiCommit').disabled = true;
-    toast('Thread cleared', 'ok');
-  });
+  $('#aiClear').addEventListener('click', ()=>{ state.aiThread = []; state.aiDraft = null; aiThreadRender(); $('#aiDraftBox').innerHTML = 'No draft yet.'; $('#aiCommit').disabled = true; toast('Thread cleared', 'ok'); });
 
   const params = new URLSearchParams(location.search);
-  if (params.get('ai') === 'ak1') {
-    state.aiUnlocked = true;
-    sessionStorage.setItem(SS.aiUnlock, '1');
-  }
+  if (params.get('ai') === 'ak1') { state.aiUnlocked = true; sessionStorage.setItem(SS.aiUnlock, '1'); }
 
   (async ()=>{
     await Remember.hydrateFromIDB();
     await rehydrateMember({silent:true});
-    if (!params.get('token')) {
-      try {
-        const lv = localStorage.getItem(LS.lastView);
-        if (lv && lv !== 'home') switchView(lv);
-      } catch(_){}
-    }
-    checkHealth();
-    loadRules();
-    refreshSession();
-
+    if (!params.get('token')) { try { const lv = localStorage.getItem(LS.lastView); if (lv && lv !== 'home') switchView(lv); } catch(_){} }
+    checkHealth(); loadRules(); refreshSession();
     const token = params.get('token');
     if (token) {
       $('#verifyToken').value = token;
       switchView('verify');
-      submitVerify();
+      submitVerify();   // now sends the code, doesn't complete verification
     }
   })();
 
-  document.addEventListener('visibilitychange', ()=>{
-    if (document.visibilityState === 'visible') rehydrateMember({silent:true});
-  });
+  document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState === 'visible') rehydrateMember({silent:true}); });
   window.addEventListener('pageshow', (e)=>{ if (e.persisted) rehydrateMember({silent:true}); });
   window.addEventListener('focus', ()=>{ if (state.memberToken) rehydrateMember({silent:true}); });
 }
