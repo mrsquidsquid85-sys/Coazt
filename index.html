@@ -84,7 +84,6 @@
     text-transform:uppercase;letter-spacing:.8px;font-weight:600}
   .hidden{display:none !important}
 
-  /* Header */
   header.topbar{background:color-mix(in srgb, var(--surface) 86%, transparent);
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line-2);padding:12px 22px;display:flex;
@@ -105,7 +104,6 @@
     box-shadow:0 0 8px currentColor}
   .status-pill.ok .dot{background:var(--ok)} .status-pill.bad .dot{background:var(--err)}
 
-  /* Nav (top tabs — Classic) */
   nav.tabs{background:color-mix(in srgb, var(--bg-2) 82%, transparent);
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line);padding:0 14px;display:flex;gap:4px;
@@ -245,7 +243,6 @@
     color:var(--mute);line-height:1.7}
   .ref-line strong{color:var(--accent-2)}
 
-  /* ============ APPEARANCE PANEL ============ */
   .appearance{position:fixed;right:18px;top:calc(var(--header-h) + 18px);z-index:90;
     display:flex;flex-direction:column;align-items:flex-end;gap:8px}
   .appearance-toggle{background:color-mix(in srgb, var(--surface-2) 92%, transparent);
@@ -312,13 +309,9 @@
     color:var(--mute);font-size:12px}
   footer .links{display:flex;gap:18px;justify-content:center;margin-top:8px;flex-wrap:wrap}
 
-  /* ============================================================
-     LAYOUT VARIANTS — structurally different, not just recolored
-     ============================================================ */
   body[data-layout="classic"] .shell{display:flex;flex-direction:column;flex:1;min-height:0}
   body[data-layout="classic"] nav.tabs{order:2} main{order:3}
 
-  /* SIDEBAR — left vertical rail */
   body[data-layout="sidebar"] .shell{display:grid;grid-template-columns:var(--rail-w) 1fr;
     grid-template-areas:"nav main";flex:1;min-height:0}
   body[data-layout="sidebar"] nav.tabs{grid-area:nav;flex-direction:column;border-bottom:none;
@@ -330,7 +323,6 @@
     border-bottom-color:transparent}
   body[data-layout="sidebar"] main{grid-area:main;max-width:none;padding:26px 26px 60px}
 
-  /* DOCK — bottom floating pill */
   body[data-layout="dock"] nav.tabs{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);
     top:auto;z-index:60;border:1px solid var(--line-2);border-radius:999px;
     padding:6px;gap:2px;box-shadow:var(--shadow);background:color-mix(in srgb, var(--surface) 92%, transparent);
@@ -340,7 +332,6 @@
   body[data-layout="dock"] nav.tabs button.active{background:var(--accent);color:var(--accent-ink)}
   body[data-layout="dock"] main{padding-bottom:110px}
 
-  /* BENTO — tiled grid, nav as top chips, content in tiles */
   body[data-layout="bento"] nav.tabs{position:static;background:transparent;border:none;
     padding:16px 22px 0;flex-wrap:wrap;backdrop-filter:none}
   body[data-layout="bento"] nav.tabs button{border:1px solid var(--line);border-radius:999px;
@@ -355,7 +346,6 @@
   body[data-layout="bento"] .view.active > .card.hero{grid-column:span 12}
   body[data-layout="bento"] .card{border-radius:16px}
 
-  /* COMPACT — narrow focused single column */
   body[data-layout="compact"] main{max-width:760px;padding:22px 16px 80px}
   body[data-layout="compact"] nav.tabs{padding:0 8px}
   body[data-layout="compact"] nav.tabs button{padding:11px 10px;font-size:12px}
@@ -363,7 +353,6 @@
   body[data-layout="compact"] .grid.cols-3{grid-template-columns:1fr}
   body[data-layout="compact"] h1{font-size:22px}
 
-  /* SPLIT — persistent left control rail + right canvas (viewport-wide) */
   body[data-layout="split"] .shell{display:grid;grid-template-columns:280px 1fr;
     grid-template-areas:"nav main";flex:1;min-height:0}
   body[data-layout="split"] nav.tabs{grid-area:nav;flex-direction:column;
@@ -418,7 +407,6 @@
   <div class="status-pill" id="apiStatus"><span class="dot"></span><span id="apiStatusText">Checking API…</span></div>
 </header>
 
-<!-- ============ APPEARANCE PANEL ============ -->
 <aside class="appearance" id="appearance">
   <button type="button" class="appearance-toggle" id="appearanceToggle">
     <span class="dot"></span> Appearance
@@ -560,22 +548,46 @@
   <div class="grid cols-2">
     <div class="card">
       <h2>Complete Verification</h2>
-      <p class="muted">Enter the single-use token from Discord. Roblox linking is optional.</p>
-      <label>Verification token</label>
-      <input id="verifyToken" placeholder="paste token from Discord" />
+      <p class="muted">
+        <strong>Token and Roblox username are required.</strong>
+        Discord username, Discord ID, and Roblox ID are optional.
+        Your Roblox username must match your Discord username (case-insensitive) — the server enforces this.
+      </p>
+
+      <label>Verification token <span class="badge err" style="margin-left:6px">Required</span></label>
+      <input id="verifyToken" placeholder="paste token from Discord" autocomplete="off" />
+      <div class="muted" id="verifyTokenHint" style="margin-top:6px;font-size:11px">
+        Single-use · expires in 15 minutes.
+      </div>
+
+      <label style="margin-top:14px">Roblox username <span class="badge err" style="margin-left:6px">Required</span></label>
+      <input id="verifyRobloxName" placeholder="must match your Discord username (e.g. GH372)" autocomplete="off" />
+      <div class="muted" style="margin-top:6px;font-size:11px">
+        Used to send your verification code via Discord DM to the account whose Roblox name matches.
+      </div>
+
       <div class="row" style="margin-top:14px">
         <div>
-          <label>Roblox username (optional)</label>
-          <input id="verifyRobloxName" placeholder="e.g. MarynaCoazt" />
+          <label>Discord username <span class="muted" style="text-transform:none;letter-spacing:0">(optional)</span></label>
+          <input id="verifyDiscordName" placeholder="e.g. GH372" autocomplete="off" />
         </div>
         <div>
-          <label>Roblox ID (optional)</label>
-          <input id="verifyRobloxId" placeholder="numeric id" />
+          <label>Discord ID <span class="muted" style="text-transform:none;letter-spacing:0">(optional)</span></label>
+          <input id="verifyDiscordId" placeholder="e.g. 123456789012345678" autocomplete="off" />
         </div>
       </div>
+
+      <div class="row" style="margin-top:12px">
+        <div>
+          <label>Roblox ID <span class="muted" style="text-transform:none;letter-spacing:0">(optional)</span></label>
+          <input id="verifyRobloxId" placeholder="numeric id" autocomplete="off" />
+        </div>
+      </div>
+
       <button type="button" class="btn" id="verifySubmit" style="margin-top:16px">Complete Verification</button>
       <div id="verifyResult" class="muted" style="margin-top:12px"></div>
     </div>
+
     <div class="card">
       <h2>Roblox Lookup</h2>
       <p class="muted">Resolve a username or ID to a Roblox profile. Server-side in coazt.js.</p>
@@ -687,6 +699,7 @@
   </div>
   <div class="card" style="margin-top:18px">
     <h2>Moderation Audit Feed</h2>
+    <p class="muted">Every privileged action is tracked server-side — rank changes, mutes, syncs, ticket actions, DMs, handbooks, announcements, events, Roblox hooks, and AI commits.</p>
     <button type="button" class="btn small ghost" id="logsRefresh">Refresh</button>
     <div class="log-list" id="logsList" style="margin-top:12px"><div class="muted">No logs loaded.</div></div>
   </div>
@@ -792,7 +805,7 @@
 </section>
 
 </main>
-</div><!-- /shell -->
+</div>
 
 <footer>
   <div>CoaztGuard Academy · Maryna Coazt · CGPC — <span id="footerYear"></span></div>
@@ -808,10 +821,12 @@
 
 <script>
 /* ============================================================
-   CoaztGuard Academy — Portal (v7)
-   • 6 themes × 6 layouts (Appearance panel)
-   • Remember-me: localStorage + sessionStorage + IndexedDB
-   • Server re-hydration via GET /api/verify/status
+   CoaztGuard Academy — Portal (v8)
+   • Token + Roblox username required
+   • Discord username / Discord ID / Roblox ID optional
+   • Server enforces: member in guild + Roblox name == Discord name
+   • 6 themes × 6 layouts
+   • Remember-me across localStorage + sessionStorage + IndexedDB
    ============================================================ */
 (function(){
 'use strict';
@@ -819,8 +834,8 @@
 const LS = {
   apiBase:   'cga.apiBase',
   prefs:     'cga.displayPrefs',
-  profile:   'cga.profile',          // remembered member (non-secret)
-  memberTok: 'cga.memberToken',      // server-issued opaque token
+  profile:   'cga.profile',
+  memberTok: 'cga.memberToken',
   directory: 'cga.directory',
   studio:    'cga.hbState',
   divisions: 'cga.divisionsCache',
@@ -829,11 +844,9 @@ const LS = {
   lastView:  'cga.lastView'
 };
 const SS = {
-  session:    'cga.sessionToken',
-  adminKey:   'cga.adminKey',
-  actor:      'cga.actor',
-  aiUnlock:   'cga.aiUnlock',
-  profileSS:  'cga.profile.ss'       // tab-scoped backup
+  session:   'cga.sessionToken',
+  aiUnlock:  'cga.aiUnlock',
+  profileSS: 'cga.profile.ss'
 };
 const DEFAULT_API_BASE = 'https://rochesswispuno.wispbyte.app';
 const GUILD_ID = '1471794985857847382';
@@ -907,12 +920,8 @@ function initAppearance(){
   const toggle = $('#appearanceToggle');
   const panel  = $('#appearancePanel');
   toggle.addEventListener('click', ()=> panel.classList.toggle('collapsed'));
-  $$('.theme-swatch').forEach(b => b.addEventListener('click', ()=>{
-    applyTheme(b.dataset.t);
-  }));
-  $$('.layout-swatch').forEach(b => b.addEventListener('click', ()=>{
-    applyLayout(b.dataset.l);
-  }));
+  $$('.theme-swatch').forEach(b => b.addEventListener('click', ()=> applyTheme(b.dataset.t)));
+  $$('.layout-swatch').forEach(b => b.addEventListener('click', ()=> applyLayout(b.dataset.l)));
 }
 
 /* ---------- Rank ---------- */
@@ -947,7 +956,6 @@ async function api(path, opts={}){
   if (res.status === 401) {
     state.sessionToken = '';
     sessionStorage.removeItem(SS.session);
-    // Only clear staff session — member token is separate
   }
   if (!res.ok) {
     const msg = (body && body.error) || (typeof body === 'string' && body) || `HTTP ${res.status}`;
@@ -969,9 +977,8 @@ function downloadFile(name, content, mime){
 }
 
 /* ============================================================
-   REMEMBER-ME STORE
-   Layers: localStorage + sessionStorage mirror + IndexedDB.
-   Stores ONLY non-secret member profile + opaque memberToken.
+   REMEMBER-ME (localStorage + sessionStorage + IndexedDB)
+   Non-secret only. Server-issued opaque memberToken.
    ============================================================ */
 const Remember = (()=>{
   const IDB_NAME = 'cga-remember';
@@ -1012,7 +1019,6 @@ const Remember = (()=>{
   }
 
   function readAll(){
-    // Prefer localStorage, fall back to sessionStorage mirror
     let profile = null, token = null;
     try { profile = JSON.parse(localStorage.getItem(LS.profile) || 'null'); } catch(_){}
     try { token = localStorage.getItem(LS.memberTok) || ''; } catch(_){}
@@ -1072,7 +1078,7 @@ async function checkHealth(){
   }
 }
 
-/* ---------- Identity / rank UI ---------- */
+/* ---------- Identity UI ---------- */
 function refreshIdentityUI(){
   const who = $('#whoBox');
   if (isVerified()) {
@@ -1107,7 +1113,6 @@ function refreshIdentityUI(){
   setDeny('#eventsDeny', 'AC');
   setDeny('#aiDeny', 'AC');
 
-  // Remember state label on profiles
   const rs = $('#rememberState');
   if (rs) {
     if (isVerified()) {
@@ -1131,17 +1136,12 @@ async function refreshSession(){
   refreshIdentityUI();
 }
 
-/* ============================================================
-   SILENT RE-HYDRATION — the "remember-me" brain.
-   Called on init(), on tab wake, and on pageshow.
-   Never throws a loud toast on failure.
-   ============================================================ */
+/* ---------- Silent re-hydration ---------- */
 async function rehydrateMember({silent=true}={}){
   const stored = Remember.readAll();
   if (stored.profile && !state.user) state.user = stored.profile;
   if (stored.token && !state.memberToken) state.memberToken = stored.token;
 
-  // Attempt server refresh if we have a token
   if (!state.memberToken) {
     refreshIdentityUI();
     if (!silent) renderProfile();
@@ -1154,14 +1154,11 @@ async function rehydrateMember({silent=true}={}){
       await Remember.save(r.user, state.memberToken);
       if (!silent) toast('Member status refreshed', 'ok');
     } else {
-      // Token invalid/expired — drop it but keep non-secret profile display
       state.memberToken = '';
       try { localStorage.removeItem(LS.memberTok); } catch(_){}
       if (!silent) toast('Remembered session expired — verify again to refresh.', 'warn');
     }
-  } catch(_) {
-    // Offline / 5xx — keep cached profile, no toast
-  }
+  } catch(_) {}
   refreshIdentityUI();
   if (state.view === 'profiles') renderProfile();
 }
@@ -1178,11 +1175,13 @@ const FALLBACK_RULES = {
     'Use appropriate language in all channels.',
     'No harassment, discrimination, or hate speech.',
     'Report issues via tickets — do not handle them publicly.',
-    'Keep Roblox and Discord identities consistent.'
+    'Keep Roblox and Discord identities consistent.',
+    'Your Roblox username must match your Discord username (case-insensitive) to verify.'
   ],
   websiteRules: [
     'Never share verification tokens.',
     'Verification tokens are single-use and expire in 15 minutes.',
+    'Roblox username is required to verify.',
     'Handbook publishing requires Chief Command tier.',
     'All privileged actions are audited.'
   ]
@@ -1350,20 +1349,40 @@ function switchView(name){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
-/* ---------- Verify ---------- */
+/* ============================================================
+   VERIFY — token + Roblox username required
+   ============================================================ */
 async function submitVerify(){
   const token = $('#verifyToken').value.trim();
-  if (!token) { toast('Verification token required', 'err'); return; }
-  const payload = { token };
-  const rn = $('#verifyRobloxName').value.trim();
-  const ri = $('#verifyRobloxId').value.trim();
-  if (rn) payload.robloxUsername = rn;
-  if (ri) payload.robloxId = ri;
+  const rName = $('#verifyRobloxName').value.trim();
+
+  if (!token) {
+    toast('Verification token is required', 'err');
+    $('#verifyToken').focus();
+    return;
+  }
+  if (!rName) {
+    toast('Roblox username is required', 'err');
+    $('#verifyRobloxName').focus();
+    return;
+  }
+
+  const payload = { token, robloxUsername: rName };
+
+  const dName = ($('#verifyDiscordName')?.value || '').trim();
+  const dId   = ($('#verifyDiscordId')?.value   || '').trim();
+  const rId   = ($('#verifyRobloxId')?.value    || '').trim();
+  if (dName) payload.discordUsername = dName;
+  if (dId)   payload.discordId       = dId;
+  if (rId)   payload.robloxId        = rId;
+
   const out = $('#verifyResult');
   out.textContent = 'Submitting…';
+
   try {
     const res = await api('/api/verify/complete', { method:'POST', body: JSON.stringify(payload) });
     if (!res || !res.user) throw new Error('Server did not return a user.');
+
     state.user = res.user;
     if (res.sessionToken) {
       state.sessionToken = res.sessionToken;
@@ -1375,13 +1394,35 @@ async function submitVerify(){
     } else {
       await Remember.save(res.user, state.memberToken);
     }
+
+    const accepted = [];
+    if (res.user.robloxUsername) accepted.push(`Roblox: ${res.user.robloxUsername}`);
+    if (res.user.robloxId)       accepted.push(`Roblox ID: ${res.user.robloxId}`);
+    if (res.user.username)       accepted.push(`Discord: ${res.user.username}`);
+    if (res.user.discordId)      accepted.push(`Discord ID: ${res.user.discordId}`);
+
     out.innerHTML = '<span class="badge ok">Verified</span> ' +
-      esc(res.message || 'Verification complete. Permissions loaded from Discord rank.');
+      esc(res.message || 'Verification complete. Permissions loaded from Discord rank.') +
+      (accepted.length
+        ? `<div class="muted" style="margin-top:6px">Linked: ${esc(accepted.join(' · '))}</div>`
+        : '');
+
     refreshIdentityUI();
     if (can('AC')) switchView('dashboard');
     else switchView('divisions');
   } catch(e){
-    out.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message);
+    // Map known server codes to friendly copy
+    let msg = e.message || 'Verification failed';
+    if (e.code === 'NOT_IN_GUILD') {
+      msg = 'You are not in the CoaztGuard Academy Discord server. Join first, then verify.';
+    } else if (e.code === 'USERNAME_MISMATCH') {
+      msg = 'Your Roblox username must match your Discord username (case-insensitive). Rename on Roblox and retry.';
+    } else if (e.code === 'TOKEN_INVALID') {
+      msg = 'Invalid verification token. Return to Discord and click Verify again.';
+    } else if (e.code === 'TOKEN_EXPIRED') {
+      msg = 'Verification token expired (15 min). Return to Discord and click Verify again.';
+    }
+    out.innerHTML = '<span class="badge err">Failed</span> ' + esc(msg);
   }
 }
 
@@ -1394,7 +1435,7 @@ async function forgetMember(){
   toast('Remembered member cleared on this device.', 'ok');
   if (tok) {
     try { await api('/api/verify/forget', { method:'POST', body: JSON.stringify({ token: tok }) }); }
-    catch(_) { /* server-side revoke best-effort */ }
+    catch(_) {}
   }
 }
 
@@ -1603,307 +1644,4 @@ function renderHbPreview(h){
     <h3>${esc(h.title || 'Untitled')}</h3>
     <div class="pill-row">
       <span class="pill">${esc(h.template)}</span>
-      <span class="pill">${esc(h.division==='all'?'Academy-Wide':'Division '+h.division)}</span>
-      <span class="pill">${esc(h.mode)}</span>
-    </div>
-    <pre style="white-space:pre-wrap;font-family:var(--mono);font-size:12px;color:var(--ink);margin-top:12px">${esc(h.body)}</pre>`;
-}
-function autosaveDraft(){
-  try {
-    localStorage.setItem(LS.studio, JSON.stringify({
-      title: $('#hbTitle').value,
-      body: $('#hbBody').value,
-      division: $('#hbDivision').value,
-      template: state.hbTemplate,
-      mode: state.hbMode
-    }));
-  } catch(_){}
-}
-function restoreDraft(){
-  try {
-    const d = JSON.parse(localStorage.getItem(LS.studio) || 'null');
-    if (!d) return;
-    $('#hbTitle').value = d.title || '';
-    $('#hbBody').value = d.body || '';
-    $('#hbDivision').value = d.division || 'all';
-    state.hbTemplate = d.template || 'SOP';
-    state.hbMode = d.mode || 'live-portal';
-  } catch(_){}
-}
-function renderStudio(){ restoreDraft(); renderMatrix(); }
-
-function buildStyledHtml(h){
-  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(h.title)}</title>
-<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#111}
-h1{border-bottom:2px solid #c9a227;padding-bottom:8px}
-.meta{color:#666;font-size:13px;margin-bottom:20px}
-pre{background:#f4f4f4;padding:14px;border-radius:8px;white-space:pre-wrap;font-family:ui-monospace,monospace}
-</style></head><body>
-<h1>${esc(h.title)}</h1>
-<p class="meta">${esc(h.template)} · ${esc(h.division==='all'?'Academy-Wide':'Division '+h.division)} · ${esc(h.mode)}</p>
-<pre>${esc(h.body)}</pre>
-</body></html>`;
-}
-
-async function hbPublish(){
-  if (!can('CC')) return toast('Chief Command rank required.', 'err');
-  const h = collectHandbook();
-  if (!h.title || !h.body) return toast('Title and body required', 'err');
-  renderHbPreview(h);
-  if (h.mode === 'md-export') { downloadFile(h.title + '.md', h.body, 'text/markdown'); toast('Markdown exported', 'ok'); return; }
-  if (h.mode === 'html-export') { downloadFile(h.title + '.html', buildStyledHtml(h), 'text/html'); toast('HTML exported', 'ok'); return; }
-  try {
-    await api('/api/portal/handbooks', { method:'POST', body: JSON.stringify(h) });
-    const label = { 'live-portal':'Published live','draft-queue':'Queued as draft','pinned-alert':'Published + pinned','discord-sync':'Published + Discord sync' }[h.mode] || h.mode;
-    toast(label, 'ok');
-    const indicator =
-      (h.mode === 'pinned-alert' ? '<span class="badge hc">PINNED</span> ' : '') +
-      (h.mode === 'draft-queue'  ? '<span class="badge warn">DRAFT QUEUE</span> ' : '') +
-      (h.mode === 'discord-sync' ? '<span class="badge ok">DISCORD SYNC</span> ' : '');
-    $('#hbPreviewBox').insertAdjacentHTML('afterbegin',
-      `<div style="margin-bottom:10px">${indicator}<span class="badge ok">${esc(label)}</span></div>`);
-    loadDivisions();
-  } catch(e){ toast(e.message, 'err'); }
-}
-
-/* ---------- AI ---------- */
-function aiThreadRender(){
-  const box = $('#aiThread');
-  if (!box) return;
-  const thread = state.aiThread || [];
-  if (!thread.length) { box.innerHTML = '<div class="muted">No messages yet.</div>'; return; }
-  box.innerHTML = thread.map(m => `
-    <div class="msg">
-      <span class="badge ${m.role==='user'?'mo':'ac'}">${esc(m.role)}</span>
-      <span class="muted"> ${esc(m.ts)}</span>
-      <div style="margin-top:6px;white-space:pre-wrap">${esc(m.text)}</div>
-    </div>`).join('');
-  box.scrollTop = box.scrollHeight;
-}
-function aiThreadPush(role, text){
-  state.aiThread = state.aiThread || [];
-  state.aiThread.push({ role, text, ts: new Date().toLocaleTimeString() });
-  aiThreadRender();
-}
-async function aiDraft(){
-  if (!can('AC')) return toast('Admin Command+ rank required.', 'err');
-  if (!state.aiUnlocked) return toast('AI Architect not unlocked (?ai=ak1).', 'err');
-  const prompt = $('#aiPrompt').value.trim();
-  if (!prompt) return toast('Enter a request', 'err');
-  aiThreadPush('user', prompt);
-  const box = $('#aiDraftBox');
-  box.innerHTML = '<span class="muted">Drafting…</span>';
-  try {
-    const history = (state.aiThread || []).slice(-10).map(m => ({ role:m.role, content:m.text }));
-    const res = await api('/api/ai/architect', { method:'POST', body: JSON.stringify({
-      prompt, mode:'draft', history
-    })});
-    state.aiDraft = res;
-    $('#aiCommit').disabled = false;
-    const summary = (res && (res.summary || (res.draft && res.draft.title))) || 'Draft ready';
-    aiThreadPush('architect', summary);
-    box.innerHTML = `<pre style="white-space:pre-wrap;font-family:var(--mono);font-size:12px;color:var(--ink)">${esc(JSON.stringify(res, null, 2))}</pre>`;
-    $('#aiPrompt').value = '';
-  } catch(e){
-    aiThreadPush('architect', 'ERROR: ' + e.message);
-    box.innerHTML = '<span class="badge err">Draft failed</span> ' + esc(e.message);
-  }
-}
-async function aiCommit(){
-  if (!state.aiDraft) return;
-  const lastUser = (state.aiThread || []).filter(m=>m.role==='user').slice(-1)[0];
-  try {
-    const res = await api('/api/ai/architect', { method:'POST', body: JSON.stringify({
-      prompt: lastUser ? lastUser.text : '',
-      mode:'commit', draft: state.aiDraft
-    })});
-    const rev = res && res.revisionId ? ` (rev ${res.revisionId})` : '';
-    aiThreadPush('architect', 'Committed' + rev);
-    toast('Committed' + rev, 'ok');
-    state.aiDraft = null;
-    $('#aiDraftBox').innerHTML = '<span class="badge ok">Committed</span>' + esc(rev);
-    $('#aiCommit').disabled = true;
-    loadDivisions();
-  } catch(e){ toast(e.message, 'err'); }
-}
-
-/* ---------- Publish announcements / events ---------- */
-async function postAnnouncement(){
-  if (!can('AC')) return toast('Admin Command+ rank required.', 'err');
-  const payload = {
-    title: $('#anTitle').value.trim(),
-    body: $('#anBody').value.trim(),
-    division: $('#anDiv').value,
-    timestamp: new Date().toISOString()
-  };
-  if (!payload.title || !payload.body) return toast('Title and body required', 'err');
-  try {
-    await api('/api/portal/announcements', { method:'POST', body: JSON.stringify(payload) });
-    toast('Announcement posted', 'ok');
-    $('#anTitle').value = ''; $('#anBody').value = '';
-    loadDivisions();
-  } catch(e){ toast(e.message, 'err'); }
-}
-async function postEvent(){
-  if (!can('AC')) return toast('Admin Command+ rank required.', 'err');
-  const payload = {
-    title: $('#evTitle').value.trim(),
-    notes: $('#evNotes').value.trim(),
-    division: $('#evDiv').value,
-    schedule: $('#evSchedule').value.trim(),
-    attendance: $('#evAttend').value.trim()
-  };
-  if (!payload.title) return toast('Title required', 'err');
-  try {
-    await api('/api/portal/events', { method:'POST', body: JSON.stringify(payload) });
-    toast('Event posted', 'ok');
-    $('#evTitle').value = ''; $('#evNotes').value = '';
-    loadDivisions();
-  } catch(e){ toast(e.message, 'err'); }
-}
-
-/* ---------- Wire up ---------- */
-function init(){
-  $('#footerYear').textContent = new Date().getFullYear();
-  initAppearance();
-
-  $$('nav.tabs button').forEach(b => b.addEventListener('click', ()=> switchView(b.dataset.view)));
-  $$('a[data-goto]').forEach(a => a.addEventListener('click', e=>{ e.preventDefault(); switchView(a.dataset.goto); }));
-
-  $$('#divTabs button').forEach(b => b.addEventListener('click', ()=>{
-    $$('#divTabs button').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    state.divisionFilter = b.dataset.div;
-    renderDivisions();
-  }));
-
-  $$('#pubTabs button').forEach(b => b.addEventListener('click', ()=>{
-    $$('#pubTabs button').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    state.pubKind = b.dataset.pub;
-    $('#pubAnnouncement').style.display = state.pubKind === 'announcement' ? 'block' : 'none';
-    $('#pubEvent').style.display = state.pubKind === 'event' ? 'block' : 'none';
-  }));
-
-  $('#verifySubmit').addEventListener('click', submitVerify);
-  $('#rlSubmit').addEventListener('click', robloxLookup);
-
-  $('#profileExport').addEventListener('click', ()=>{
-    if (!isVerified()) return toast('Nothing to export', 'err');
-    downloadFile('coazt-profile.json', JSON.stringify({
-      user: state.user, prefs: loadPrefs(), memberToken: state.memberToken
-    }, null, 2), 'application/json');
-  });
-  $('#profileForget').addEventListener('click', forgetMember);
-  $('#editSave').addEventListener('click', ()=>{
-    savePrefs({
-      displayLabel: $('#editLabel').value.trim(),
-      bio: $('#editBio').value.trim(),
-      avatar: $('#editAvatar').value.trim()
-    });
-    toast('Display preferences saved', 'ok');
-  });
-  $('#editAvatar').addEventListener('input', updateAvatarPreview);
-
-  $('#dirSearch').addEventListener('input', e => renderDirectory(e.target.value));
-  $('#dirSync').addEventListener('click', async ()=>{
-    try {
-      const d = await api('/api/portal/directory');
-      const arr = Array.isArray(d) ? d : (d.directory || d.users || []);
-      saveDirectory(arr);
-      toast(`Directory refreshed (${arr.length})`, 'ok');
-    } catch(e){ toast('Directory refresh failed: ' + e.message, 'err'); }
-  });
-
-  $('#hbPreview').addEventListener('click', ()=> renderHbPreview(collectHandbook()));
-  $('#hbPublish').addEventListener('click', hbPublish);
-  $('#hbDownloadMd').addEventListener('click', ()=>{
-    const h = collectHandbook(); downloadFile((h.title||'handbook') + '.md', h.body, 'text/markdown');
-  });
-  $('#hbDownloadHtml').addEventListener('click', ()=>{
-    const h = collectHandbook(); downloadFile((h.title||'handbook') + '.html', buildStyledHtml(h), 'text/html');
-  });
-  $('#hbCopyJson').addEventListener('click', ()=>{
-    const h = collectHandbook();
-    navigator.clipboard?.writeText(JSON.stringify(h, null, 2))
-      .then(()=>toast('JSON copied', 'ok'))
-      .catch(()=>toast('Clipboard unavailable', 'err'));
-  });
-  ['#hbTitle','#hbBody','#hbDivision'].forEach(sel => $(sel).addEventListener('input', autosaveDraft));
-
-  $('#anSubmit').addEventListener('click', postAnnouncement);
-  $('#evSubmit').addEventListener('click', postEvent);
-
-  $('#rcSubmit').addEventListener('click', rankChange);
-  $('#mtSubmit').addEventListener('click', muteUser);
-  $('#sySubmit').addEventListener('click', syncMember);
-  $('#logsRefresh').addEventListener('click', loadLogs);
-
-  $('#tkClaim').addEventListener('click', ()=>ticketAction('claim'));
-  $('#tkReply').addEventListener('click', ()=>ticketAction('reply'));
-  $('#tkClose').addEventListener('click', ()=>ticketAction('close'));
-
-  $('#dmSend').addEventListener('click', dmSend);
-  $('#dmBlock').addEventListener('click', dmBlock);
-
-  $('#trSubmit').addEventListener('click', trainingComplete);
-  $('#tySubmit').addEventListener('click', tryoutComplete);
-
-  $('#aiDraft').addEventListener('click', aiDraft);
-  $('#aiCommit').addEventListener('click', aiCommit);
-  $('#aiClear').addEventListener('click', ()=>{
-    state.aiThread = []; state.aiDraft = null; aiThreadRender();
-    $('#aiDraftBox').innerHTML = 'No draft yet.';
-    $('#aiCommit').disabled = true;
-    toast('Thread cleared', 'ok');
-  });
-
-  // Address-bar params
-  const params = new URLSearchParams(location.search);
-  if (params.get('ai') === 'ak1') {
-    state.aiUnlocked = true;
-    sessionStorage.setItem(SS.aiUnlock, '1');
-  }
-
-  // Boot: remember-me first, then health + data
-  (async ()=>{
-    await Remember.hydrateFromIDB();
-    await rehydrateMember({silent:true});
-
-    // Restore last visited view (skipped if ?token present)
-    if (!params.get('token')) {
-      try {
-        const lv = localStorage.getItem(LS.lastView);
-        if (lv && lv !== 'home') switchView(lv);
-      } catch(_){}
-    }
-
-    checkHealth();
-    loadRules();
-    refreshSession();
-
-    const token = params.get('token');
-    if (token) {
-      $('#verifyToken').value = token;
-      switchView('verify');
-      submitVerify();
-    }
-  })();
-
-  // iPadOS/Safari wake-ups — re-sync silently
-  document.addEventListener('visibilitychange', ()=>{
-    if (document.visibilityState === 'visible') rehydrateMember({silent:true});
-  });
-  window.addEventListener('pageshow', (e)=>{
-    if (e.persisted) rehydrateMember({silent:true});
-  });
-  window.addEventListener('focus', ()=>{
-    if (state.memberToken) rehydrateMember({silent:true});
-  });
-}
-
-init();
-})();
-</script>
-</body>
-</html>
+      <span class="pill">${esc(h.division==='all'?'Academy-Wide':'Division '+h.
