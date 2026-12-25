@@ -543,7 +543,7 @@
       <input type="checkbox" id="soundToggle" checked />
       <label for="soundToggle">Button click sounds</label>
     </div>
-    <p class="appearance-note">10 themes × 6 layouts = 60 visual combinations. Saved locally. Click sounds use Web Audio — no downloads.</p>
+    <p class="appearance-note">10 themes × 6 layouts = 60 visual combinations. Saved locally.</p>
   </div>
 </aside>
 
@@ -1089,7 +1089,7 @@ const state = {
   aiDraft:null, aiThread:[],
   hbTemplate:'SOP', hbMode:'live-portal',
   pubKind:'announcement', memberToken: localStorage.getItem(LS.memberTok) || '',
-  diag:{ api:'pending', cors:'pending' },
+  diag:{ api:'pending' },
   tickets:[], activeTicketId:null, activeTicketData:null,
   notifications:{ tickets:0, announcements:0, events:0, handbooks:0, logs:0 },
   soundOn: localStorage.getItem(LS.sound) !== '0'
@@ -1143,7 +1143,6 @@ const ACHIEVEMENTS = [
   { id:'welcome',    label:'Welcome Aboard',          desc:'Opened the portal for the first time.' },
   { id:'verified',   label:'Verified Member',         desc:'Completed Discord verification.' },
   { id:'themer',     label:'Interior Designer',       desc:'Changed the theme or layout.' },
-  { id:'ticket',     label:'Ticket Opener',           desc:'Opened a support ticket.' },
   { id:'commander',  label:'Command Authority',       desc:'Accessed the Command Dashboard as AC+.' },
   { id:'announcer',  label:'Announcer',               desc:'Posted a public announcement.' },
   { id:'architect',  label:'AI Architect',            desc:'Committed an AI-generated draft to the site.' },
@@ -1159,9 +1158,6 @@ function unlockAchievement(id){
   if (a) { toast(`🏆 Achievement unlocked: ${a.label}`, 'ok'); achievementSound(); }
 }
 
-/* ============================================================
-   TOAST + CLICK SOUND WIRING
-   ============================================================ */
 function toast(msg, kind=''){
   const el = $('#toast');
   el.textContent = msg; el.className = 'toast show ' + kind;
@@ -1176,24 +1172,19 @@ document.addEventListener('click', (e)=>{
 
 /* ============================================================
    LOCAL VERIFICATION LOCKS
-   Locks a Discord/Roblox username on this browser once verified.
-   Locks disappear if localStorage is cleared / device lost →
-   the user can re-verify. Exactly what was asked for.
    ============================================================ */
 const VerifyLocks = (()=>{
-  function read(){
-    try { return JSON.parse(localStorage.getItem(LS.locks) || '{}'); } catch(_){ return {}; }
-  }
+  function read(){ try { return JSON.parse(localStorage.getItem(LS.locks) || '{}'); } catch(_){ return {}; } }
   function write(obj){ try { localStorage.setItem(LS.locks, JSON.stringify(obj)); } catch(_){} }
   function norm(s){ return String(s || '').trim().toLowerCase(); }
   function addFromUser(u){
     if (!u) return;
     const locks = read();
     const now = new Date().toISOString();
-    if (u.discordId)   locks[`discordId:${u.discordId}`]     = { label: u.username || u.displayName || u.discordId, at: u.verifiedAt || now };
-    if (u.username)    locks[`discordName:${norm(u.username)}`] = { label: u.username, at: u.verifiedAt || now };
+    if (u.discordId) locks[`discordId:${u.discordId}`] = { label: u.username || u.displayName || u.discordId, at: u.verifiedAt || now };
+    if (u.username) locks[`discordName:${norm(u.username)}`] = { label: u.username, at: u.verifiedAt || now };
     if (u.robloxUsername) locks[`robloxName:${norm(u.robloxUsername)}`] = { label: u.robloxUsername, at: u.verifiedAt || now };
-    if (u.robloxId)    locks[`robloxId:${u.robloxId}`]       = { label: u.robloxUsername || u.robloxId, at: u.verifiedAt || now };
+    if (u.robloxId) locks[`robloxId:${u.robloxId}`] = { label: u.robloxUsername || u.robloxId, at: u.verifiedAt || now };
     write(locks);
   }
   function findConflict({ discordId, discordName, robloxName, robloxId }){
@@ -1205,10 +1196,7 @@ const VerifyLocks = (()=>{
     return null;
   }
   function clearAll(){ localStorage.removeItem(LS.locks); }
-  function list(){
-    const locks = read();
-    return Object.entries(locks).map(([k, v]) => ({ key:k, ...v }));
-  }
+  function list(){ const locks = read(); return Object.entries(locks).map(([k, v]) => ({ key:k, ...v })); }
   return { read, write, addFromUser, findConflict, clearAll, list };
 })();
 
@@ -1272,7 +1260,7 @@ async function api(path, opts={}){
   const headers = Object.assign({'Content-Type':'application/json'}, opts.headers||{});
   if (state.sessionToken) headers['Authorization'] = 'Bearer ' + state.sessionToken;
   if (state.memberToken)  headers['x-member-token'] = state.memberToken;
-  const init = Object.assign({}, opts, { headers });
+  const init = Object.assign({}, opts, { headers, cache: 'no-store' });
   let res;
   try { res = await fetch(url, init); }
   catch(e){ throw new Error('Network error: ' + e.message); }
@@ -1352,56 +1340,72 @@ const Remember = (()=>{
 })();
 
 /* ============================================================
-   DIAGNOSTIC + HEALTH
+   DIAGNOSTIC + HEALTH (with retry + fallback — no false CORS)
    ============================================================ */
 function renderDiag(){
   const el = $('#diagBanner');
   if (!el) return;
   const { api } = state.diag;
   if (api === 'pending' || api === 'ok') { el.classList.add('hidden'); return; }
-  let cls = 'diag', html = '';
-  if (api === 'cors') {
-    cls = 'diag warn';
-    html = `<strong>CORS blocked.</strong> Add <code>https://mrsquidsquid85-sys.github.io</code> to <code>ALLOWED_ORIGINS</code> in <code>coazt.js</code>.`;
-  } else if (api === 'timeout' || api === 'network') {
-    html = `<strong>Cannot reach the Wispbyte API.</strong> Tested: <code>${esc(API_BASE)}/api/health</code>.<br>Check Wispbyte console for <code>🌐 Portal API running</code>.`;
-  } else {
-    html = `<strong>API status unknown.</strong> Check <code>${esc(API_BASE)}/api/health</code> in a new tab.`;
-  }
-  el.className = cls; el.innerHTML = html;
+  el.className = 'diag warn';
+  el.innerHTML = `<strong>Cannot reach the Wispbyte API.</strong> Tested <code>${esc(API_BASE)}/api/health</code> three times. Check Wispbyte console for <code>🌐 Portal API running</code>, then <button type="button" class="btn small ghost" id="diagRetry" style="margin-left:8px">Check Connection</button>`;
+  const btn = $('#diagRetry');
+  if (btn) btn.addEventListener('click', ()=> checkHealth());
 }
+
 async function checkHealth(){
   const pill = $('#apiStatus'), txt = $('#apiStatusText');
   pill.className = 'status-pill'; txt.textContent = 'Checking API…';
   state.diag.api = 'pending';
+
   const url = (API_BASE || DEFAULT_API_BASE).replace(/\/$/,'') + '/api/health';
-  const ctrl = new AbortController();
-  const timer = setTimeout(()=> ctrl.abort(), 10000);
+
+  const probe = async (attempt = 1) => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const h = await res.json().catch(() => null);
+      if (!h || h.status !== 'online') throw new Error('Bad health payload');
+
+      state.diag.api = 'ok';
+      pill.className = 'status-pill ok';
+      txt.textContent = `Online · ${h.slashCommands ?? '?'} slash · ${Math.floor((h.uptime || 0) / 60)}m`;
+      renderDiag();
+      return true;
+    } catch (e) {
+      clearTimeout(timer);
+      if (attempt < 3) {
+        txt.textContent = `Connecting… (attempt ${attempt + 1}/3)`;
+        await new Promise(r => setTimeout(r, 2000 * attempt));
+        return probe(attempt + 1);
+      }
+      state.diag.api = 'network';
+      pill.className = 'status-pill bad';
+      txt.textContent = 'Offline';
+      loadFallbackRules();
+      renderDiag();
+      return false;
+    }
+  };
+
+  const ok = await probe();
+  if (ok) return;
+
+  // Fallback check — if /api/portal/rules responds, the API is alive
   try {
-    const res = await fetch(url, { signal: ctrl.signal });
-    clearTimeout(timer);
-    if (!res.ok) { state.diag.api = 'network'; pill.className = 'status-pill bad'; txt.textContent = `API error (HTTP ${res.status})`; loadFallbackRules(); renderDiag(); return; }
-    const h = await res.json().catch(()=>null);
+    await api('/api/portal/rules');
     state.diag.api = 'ok';
     pill.className = 'status-pill ok';
-    txt.textContent = `Online · ${h?.slashCommands ?? '?'} slash · ${Math.floor((h?.uptime||0)/60)}m`;
+    txt.textContent = 'Online (fallback check)';
     renderDiag();
-  } catch(e){
-    clearTimeout(timer);
-    const msg = (e && e.message) || '';
-    if (msg.includes('aborted') || msg.includes('AbortError')) state.diag.api = 'timeout';
-    else if (/failed to fetch|network|load failed/i.test(msg)) {
-      try { await fetch(url, { mode:'no-cors' }); state.diag.api = 'cors'; }
-      catch(_) { state.diag.api = 'network'; }
-    } else state.diag.api = 'network';
-    pill.className = 'status-pill bad';
-    txt.textContent = state.diag.api === 'cors' ? 'CORS blocked' : 'Offline';
-    loadFallbackRules(); renderDiag();
-  }
+  } catch (_) { /* stay offline */ }
 }
 
 /* ============================================================
-   NOTIFICATIONS (red dots on tabs + banners in views)
+   NOTIFICATIONS (red dots on tabs + banners)
    ============================================================ */
 function setTabNotify(view, count){
   const btn = $(`nav.tabs button[data-view="${view}"]`);
@@ -1436,23 +1440,17 @@ function updateTabNotifs(){
   renderNotifBanner();
 }
 
-function getSeen(key){
-  try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')); } catch(_){ return new Set(); }
-}
-function setSeen(key, arr){
-  try { localStorage.setItem(key, JSON.stringify(arr.slice(-500))); } catch(_){}
-}
+function getSeen(key){ try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')); } catch(_){ return new Set(); } }
+function setSeen(key, arr){ try { localStorage.setItem(key, JSON.stringify(arr.slice(-500))); } catch(_){} }
+
 function checkNewContent(){
   if (!state.divisions) return;
-  const seenAnn = getSeen(LS.seenAnn);
-  const seenEv  = getSeen(LS.seenEv);
-  const seenHb  = getSeen(LS.seenHb);
+  const seenAnn = getSeen(LS.seenAnn), seenEv = getSeen(LS.seenEv), seenHb = getSeen(LS.seenHb);
 
   const newAnn = (state.divisions.announcements || []).filter(a => a.id && !seenAnn.has(a.id));
   const newEv  = (state.divisions.events || []).filter(e => e.id && !seenEv.has(e.id));
   const newHb  = (state.divisions.handbooks || []).filter(h => h.id && !seenHb.has(h.id));
 
-  // Only count items by other people to avoid self-notify
   const selfId = state.user?.discordId;
   const isNotSelf = (x) => !selfId || (x.actor !== state.user?.username && x.actor !== selfId);
 
@@ -1460,13 +1458,11 @@ function checkNewContent(){
   state.notifications.events = newEv.filter(isNotSelf).length;
   state.notifications.handbooks = newHb.filter(isNotSelf).length;
 
-  if (newAnn.length) { setSeen(LS.seenAnn, [...seenAnn, ...newAnn.map(a => a.id)]); }
-  if (newEv.length)  { setSeen(LS.seenEv,  [...seenEv,  ...newEv.map(e => e.id)]); }
-  if (newHb.length)  { setSeen(LS.seenHb,  [...seenHb,  ...newHb.map(h => h.id)]); }
+  if (newAnn.length) setSeen(LS.seenAnn, [...seenAnn, ...newAnn.map(a => a.id)]);
+  if (newEv.length)  setSeen(LS.seenEv,  [...seenEv,  ...newEv.map(e => e.id)]);
+  if (newHb.length)  setSeen(LS.seenHb,  [...seenHb,  ...newHb.map(h => h.id)]);
 
-  if (state.notifications.announcements + state.notifications.events + state.notifications.handbooks > 0) {
-    notifySound();
-  }
+  if (state.notifications.announcements + state.notifications.events + state.notifications.handbooks > 0) notifySound();
   updateTabNotifs();
 }
 
@@ -1479,7 +1475,7 @@ async function checkNewTickets(){
     const seen = getSeen(LS.seenTickets);
     const fresh = tickets.filter(t => t.status === 'open' && !seen.has(t.id));
     state.notifications.tickets = fresh.length;
-    if (fresh.length && state.view !== 'tickets') { notifySound(); }
+    if (fresh.length && state.view !== 'tickets') notifySound();
     updateTabNotifs();
     if (state.view === 'tickets') renderTicketInbox();
   } catch(_){}
@@ -1549,7 +1545,7 @@ async function rehydrateMember({silent=true}={}){
     if (r && r.verified && r.user) {
       state.user = r.user;
       await Remember.save(r.user, state.memberToken);
-      VerifyLocks.addFromUser(r.user); // keep locks synced with remembered identity
+      VerifyLocks.addFromUser(r.user);
       if (!silent) toast('Member status refreshed', 'ok');
     } else {
       state.memberToken = ''; try { localStorage.removeItem(LS.memberTok); } catch(_){}
@@ -1831,7 +1827,6 @@ async function openTicket(id){
       <div class="muted" style="margin-bottom:10px">Claimed by: <strong>${esc(t.claimedBy || 'Unclaimed')}</strong> · Closed by: <strong>${esc(t.closedBy || '—')}</strong>${t.closeReason ? ' · Reason: ' + esc(t.closeReason) : ''}</div>
       <div class="ticket-thread">${msgs || '<div class="muted">No messages yet.</div>'}</div>
     `;
-    // Mark this ticket as read in the seen set
     renderTicketInbox();
     if (state.notifications.tickets > 0) {
       state.notifications.tickets = Math.max(0, state.notifications.tickets - 1);
@@ -1869,9 +1864,9 @@ function switchView(name){
   clearNotify(name);
   if (name === 'dashboard' && can('AC')) {
     try { localStorage.setItem(LS.seenLogAt, new Date().toISOString()); } catch(_){}
+    unlockAchievement('commander');
   }
   if (name === 'tickets' && can('AC')) {
-    // mark all currently open tickets as seen
     const seen = getSeen(LS.seenTickets);
     (state.tickets || []).forEach(t => seen.add(t.id));
     setSeen(LS.seenTickets, Array.from(seen));
@@ -1905,7 +1900,6 @@ async function submitVerify(){
 
   if (!token) { toast('Verification token is required', 'err'); $('#verifyToken').focus(); return; }
 
-  // Local lock check — prevent verifying an account that's already locked here
   const conflict = VerifyLocks.findConflict({ discordId: dId, discordName: dName, robloxName: rName, robloxId: rId });
   if (conflict) {
     const out = $('#verifyResult');
@@ -1970,7 +1964,6 @@ async function confirmVerifyCode(){
       await Remember.save(res.user, state.memberToken);
     }
 
-    // 🔒 Lock the verified account on this browser so it can't be re-verified
     VerifyLocks.addFromUser(res.user);
     unlockAchievement('verified');
 
@@ -2099,7 +2092,7 @@ async function loadLogs(){
 }
 
 /* ============================================================
-   TICKET ACTIONS (on the currently-open ticket)
+   TICKET ACTIONS
    ============================================================ */
 async function ticketAction(kind){
   const id = $('#tkId').value.trim();
@@ -2277,7 +2270,6 @@ function init(){
   $('#footerYear').textContent = new Date().getFullYear();
   initAppearance();
 
-  // Restore AI thread from localStorage
   try { state.aiThread = JSON.parse(localStorage.getItem(LS.aiThread) || '[]'); } catch(_){ state.aiThread = []; }
   aiThreadRender();
 
@@ -2299,9 +2291,7 @@ function init(){
   $('#editAvatar').addEventListener('input', updateAvatarPreview);
 
   $('#locksClear').addEventListener('click', ()=>{
-    VerifyLocks.clearAll();
-    renderLocks();
-    refreshLockBanner();
+    VerifyLocks.clearAll(); renderLocks(); refreshLockBanner();
     toast('Local verification locks cleared. You can now re-verify.', 'ok');
   });
 
@@ -2328,7 +2318,6 @@ function init(){
   $('#logSearch')?.addEventListener('input', loadLogs);
   $('#logType')?.addEventListener('change', loadLogs);
 
-  // Ticket inbox actions
   $('#tkSearch')?.addEventListener('input', renderTicketInbox);
   $('#tkFilter')?.addEventListener('change', renderTicketInbox);
   $('#tkRefresh')?.addEventListener('click', refreshTickets);
@@ -2359,7 +2348,6 @@ function init(){
     }
 
     checkHealth(); loadRules(); refreshSession();
-    // Re-check notifications periodically
     setInterval(()=> { if (can('AC')) checkNewTickets(); }, 30000);
     setInterval(()=> { if (can('AC')) checkNewLogs(); }, 45000);
     setTimeout(()=> { if (can('AC')) checkNewTickets(); }, 5000);
@@ -2372,21 +2360,22 @@ function init(){
       submitVerify();
     }
 
-    // First-visit achievement
     unlockAchievement('welcome');
   })();
 
   document.addEventListener('visibilitychange', ()=>{
     if (document.visibilityState === 'visible') {
       rehydrateMember({silent:true});
+      if (state.diag.api !== 'ok') checkHealth();
       if (can('AC')) { checkNewTickets(); checkNewLogs(); }
     }
   });
   window.addEventListener('pageshow', (e)=>{
-    if (e.persisted) { rehydrateMember({silent:true}); if (can('AC')) checkNewTickets(); }
+    if (e.persisted) { rehydrateMember({silent:true}); if (state.diag.api !== 'ok') checkHealth(); if (can('AC')) checkNewTickets(); }
   });
   window.addEventListener('focus', ()=>{
     if (state.memberToken) rehydrateMember({silent:true});
+    if (state.diag.api !== 'ok') checkHealth();
     if (can('AC')) checkNewTickets();
   });
 }
