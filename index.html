@@ -62,6 +62,39 @@
     --ok:#4dff9a; --warn:#ffb84d; --err:#ff5c5c;
     --hero-from:#222; --hero-to:#000;
   }
+  html[data-theme="cyber"]{
+    --bg:#0a0016; --bg-2:#12002b; --surface:#1a003a; --surface-2:#26004f;
+    --line:rgba(255,0,200,.22); --line-2:rgba(255,0,200,.42);
+    --ink:#f7f0ff; --mute:#c1a8e0; --dim:#9778bd;
+    --accent:#ff2bd6; --accent-2:#00e5ff; --accent-ink:#150020;
+    --ok:#00ffa3; --warn:#ffb347; --err:#ff3355;
+    --hero-from:#3a0070; --hero-to:#12002b;
+  }
+  html[data-theme="sunset"]{
+    --bg:#1a0a0f; --bg-2:#26101a; --surface:#331823; --surface-2:#472233;
+    --line:rgba(255,180,120,.18); --line-2:rgba(255,180,120,.32);
+    --ink:#fff2e6; --mute:#d9a894; --dim:#a87c6b;
+    --accent:#ff8c42; --accent-2:#ffc285; --accent-ink:#1a0800;
+    --ok:#4dd39a; --warn:#ffb347; --err:#e86666;
+    --hero-from:#5c2a1a; --hero-to:#26101a;
+  }
+  html[data-theme="rose"]{
+    --bg:#1a0812; --bg-2:#260b1c; --surface:#331026; --surface-2:#471a35;
+    --line:rgba(255,150,190,.20); --line-2:rgba(255,150,190,.38);
+    --ink:#fff0f7; --mute:#d9a8bd; --dim:#a8798d;
+    --accent:#ff5c9a; --accent-2:#ffa8c9; --accent-ink:#1a000a;
+    --ok:#4dd39a; --warn:#ffb347; --err:#ff5c5c;
+    --hero-from:#5c1a3a; --hero-to:#260b1c;
+  }
+  html[data-theme="slate"]{
+    --bg:#0d1117; --bg-2:#131a22; --surface:#1c232e; --surface-2:#28323f;
+    --line:rgba(180,200,220,.14); --line-2:rgba(180,200,220,.30);
+    --ink:#eef3f8; --mute:#95a3b5; --dim:#6c7a8c;
+    --accent:#a8c8ff; --accent-2:#d8e6ff; --accent-ink:#0a1220;
+    --ok:#4dc98f; --warn:#e8b347; --err:#e25c5c;
+    --hero-from:#28374f; --hero-to:#131a22;
+  }
+
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
   body{min-height:100vh;display:flex;flex-direction:column;
@@ -110,10 +143,17 @@
   nav.tabs::-webkit-scrollbar{display:none}
   nav.tabs button{background:none;border:none;color:var(--mute);padding:13px 14px;
     font-size:13px;font-weight:600;letter-spacing:.3px;border-bottom:3px solid transparent;
-    white-space:nowrap;border-radius:8px 8px 0 0;transition:color .15s,background .15s}
+    white-space:nowrap;border-radius:8px 8px 0 0;transition:color .15s,background .15s;
+    position:relative}
   nav.tabs button:hover{color:var(--ink);background:color-mix(in srgb, var(--surface) 55%, transparent)}
   nav.tabs button.active{color:var(--accent-2);border-bottom-color:var(--accent);
     background:color-mix(in srgb, var(--surface) 70%, transparent)}
+  nav.tabs button[data-notify="1"]::after{content:"";position:absolute;top:8px;right:8px;
+    width:9px;height:9px;border-radius:50%;background:var(--err);
+    box-shadow:0 0 0 2px var(--bg),0 0 8px var(--err);
+    animation:pulseDot 1.6s ease-in-out infinite}
+  nav.tabs button[data-notify="1"]{color:var(--ink)}
+  @keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.7}}
 
   main{flex:1;max-width:1220px;width:100%;margin:0 auto;padding:28px 22px 80px}
   .view{display:none;animation:fade .3s cubic-bezier(.2,.7,.3,1)}
@@ -179,6 +219,9 @@
     border-color:color-mix(in srgb, var(--err) 45%, transparent)}
   .badge.div{background:color-mix(in srgb, var(--accent) 18%, transparent);color:var(--accent-2);
     border-color:color-mix(in srgb, var(--accent) 45%, transparent)}
+  .badge.new{background:var(--err);color:#fff;border-color:var(--err);
+    animation:pulseBadge 1.4s ease-in-out infinite}
+  @keyframes pulseBadge{0%,100%{opacity:1}50%{opacity:.65}}
 
   table{width:100%;border-collapse:collapse;font-size:13px}
   th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
@@ -272,22 +315,22 @@
   .appearance-panel{background:color-mix(in srgb, var(--surface) 96%, transparent);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border:1px solid var(--line-2);border-radius:var(--radius);
-    padding:14px;width:250px;box-shadow:var(--shadow);
+    padding:14px;width:280px;box-shadow:var(--shadow);
     transform-origin:top right;transition:transform .22s cubic-bezier(.2,.7,.3,1),opacity .22s;
-    max-height:76vh;overflow:auto}
+    max-height:80vh;overflow:auto}
   .appearance-panel.collapsed{transform:scale(.92);opacity:0;pointer-events:none;height:0;
     padding:0;border-width:0;overflow:hidden}
   .appearance-panel h3{font-size:12px;letter-spacing:.8px;text-transform:uppercase;
     color:var(--mute);margin:0 0 10px;font-weight:700}
-  .theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .theme-swatch{background:none;border:2px solid var(--line);border-radius:10px;
-    padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;
-    transition:.15s;color:var(--mute);font-size:10px;font-weight:700;
-    text-transform:uppercase;letter-spacing:.4px}
+    padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;
+    transition:.15s;color:var(--mute);font-size:9px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.3px}
   .theme-swatch:hover{border-color:var(--accent);color:var(--ink)}
   .theme-swatch.active{border-color:var(--accent);color:var(--accent-2);
     background:color-mix(in srgb, var(--accent) 12%, transparent)}
-  .swatch-dot{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.18);
+  .swatch-dot{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.18);
     position:relative;overflow:hidden}
   .swatch-dot::after{content:"";position:absolute;inset:0;
     background:linear-gradient(135deg, var(--sw-a) 0 50%, var(--sw-b) 50% 100%)}
@@ -297,6 +340,10 @@
   .theme-swatch[data-t="emerald"]{--sw-a:#0e5c3e;--sw-b:#4ade80}
   .theme-swatch[data-t="plum"]{--sw-a:#4a2a7a;--sw-b:#b98cff}
   .theme-swatch[data-t="contrast"]{--sw-a:#222;--sw-b:#ffe14d}
+  .theme-swatch[data-t="cyber"]{--sw-a:#3a0070;--sw-b:#ff2bd6}
+  .theme-swatch[data-t="sunset"]{--sw-a:#5c2a1a;--sw-b:#ff8c42}
+  .theme-swatch[data-t="rose"]{--sw-a:#5c1a3a;--sw-b:#ff5c9a}
+  .theme-swatch[data-t="slate"]{--sw-a:#28374f;--sw-b:#a8c8ff}
 
   .layout-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px}
   .layout-swatch{background:none;border:2px solid var(--line);border-radius:10px;
@@ -319,6 +366,9 @@
   .layout-icon[data-l="split"]::after{right:0;top:0;bottom:0;width:3px;opacity:.35}
 
   .appearance-note{font-size:10.5px;color:var(--dim);margin-top:10px;line-height:1.5}
+  .sound-toggle{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--mute)}
+  .sound-toggle input{width:auto;flex:0 0 auto}
+  .sound-toggle label{margin:0;text-transform:none;letter-spacing:0;font-size:12px;color:var(--mute)}
 
   footer{background:color-mix(in srgb, var(--bg-2) 85%, transparent);
     border-top:1px solid var(--line);padding:18px 22px;text-align:center;
@@ -385,9 +435,47 @@
   body[data-layout="split"] main{grid-area:main;max-width:none;padding:26px 26px 60px}
   body[data-layout="split"] .grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 
+  .ticket-grid{display:grid;gap:12px}
+  .ticket-card{background:color-mix(in srgb, var(--surface-2) 60%, var(--surface));
+    border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:14px;
+    display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;
+    transition:.15s;cursor:pointer}
+  .ticket-card:hover{border-color:var(--accent);
+    background:color-mix(in srgb, var(--surface-2) 82%, var(--surface))}
+  .ticket-card.unread{border-color:var(--err);
+    box-shadow:0 0 0 1px color-mix(in srgb, var(--err) 45%, transparent),
+               0 0 20px color-mix(in srgb, var(--err) 28%, transparent)}
+  .ticket-card .tc-id{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent-2)}
+  .ticket-card .tc-main{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .ticket-card .tc-title{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ticket-card .tc-sub{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ticket-card .tc-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .ticket-card .tc-badge{font-size:10px;padding:3px 8px;border-radius:999px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;border:1px solid}
+  .ticket-card .tc-badge.open{background:color-mix(in srgb, var(--warn) 20%, transparent);color:var(--warn);border-color:color-mix(in srgb, var(--warn) 45%, transparent)}
+  .ticket-card .tc-badge.claimed{background:color-mix(in srgb, var(--ok) 20%, transparent);color:var(--ok);border-color:color-mix(in srgb, var(--ok) 45%, transparent)}
+  .ticket-card .tc-badge.closed{background:color-mix(in srgb, var(--err) 20%, transparent);color:var(--err);border-color:color-mix(in srgb, var(--err) 45%, transparent)}
+  .ticket-card .tc-badge.new{background:var(--err);color:#fff;border-color:var(--err);animation:pulseBadge 1.4s infinite}
+  .ticket-thread{background:color-mix(in srgb, var(--bg-2) 80%, transparent);
+    border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;margin-top:12px}
+  .ticket-thread .tm{padding:8px 0;border-bottom:1px solid var(--line)}
+  .ticket-thread .tm:last-child{border-bottom:none}
+  .ticket-thread .tm .who{font-size:11px;font-weight:700;color:var(--accent-2);margin-bottom:2px}
+  .ticket-thread .tm .who.user{color:var(--mute)}
+  .ticket-thread .tm .ts{font-size:10px;color:var(--dim);margin-left:6px;font-weight:400}
+
+  .notif-banner{background:color-mix(in srgb, var(--err) 14%, transparent);
+    border:1px solid var(--err);border-radius:var(--radius-sm);
+    padding:12px 14px;margin-bottom:16px;font-size:13px;color:var(--ink);
+    display:flex;align-items:center;gap:10px;line-height:1.5}
+  .notif-banner .ndot{width:10px;height:10px;border-radius:50%;background:var(--err);
+    box-shadow:0 0 12px var(--err);animation:pulseDot 1.4s infinite;flex:0 0 auto}
+  .notif-banner button{background:transparent;border:1px solid var(--err);color:var(--ink);
+    border-radius:6px;padding:4px 10px;font-size:12px;font-weight:700;margin-left:auto}
+  .notif-banner button:hover{background:var(--err);color:#fff}
+
   @media(max-width:820px){
     .appearance{top:auto;bottom:88px;right:14px}
-    .appearance-panel{width:220px}
+    .appearance-panel{width:230px}
     body[data-layout="sidebar"] .shell,
     body[data-layout="split"] .shell{grid-template-columns:1fr;grid-template-areas:"nav" "main"}
     body[data-layout="sidebar"] nav.tabs,
@@ -403,7 +491,7 @@
     main{padding:18px 14px 90px}
     h1{font-size:22px}
     .matrix{grid-template-columns:repeat(3,1fr)}
-    .theme-grid{grid-template-columns:repeat(2,1fr)}
+    .theme-grid{grid-template-columns:repeat(3,1fr)}
     body[data-layout="bento"] .view.active > .card{grid-column:1/-1}
     body[data-layout="dock"] nav.tabs{bottom:12px;padding:5px}
     body[data-layout="dock"] nav.tabs button{padding:8px 10px;font-size:11px}
@@ -429,7 +517,7 @@
     <span class="dot"></span> Appearance
   </button>
   <div class="appearance-panel collapsed" id="appearancePanel">
-    <h3>Theme</h3>
+    <h3>Theme (10)</h3>
     <div class="theme-grid">
       <button type="button" class="theme-swatch" data-t="midnight"><span class="swatch-dot"></span>Navy</button>
       <button type="button" class="theme-swatch" data-t="ocean"><span class="swatch-dot"></span>Ocean</button>
@@ -437,8 +525,12 @@
       <button type="button" class="theme-swatch" data-t="emerald"><span class="swatch-dot"></span>Emerald</button>
       <button type="button" class="theme-swatch" data-t="plum"><span class="swatch-dot"></span>Plum</button>
       <button type="button" class="theme-swatch" data-t="contrast"><span class="swatch-dot"></span>Contrast</button>
+      <button type="button" class="theme-swatch" data-t="cyber"><span class="swatch-dot"></span>Cyber</button>
+      <button type="button" class="theme-swatch" data-t="sunset"><span class="swatch-dot"></span>Sunset</button>
+      <button type="button" class="theme-swatch" data-t="rose"><span class="swatch-dot"></span>Rose</button>
+      <button type="button" class="theme-swatch" data-t="slate"><span class="swatch-dot"></span>Slate</button>
     </div>
-    <h3 style="margin-top:14px">Layout</h3>
+    <h3 style="margin-top:14px">Layout (6)</h3>
     <div class="layout-grid">
       <button type="button" class="layout-swatch" data-l="classic"><span class="layout-icon" data-l="classic"></span>Classic</button>
       <button type="button" class="layout-swatch" data-l="sidebar"><span class="layout-icon" data-l="sidebar"></span>Sidebar</button>
@@ -447,7 +539,11 @@
       <button type="button" class="layout-swatch" data-l="compact"><span class="layout-icon" data-l="compact"></span>Compact</button>
       <button type="button" class="layout-swatch" data-l="split"><span class="layout-icon" data-l="split"></span>Split</button>
     </div>
-    <p class="appearance-note">Theme + layout are saved locally. 6 × 6 = 36 visual combinations.</p>
+    <div class="sound-toggle">
+      <input type="checkbox" id="soundToggle" checked />
+      <label for="soundToggle">Button click sounds</label>
+    </div>
+    <p class="appearance-note">10 themes × 6 layouts = 60 visual combinations. Saved locally. Click sounds use Web Audio — no downloads.</p>
   </div>
 </aside>
 
@@ -469,6 +565,7 @@
 <main>
 
 <div id="diagBanner" class="diag hidden"></div>
+<div id="notifBanner" class="notif-banner hidden"></div>
 
 <!-- ============ HOME ============ -->
 <section class="view active" id="view-home">
@@ -506,12 +603,8 @@
         <dt>Guild ID</dt><dd>1471794985857847382</dd>
       </dl>
       <div class="pill-row" style="margin-top:12px">
-        <span class="pill">TIC</span>
-        <span class="pill">TBC</span>
-        <span class="pill">PSC</span>
-        <span class="pill">MDC</span>
-        <span class="pill">CGPC</span>
-        <span class="pill">SSU</span>
+        <span class="pill">TIC</span><span class="pill">TBC</span><span class="pill">PSC</span>
+        <span class="pill">MDC</span><span class="pill">CGPC</span><span class="pill">SSU</span>
       </div>
       <div class="muted" style="margin-top:10px;font-size:11px;line-height:1.7">
         Trainers &amp; Instructors Command · Technicalities &amp; Building Command ·
@@ -525,6 +618,7 @@
 <!-- ============ DIVISIONS ============ -->
 <section class="view" id="view-divisions">
   <h1>Divisions</h1>
+  <div id="divNotifBanner" class="notif-banner hidden"></div>
   <div class="tabs-inline" id="divTabs">
     <button type="button" data-div="all" class="active">All visible</button>
     <button type="button" data-div="tic">TIC</button>
@@ -598,19 +692,20 @@
     <div class="card">
       <h2>Complete Verification</h2>
       <p class="muted">
-        <strong>Token and Roblox username are required.</strong>
-        Your Roblox username must match your Discord username (case-insensitive).
-        After clicking <em>Send Verification Code</em>, a 6-character code is DM'd to you on Discord — enter it below to finish.
+        <strong>Token is required.</strong> Roblox username is optional — leave it blank if you want to link later.
+        A 6-character code will be DM'd to you on Discord — enter it below to finish.
       </p>
+
+      <div id="verifyLockBanner" class="deny hidden"></div>
 
       <label>Verification token <span class="badge err" style="margin-left:6px">Required</span></label>
       <input id="verifyToken" placeholder="paste token from Discord" autocomplete="off" />
       <div class="muted" style="margin-top:6px;font-size:11px">Single-use · expires in 15 minutes.</div>
 
-      <label style="margin-top:14px">Roblox username <span class="badge err" style="margin-left:6px">Required</span></label>
-      <input id="verifyRobloxName" placeholder="must match your Discord username (e.g. GH372)" autocomplete="off" />
+      <label style="margin-top:14px">Roblox username <span class="muted" style="text-transform:none;letter-spacing:0">(optional)</span></label>
+      <input id="verifyRobloxName" placeholder="e.g. MarynaCoazt — leave blank to link later" autocomplete="off" />
       <div class="muted" style="margin-top:6px;font-size:11px">
-        Must match your Discord username. Used to send the code to the right account.
+        Optional. If you enter it, we'll link your Roblox account. You can always add it later.
       </div>
 
       <div class="row" style="margin-top:14px">
@@ -689,6 +784,15 @@
       <button type="button" class="btn small ghost" id="dirSync">Refresh from API</button>
     </div>
     <div id="directoryTable" class="muted">No directory loaded.</div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2>Local Verification Locks</h2>
+    <p class="muted">Accounts verified on this browser are locked so they can't be re-verified here. If the browser data was wiped or you lost this device, the lock disappears and you can verify again. Clearing locks lets the next verification use the same usernames.</p>
+    <div id="lockTable" class="muted">No locks on this browser.</div>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="btn danger small" id="locksClear">Clear Local Verification Locks</button>
+    </div>
   </div>
 </section>
 
@@ -806,19 +910,48 @@
 <section class="view" id="view-tickets">
   <h1>Tickets</h1>
   <div class="deny hidden" id="ticketsDeny">🔒 Admin Command+ ([AC]+) rank required.</div>
-  <p class="muted">[TSA] ticket handlers and Admin Command+. Ticket log channel: 1585543823482818611.</p>
+  <p class="muted">[TSA] ticket handlers and Admin Command+. All open tickets appear below as soon as a user opens one — click any card to see the full conversation. You'll be notified with a red dot on the Tickets tab when new tickets arrive.</p>
+
   <div class="card">
-    <label>Ticket ID</label><input id="tkId" placeholder="e.g. 4821" />
-    <label style="margin-top:10px">Close reason</label>
-    <input id="tkCloseReason" placeholder="e.g. resolved — user confirmed" />
-    <div class="row" style="margin-top:12px">
-      <button type="button" class="btn small" id="tkClaim">Claim</button>
-      <button type="button" class="btn small danger" id="tkClose">Close</button>
+    <div class="row" style="margin-bottom:14px">
+      <input id="tkSearch" placeholder="Search tickets (ID, user, reason, category)…" />
+      <select id="tkFilter" style="max-width:180px">
+        <option value="all">All tickets</option>
+        <option value="open">Open only</option>
+        <option value="claimed">Claimed</option>
+        <option value="closed">Closed</option>
+      </select>
+      <button type="button" class="btn small ghost" id="tkRefresh">Refresh</button>
     </div>
-    <label style="margin-top:12px">Reply message</label>
-    <textarea id="tkMsg" rows="3" placeholder="Reply to user DM…"></textarea>
-    <button type="button" class="btn small" id="tkReply" style="margin-top:10px">Send Reply</button>
-    <div id="tkResult" class="muted" style="margin-top:12px"></div>
+    <div id="tkInboxMeta" class="muted" style="margin-bottom:12px"></div>
+    <div id="tkInbox" class="ticket-grid">
+      <div class="muted">Loading tickets…</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px" id="tkDetailCard">
+    <h2>Ticket Conversation</h2>
+    <div class="row" style="margin-bottom:12px">
+      <div>
+        <label>Ticket ID</label>
+        <input id="tkId" placeholder="auto-filled when you click a ticket" />
+      </div>
+      <button type="button" class="btn small" id="tkLoad">Load</button>
+    </div>
+    <div id="tkDetail" class="muted">Select a ticket from the list above to see its conversation.</div>
+
+    <div id="tkActions" class="hidden" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
+      <div class="row">
+        <button type="button" class="btn small" id="tkClaim">Claim</button>
+        <button type="button" class="btn small danger" id="tkClose">Close</button>
+      </div>
+      <label style="margin-top:12px">Close reason</label>
+      <input id="tkCloseReason" placeholder="e.g. resolved — user confirmed" />
+      <label style="margin-top:12px">Reply message</label>
+      <textarea id="tkMsg" rows="3" placeholder="Reply to user DM…"></textarea>
+      <button type="button" class="btn small" id="tkReply" style="margin-top:10px">Send Reply</button>
+      <div id="tkResult" class="muted" style="margin-top:12px"></div>
+    </div>
   </div>
 </section>
 
@@ -864,12 +997,8 @@
       <div class="row" style="margin-top:10px">
         <div><label>Division</label>
           <select id="tyDiv">
-            <option value="tic">TIC</option>
-            <option value="tbc">TBC</option>
-            <option value="psc">PSC</option>
-            <option value="mdc">MDC</option>
-            <option value="cgpc">CGPC</option>
-            <option value="ssu">SSU</option>
+            <option value="tic">TIC</option><option value="tbc">TBC</option><option value="psc">PSC</option>
+            <option value="mdc">MDC</option><option value="cgpc">CGPC</option><option value="ssu">SSU</option>
           </select>
         </div>
         <div><label>Host ID</label><input id="tyHost" placeholder="discord id" /></div>
@@ -888,19 +1017,19 @@
 <!-- ============ AI ============ -->
 <section class="view" id="view-ai">
   <h1>AI Architect 🤖</h1>
-  <div class="deny hidden" id="aiDeny">🔒 Chief Command ([CC]+) rank required. Watch Commander and above have automatic access — no code needed.</div>
-  <p class="muted">Speak naturally. The AI parses your request into a draft — announcements, events, handbooks, or rule updates. Click <strong>Commit</strong> to save it <strong>permanently</strong> into the site — visible to everyone on the Divisions tab.</p>
+  <div class="deny hidden" id="aiDeny">🔒 Chief Command ([CC]+) rank required. Watch Commander and above have automatic access.</div>
+  <p class="muted">Talk to it like a person. Say "hi" and it says hi back. Ask it to post an announcement, create an event, write a handbook, or update the rules — and it drafts + commits permanently to the site so everyone sees it.</p>
   <div class="card">
     <h2>Conversation</h2>
     <div id="aiThread" class="thread">
-      <div class="muted">No messages yet.</div>
+      <div class="muted">No messages yet. Say hi to start.</div>
     </div>
   </div>
   <div class="card" style="margin-top:18px">
-    <label>Natural-language request</label>
-    <textarea id="aiPrompt" rows="4" placeholder="e.g. Create an announcement for TIC about a new training rotation starting Saturday. Or: Write an SSU handbook about surveillance patrol drills. Or: Post a Global event for a Joint Fleet Review next Saturday."></textarea>
+    <label>Message</label>
+    <textarea id="aiPrompt" rows="4" placeholder="e.g. Hi! Or: Post a TIC announcement about a new training rotation starting Saturday. Or: Write an SSU handbook about surveillance patrol drills."></textarea>
     <div class="row" style="margin-top:12px">
-      <button type="button" class="btn" id="aiDraft">Send Draft</button>
+      <button type="button" class="btn" id="aiDraft">Send</button>
       <button type="button" class="btn ok" id="aiCommit" disabled>Commit Last Draft</button>
       <button type="button" class="btn ghost" id="aiClear">Clear Thread</button>
     </div>
@@ -931,13 +1060,21 @@ const LS = {
   apiBase:'cga.apiBase', prefs:'cga.displayPrefs', profile:'cga.profile',
   memberTok:'cga.memberToken', directory:'cga.directory', studio:'cga.hbState',
   divisions:'cga.divisionsCache', theme:'cga.theme', layout:'cga.layout',
-  lastView:'cga.lastView'
+  lastView:'cga.lastView', sound:'cga.sound',
+  locks:'cga.verifyLocks',
+  seenTickets:'cga.seenTickets',
+  seenAnn:'cga.seenAnnouncements',
+  seenEv:'cga.seenEvents',
+  seenHb:'cga.seenHandbooks',
+  seenLogAt:'cga.seenLogAt',
+  achievements:'cga.achievements',
+  aiThread:'cga.aiThread'
 };
 const SS = { session:'cga.sessionToken', profileSS:'cga.profile.ss' };
 const DEFAULT_API_BASE = 'https://rochesswispuno.wispbyte.app';
 const GUILD_ID = '1471794985857847382';
 const EVENT_LOG_CHANNEL_ID = '1585543400239931493';
-const THEMES  = ['midnight','ocean','brass','emerald','plum','contrast'];
+const THEMES  = ['midnight','ocean','brass','emerald','plum','contrast','cyber','sunset','rose','slate'];
 const LAYOUTS = ['classic','sidebar','dock','bento','compact','split'];
 
 let API_BASE = (localStorage.getItem(LS.apiBase) || DEFAULT_API_BASE).replace(/\/$/,'');
@@ -949,9 +1086,13 @@ const RANK_REQ = { announce:'AC', dashboard:'AC', tickets:'AC', dm:'AC', events:
 const state = {
   view:'home', divisionFilter:'all', rules:null, divisions:null, user:null,
   sessionToken: sessionStorage.getItem(SS.session) || '',
-  aiDraft:null, aiThread:[], hbTemplate:'SOP', hbMode:'live-portal',
+  aiDraft:null, aiThread:[],
+  hbTemplate:'SOP', hbMode:'live-portal',
   pubKind:'announcement', memberToken: localStorage.getItem(LS.memberTok) || '',
-  diag:{ api:'pending', cors:'pending' }
+  diag:{ api:'pending', cors:'pending' },
+  tickets:[], activeTicketId:null, activeTicketData:null,
+  notifications:{ tickets:0, announcements:0, events:0, handbooks:0, logs:0 },
+  soundOn: localStorage.getItem(LS.sound) !== '0'
 };
 
 const $  = (s, r=document) => r.querySelector(s);
@@ -960,35 +1101,126 @@ const esc = s => String(s == null ? '' : s)
   .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
   .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 
+/* ============================================================
+   SOUND EFFECTS (Web Audio, no files)
+   ============================================================ */
+let audioCtx = null;
+function ensureAudio(){
+  if (audioCtx) return audioCtx;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  } catch(_){}
+  return audioCtx;
+}
+function playTone(freq, dur, type='sine', vol=0.06){
+  if (!state.soundOn) return;
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  try {
+    if (ctx.state === 'suspended') ctx.resume();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(vol, ctx.currentTime + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + dur + 0.02);
+  } catch(_){}
+}
+function clickSound(){ playTone(720, 0.05, 'triangle', 0.045); }
+function successSound(){ playTone(660, 0.08, 'sine', 0.06); setTimeout(()=> playTone(880, 0.12, 'sine', 0.06), 70); }
+function errorSound(){ playTone(220, 0.16, 'sawtooth', 0.05); }
+function notifySound(){ playTone(880, 0.06, 'sine', 0.05); setTimeout(()=> playTone(1046, 0.09, 'sine', 0.05), 60); }
+function achievementSound(){ playTone(660, 0.09, 'sine', 0.06); setTimeout(()=> playTone(880, 0.09, 'sine', 0.06), 80); setTimeout(()=> playTone(1320, 0.14, 'sine', 0.07), 160); }
+
+/* ============================================================
+   ACHIEVEMENTS
+   ============================================================ */
+const ACHIEVEMENTS = [
+  { id:'welcome',    label:'Welcome Aboard',          desc:'Opened the portal for the first time.' },
+  { id:'verified',   label:'Verified Member',         desc:'Completed Discord verification.' },
+  { id:'themer',     label:'Interior Designer',       desc:'Changed the theme or layout.' },
+  { id:'ticket',     label:'Ticket Opener',           desc:'Opened a support ticket.' },
+  { id:'commander',  label:'Command Authority',       desc:'Accessed the Command Dashboard as AC+.' },
+  { id:'announcer',  label:'Announcer',               desc:'Posted a public announcement.' },
+  { id:'architect',  label:'AI Architect',            desc:'Committed an AI-generated draft to the site.' },
+  { id:'archivist',  label:'Archivist',               desc:'Searched the permanent moderation logs.' }
+];
+function getAchievements(){ try { return JSON.parse(localStorage.getItem(LS.achievements) || '[]'); } catch(_){ return []; } }
+function unlockAchievement(id){
+  const got = getAchievements();
+  if (got.includes(id)) return;
+  got.push(id);
+  localStorage.setItem(LS.achievements, JSON.stringify(got));
+  const a = ACHIEVEMENTS.find(x => x.id === id);
+  if (a) { toast(`🏆 Achievement unlocked: ${a.label}`, 'ok'); achievementSound(); }
+}
+
+/* ============================================================
+   TOAST + CLICK SOUND WIRING
+   ============================================================ */
 function toast(msg, kind=''){
   const el = $('#toast');
   el.textContent = msg; el.className = 'toast show ' + kind;
   clearTimeout(el._t);
   el._t = setTimeout(()=> el.className = 'toast ' + kind, 3200);
+  if (kind === 'err') errorSound();
 }
+document.addEventListener('click', (e)=>{
+  const t = e.target.closest('button');
+  if (t && !t.disabled) clickSound();
+}, true);
 
-function renderDiag(){
-  const el = $('#diagBanner');
-  if (!el) return;
-  const { api } = state.diag;
-  if (api === 'pending' || api === 'ok') { el.classList.add('hidden'); return; }
-  let cls = 'diag', html = '';
-  if (api === 'cors') {
-    cls = 'diag warn';
-    html = `<strong>CORS blocked.</strong> Add <code>https://mrsquidsquid85-sys.github.io</code> to <code>ALLOWED_ORIGINS</code> in <code>coazt.js</code>.`;
-  } else if (api === 'timeout' || api === 'network') {
-    html = `<strong>Cannot reach the Wispbyte API.</strong> Tested: <code>${esc(API_BASE)}/api/health</code>.<br>Check Wispbyte console for <code>🌐 Portal API running</code>.`;
-  } else {
-    html = `<strong>API status unknown.</strong> Check <code>${esc(API_BASE)}/api/health</code> in a new tab.`;
+/* ============================================================
+   LOCAL VERIFICATION LOCKS
+   Locks a Discord/Roblox username on this browser once verified.
+   Locks disappear if localStorage is cleared / device lost →
+   the user can re-verify. Exactly what was asked for.
+   ============================================================ */
+const VerifyLocks = (()=>{
+  function read(){
+    try { return JSON.parse(localStorage.getItem(LS.locks) || '{}'); } catch(_){ return {}; }
   }
-  el.className = cls; el.innerHTML = html;
-}
+  function write(obj){ try { localStorage.setItem(LS.locks, JSON.stringify(obj)); } catch(_){} }
+  function norm(s){ return String(s || '').trim().toLowerCase(); }
+  function addFromUser(u){
+    if (!u) return;
+    const locks = read();
+    const now = new Date().toISOString();
+    if (u.discordId)   locks[`discordId:${u.discordId}`]     = { label: u.username || u.displayName || u.discordId, at: u.verifiedAt || now };
+    if (u.username)    locks[`discordName:${norm(u.username)}`] = { label: u.username, at: u.verifiedAt || now };
+    if (u.robloxUsername) locks[`robloxName:${norm(u.robloxUsername)}`] = { label: u.robloxUsername, at: u.verifiedAt || now };
+    if (u.robloxId)    locks[`robloxId:${u.robloxId}`]       = { label: u.robloxUsername || u.robloxId, at: u.verifiedAt || now };
+    write(locks);
+  }
+  function findConflict({ discordId, discordName, robloxName, robloxId }){
+    const locks = read();
+    if (discordId && locks[`discordId:${discordId}`]) return { type:'Discord ID', entry: locks[`discordId:${discordId}`] };
+    if (discordName && locks[`discordName:${norm(discordName)}`]) return { type:'Discord username', entry: locks[`discordName:${norm(discordName)}`] };
+    if (robloxName && locks[`robloxName:${norm(robloxName)}`]) return { type:'Roblox username', entry: locks[`robloxName:${norm(robloxName)}`] };
+    if (robloxId && locks[`robloxId:${robloxId}`]) return { type:'Roblox ID', entry: locks[`robloxId:${robloxId}`] };
+    return null;
+  }
+  function clearAll(){ localStorage.removeItem(LS.locks); }
+  function list(){
+    const locks = read();
+    return Object.entries(locks).map(([k, v]) => ({ key:k, ...v }));
+  }
+  return { read, write, addFromUser, findConflict, clearAll, list };
+})();
 
+/* ============================================================
+   THEME + LAYOUT
+   ============================================================ */
 function applyTheme(name){
   if (!THEMES.includes(name)) name = 'midnight';
   document.documentElement.setAttribute('data-theme', name);
   try { localStorage.setItem(LS.theme, name); } catch(_){}
   $$('.theme-swatch').forEach(b => b.classList.toggle('active', b.dataset.t === name));
+  unlockAchievement('themer');
 }
 function applyLayout(name){
   if (!LAYOUTS.includes(name)) name = 'classic';
@@ -996,16 +1228,34 @@ function applyLayout(name){
   document.body.setAttribute('data-layout', name);
   try { localStorage.setItem(LS.layout, name); } catch(_){}
   $$('.layout-swatch').forEach(b => b.classList.toggle('active', b.dataset.l === name));
+  unlockAchievement('themer');
 }
 function initAppearance(){
   let st = 'midnight', sl = 'classic';
   try { st = localStorage.getItem(LS.theme) || 'midnight'; sl = localStorage.getItem(LS.layout) || 'classic'; } catch(_){}
-  applyTheme(st); applyLayout(sl);
+  document.documentElement.setAttribute('data-theme', st);
+  document.body.setAttribute('data-layout', sl);
+  $$('.theme-swatch').forEach(b => b.classList.toggle('active', b.dataset.t === st));
+  $$('.layout-swatch').forEach(b => b.classList.toggle('active', b.dataset.l === sl));
+
   $('#appearanceToggle').addEventListener('click', ()=> $('#appearancePanel').classList.toggle('collapsed'));
   $$('.theme-swatch').forEach(b => b.addEventListener('click', ()=> applyTheme(b.dataset.t)));
   $$('.layout-swatch').forEach(b => b.addEventListener('click', ()=> applyLayout(b.dataset.l)));
+
+  const snd = $('#soundToggle');
+  if (snd) {
+    snd.checked = state.soundOn;
+    snd.addEventListener('change', ()=>{
+      state.soundOn = snd.checked;
+      try { localStorage.setItem(LS.sound, snd.checked ? '1' : '0'); } catch(_){}
+      if (snd.checked) clickSound();
+    });
+  }
 }
 
+/* ============================================================
+   RANK HELPERS
+   ============================================================ */
 function rankAtLeast(actual, required){
   const a = RANK_ORDER.indexOf(String(actual || '').toUpperCase());
   const r = RANK_ORDER.indexOf(String(required || '').toUpperCase());
@@ -1014,6 +1264,9 @@ function rankAtLeast(actual, required){
 function can(req){ return !!(state.user && state.user.rankTier && rankAtLeast(state.user.rankTier, req)); }
 function isVerified(){ return !!(state.user && state.user.discordId); }
 
+/* ============================================================
+   API
+   ============================================================ */
 async function api(path, opts={}){
   const url = (API_BASE || DEFAULT_API_BASE).replace(/\/$/,'') + path;
   const headers = Object.assign({'Content-Type':'application/json'}, opts.headers||{});
@@ -1027,9 +1280,7 @@ async function api(path, opts={}){
   let body = null;
   if (ct.includes('application/json')) { try { body = await res.json(); } catch(_) { body = null; } }
   else { body = await res.text().catch(()=>null); }
-  if (res.status === 401) {
-    state.sessionToken = ''; sessionStorage.removeItem(SS.session);
-  }
+  if (res.status === 401) { state.sessionToken = ''; sessionStorage.removeItem(SS.session); }
   if (!res.ok) {
     const msg = (body && body.error) || (typeof body === 'string' && body) || `HTTP ${res.status}`;
     const err = new Error(msg); err.code = body && body.code; err.status = res.status;
@@ -1046,6 +1297,9 @@ function downloadFile(name, content, mime){
   setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 
+/* ============================================================
+   REMEMBER-ME
+   ============================================================ */
 const Remember = (()=>{
   const IDB_NAME = 'cga-remember', IDB_STORE = 'kv';
   let _db = null;
@@ -1097,6 +1351,25 @@ const Remember = (()=>{
   return { readAll, save, hydrateFromIDB, clear };
 })();
 
+/* ============================================================
+   DIAGNOSTIC + HEALTH
+   ============================================================ */
+function renderDiag(){
+  const el = $('#diagBanner');
+  if (!el) return;
+  const { api } = state.diag;
+  if (api === 'pending' || api === 'ok') { el.classList.add('hidden'); return; }
+  let cls = 'diag', html = '';
+  if (api === 'cors') {
+    cls = 'diag warn';
+    html = `<strong>CORS blocked.</strong> Add <code>https://mrsquidsquid85-sys.github.io</code> to <code>ALLOWED_ORIGINS</code> in <code>coazt.js</code>.`;
+  } else if (api === 'timeout' || api === 'network') {
+    html = `<strong>Cannot reach the Wispbyte API.</strong> Tested: <code>${esc(API_BASE)}/api/health</code>.<br>Check Wispbyte console for <code>🌐 Portal API running</code>.`;
+  } else {
+    html = `<strong>API status unknown.</strong> Check <code>${esc(API_BASE)}/api/health</code> in a new tab.`;
+  }
+  el.className = cls; el.innerHTML = html;
+}
 async function checkHealth(){
   const pill = $('#apiStatus'), txt = $('#apiStatusText');
   pill.className = 'status-pill'; txt.textContent = 'Checking API…';
@@ -1127,6 +1400,109 @@ async function checkHealth(){
   }
 }
 
+/* ============================================================
+   NOTIFICATIONS (red dots on tabs + banners in views)
+   ============================================================ */
+function setTabNotify(view, count){
+  const btn = $(`nav.tabs button[data-view="${view}"]`);
+  if (!btn) return;
+  if (count > 0) btn.setAttribute('data-notify','1'); else btn.removeAttribute('data-notify');
+}
+function renderNotifBanner(){
+  const el = $('#notifBanner');
+  if (!el) return;
+  const n = state.notifications;
+  const parts = [];
+  if (n.tickets) parts.push(`🎫 ${n.tickets} new ticket${n.tickets>1?'s':''}`);
+  if (n.announcements) parts.push(`📢 ${n.announcements} new announcement${n.announcements>1?'s':''}`);
+  if (n.events) parts.push(`📅 ${n.events} new event${n.events>1?'s':''}`);
+  if (n.handbooks) parts.push(`📘 ${n.handbooks} new handbook${n.handbooks>1?'s':''}`);
+  if (n.logs) parts.push(`📋 ${n.logs} new audit log${n.logs>1?'s':''}`);
+  if (!parts.length) { el.classList.add('hidden'); return; }
+  el.classList.remove('hidden');
+  el.innerHTML = `<span class="ndot"></span><span>${parts.join(' · ')} — click a highlighted tab to view.</span>`;
+}
+function clearNotify(view){
+  if (view === 'tickets') { state.notifications.tickets = 0; setTabNotify('tickets', 0); }
+  if (view === 'divisions') { state.notifications.announcements = 0; state.notifications.events = 0; state.notifications.handbooks = 0; setTabNotify('divisions', 0); }
+  if (view === 'dashboard') { state.notifications.logs = 0; setTabNotify('dashboard', 0); }
+  renderNotifBanner();
+}
+function updateTabNotifs(){
+  setTabNotify('tickets', state.notifications.tickets);
+  const divTotal = state.notifications.announcements + state.notifications.events + state.notifications.handbooks;
+  setTabNotify('divisions', divTotal);
+  setTabNotify('dashboard', state.notifications.logs);
+  renderNotifBanner();
+}
+
+function getSeen(key){
+  try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')); } catch(_){ return new Set(); }
+}
+function setSeen(key, arr){
+  try { localStorage.setItem(key, JSON.stringify(arr.slice(-500))); } catch(_){}
+}
+function checkNewContent(){
+  if (!state.divisions) return;
+  const seenAnn = getSeen(LS.seenAnn);
+  const seenEv  = getSeen(LS.seenEv);
+  const seenHb  = getSeen(LS.seenHb);
+
+  const newAnn = (state.divisions.announcements || []).filter(a => a.id && !seenAnn.has(a.id));
+  const newEv  = (state.divisions.events || []).filter(e => e.id && !seenEv.has(e.id));
+  const newHb  = (state.divisions.handbooks || []).filter(h => h.id && !seenHb.has(h.id));
+
+  // Only count items by other people to avoid self-notify
+  const selfId = state.user?.discordId;
+  const isNotSelf = (x) => !selfId || (x.actor !== state.user?.username && x.actor !== selfId);
+
+  state.notifications.announcements = newAnn.filter(isNotSelf).length;
+  state.notifications.events = newEv.filter(isNotSelf).length;
+  state.notifications.handbooks = newHb.filter(isNotSelf).length;
+
+  if (newAnn.length) { setSeen(LS.seenAnn, [...seenAnn, ...newAnn.map(a => a.id)]); }
+  if (newEv.length)  { setSeen(LS.seenEv,  [...seenEv,  ...newEv.map(e => e.id)]); }
+  if (newHb.length)  { setSeen(LS.seenHb,  [...seenHb,  ...newHb.map(h => h.id)]); }
+
+  if (state.notifications.announcements + state.notifications.events + state.notifications.handbooks > 0) {
+    notifySound();
+  }
+  updateTabNotifs();
+}
+
+async function checkNewTickets(){
+  if (!can('AC')) { setTabNotify('tickets', 0); return; }
+  try {
+    const r = await api('/api/tickets');
+    const tickets = r.tickets || [];
+    state.tickets = tickets;
+    const seen = getSeen(LS.seenTickets);
+    const fresh = tickets.filter(t => t.status === 'open' && !seen.has(t.id));
+    state.notifications.tickets = fresh.length;
+    if (fresh.length && state.view !== 'tickets') { notifySound(); }
+    updateTabNotifs();
+    if (state.view === 'tickets') renderTicketInbox();
+  } catch(_){}
+}
+
+async function checkNewLogs(){
+  if (!can('AC')) { setTabNotify('dashboard', 0); return; }
+  try {
+    const r = await api('/api/logs/mod?limit=1');
+    const latest = r.logs && r.logs[0];
+    if (!latest) return;
+    const lastSeen = localStorage.getItem(LS.seenLogAt) || '';
+    if (latest.timestamp && latest.timestamp > lastSeen) {
+      state.notifications.logs = 1;
+      if (state.view !== 'dashboard') notifySound();
+      updateTabNotifs();
+    }
+  } catch(_){}
+}
+
+/* ============================================================
+   IDENTITY UI
+   ============================================================ */
 function refreshIdentityUI(){
   const who = $('#whoBox');
   if (isVerified()) {
@@ -1173,6 +1549,7 @@ async function rehydrateMember({silent=true}={}){
     if (r && r.verified && r.user) {
       state.user = r.user;
       await Remember.save(r.user, state.memberToken);
+      VerifyLocks.addFromUser(r.user); // keep locks synced with remembered identity
       if (!silent) toast('Member status refreshed', 'ok');
     } else {
       state.memberToken = ''; try { localStorage.removeItem(LS.memberTok); } catch(_){}
@@ -1180,13 +1557,16 @@ async function rehydrateMember({silent=true}={}){
     }
   } catch(_){}
   refreshIdentityUI();
-  if (state.view === 'profiles') renderProfile();
+  if (state.view === 'profiles') { renderProfile(); renderLocks(); }
 }
 
+/* ============================================================
+   RULES
+   ============================================================ */
 const FALLBACK_RULES = {
   serverRules: ['Respect all members and staff.','No exploiting, hacking, or unauthorized third-party tools.','Follow CGPC doctrine during trainings, patrols, and tryouts.','No griefing or interfering with active drills.'],
-  communityRules: ['Your Roblox username must match your Discord username (case-insensitive). This is required to verify.','Use appropriate language in all channels.','No harassment, discrimination, or hate speech.','Report issues via tickets — do not handle them publicly.'],
-  websiteRules: ['Never share verification tokens.','Verification tokens are single-use and expire in 15 minutes.','Roblox username is required to verify.','Handbook publishing requires Chief Command tier.','All privileged actions are audited.']
+  communityRules: ['Use accurate Roblox identities during event participation.','Follow host instructions during CGPC trainings, patrols, and tryouts.','Divisional assets, uniforms, and scripts remain property of CoaztGuard Academy.','Report exploits or staff misconduct through the Ticket Portal rather than public chat.'],
+  websiteRules: ['Never share verification tokens.','Verification tokens are single-use and expire in 15 minutes.','Roblox username is optional — you can link it at any time.','Handbook publishing requires Chief Command tier.','All privileged actions are audited.']
 };
 function renderRules(r){
   const list = arr => (arr||[]).map(x => `<li>${esc(typeof x==='string'?x:(x.text||x.title||JSON.stringify(x)))}</li>`).join('') || '<li class="muted">No rules configured.</li>';
@@ -1200,6 +1580,9 @@ async function loadRules(){
   catch(_){ loadFallbackRules(); }
 }
 
+/* ============================================================
+   DIVISIONS
+   ============================================================ */
 const FALLBACK_DIVISIONS = {
   handbooks: [
     { id:'hb-psc', title:'PSC Patrol Lane SOP', scope:'psc', scopeName:'Patrol & Safety Command (PSC)', template:'SOP', mode:'live-portal', body:'Patrol routes, perimeter enforcement, entry-to-mid readiness drills.' },
@@ -1215,6 +1598,7 @@ async function loadDivisions(){
     state.divisions = d;
     try { localStorage.setItem(LS.divisions, JSON.stringify(d)); } catch(_){}
     renderDivisions();
+    checkNewContent();
   } catch(_){
     let cached = null; try { cached = JSON.parse(localStorage.getItem(LS.divisions) || 'null'); } catch(_){}
     state.divisions = cached || FALLBACK_DIVISIONS;
@@ -1253,21 +1637,24 @@ function renderDivisions(){
   const an = filterDivisions(d.announcements, filter);
   const ev = filterDivisions(d.events, filter);
 
+  const seenAnn = getSeen(LS.seenAnn), seenEv = getSeen(LS.seenEv), seenHb = getSeen(LS.seenHb);
+  const newBadge = (x, seen) => (x.id && !seen.has(x.id)) ? '<span class="badge new">NEW</span>' : '';
+
   const hbItem = h => `<div style="padding:10px 0;border-bottom:1px solid var(--line)">
       <strong>${esc(h.title||h.id||'Untitled')}</strong>
-      ${scopeBadge(h)}
+      ${scopeBadge(h)} ${newBadge(h, seenHb)}
       <div class="muted" style="margin-top:4px">${esc(h.template||'')} · ${esc(h.mode||'')}</div>
       <div style="margin-top:6px">${esc((h.body||'').slice(0,180))}${(h.body||'').length>180?'…':''}</div>
     </div>`;
   const anItem = a => `<div style="padding:10px 0;border-bottom:1px solid var(--line)">
       <strong>${esc(a.title||'Announcement')}</strong>
-      ${scopeBadge(a)}
+      ${scopeBadge(a)} ${newBadge(a, seenAnn)}
       <div class="muted" style="margin-top:4px">${esc(a.hostTier||a.actor||'')} · ${esc(a.schedule||a.timestamp||'')}</div>
       <div style="margin-top:6px">${esc(a.body||a.text||'')}</div>
     </div>`;
   const evItem = e => `<div style="padding:10px 0;border-bottom:1px solid var(--line)">
       <strong>${esc(e.title||e.name||'Event')}</strong>
-      ${scopeBadge(e)}
+      ${scopeBadge(e)} ${newBadge(e, seenEv)}
       <div class="muted" style="margin-top:4px">${esc(e.hostTier||e.host||'')} · ${esc(e.schedule||'')}</div>
       <div style="margin-top:6px">${esc(e.notes||e.body||'')}</div>
     </div>`;
@@ -1279,8 +1666,12 @@ function renderDivisions(){
     section('Events', ev, evItem);
 }
 
+/* ============================================================
+   PROFILES + LOCKS UI
+   ============================================================ */
 function loadPrefs(){ try { return JSON.parse(localStorage.getItem(LS.prefs) || '{}'); } catch(_){ return {}; } }
 function savePrefs(p){ localStorage.setItem(LS.prefs, JSON.stringify(p)); renderProfile(); }
+
 function renderProfile(){
   const box = $('#profileCard'), prefs = loadPrefs();
   if (!isVerified()) { box.innerHTML = '<span class="muted">Not verified yet. Complete verification from Discord first.</span>'; return; }
@@ -1313,6 +1704,21 @@ function updateAvatarPreview(){
   img.onerror = () => { img.removeAttribute('src'); img.style.display = 'none'; };
   if (url) { img.src = url; img.style.display = 'block'; } else { img.removeAttribute('src'); img.style.display = 'none'; }
 }
+
+function renderLocks(){
+  const box = $('#lockTable');
+  if (!box) return;
+  const locks = VerifyLocks.list();
+  if (!locks.length) { box.innerHTML = '<span class="muted">No locks on this browser.</span>'; return; }
+  box.innerHTML = `<table>
+    <thead><tr><th>Type</th><th>Value</th><th>Locked at</th></tr></thead>
+    <tbody>${locks.map(l => {
+      const [type, val] = l.key.split(':');
+      const typeLabel = { discordId:'Discord ID', discordName:'Discord username', robloxName:'Roblox username', robloxId:'Roblox ID' }[type] || type;
+      return `<tr><td>${esc(typeLabel)}</td><td><code>${esc(val)}</code></td><td>${esc((l.at||'').slice(0,19).replace('T',' '))}</td></tr>`;
+    }).join('')}</tbody></table>`;
+}
+
 function loadDirectory(){ try { return JSON.parse(localStorage.getItem(LS.directory) || '[]'); } catch(_){ return []; } }
 function saveDirectory(arr){ localStorage.setItem(LS.directory, JSON.stringify(arr)); renderDirectory($('#dirSearch').value); }
 function renderDirectory(filter=''){
@@ -1328,12 +1734,130 @@ function renderDirectory(filter=''){
     <td>${esc((u.divisionNames || []).join(', ') || '—')}</td></tr>`).join('')}</tbody></table>`;
 }
 
+/* ============================================================
+   TICKETS INBOX
+   ============================================================ */
+function renderTicketInbox(){
+  const box = $('#tkInbox');
+  if (!box) return;
+  const q = ($('#tkSearch')?.value || '').trim().toLowerCase();
+  const filter = $('#tkFilter')?.value || 'all';
+  const seen = getSeen(LS.seenTickets);
+
+  let list = state.tickets || [];
+  if (filter !== 'all') list = list.filter(t => t.status === filter);
+  if (q) list = list.filter(t => JSON.stringify(t).toLowerCase().includes(q));
+
+  const meta = $('#tkInboxMeta');
+  if (meta) {
+    const openCount = (state.tickets || []).filter(t => t.status === 'open').length;
+    const claimedCount = (state.tickets || []).filter(t => t.status !== 'open' && t.status !== 'closed').length;
+    const closedCount = (state.tickets || []).filter(t => t.status === 'closed').length;
+    meta.textContent = `${(state.tickets || []).length} total · ${openCount} open · ${claimedCount} claimed · ${closedCount} closed`;
+  }
+
+  if (!list.length) { box.innerHTML = '<div class="muted">No tickets match.</div>'; return; }
+
+  box.innerHTML = list.slice(0, 200).map(t => {
+    const isNew = t.status === 'open' && !seen.has(t.id);
+    const statusClass = t.status === 'open' ? 'open' : (t.status === 'closed' ? 'closed' : 'claimed');
+    const statusLabel = t.status === 'open' ? 'OPEN' : (t.status === 'closed' ? 'CLOSED' : 'CLAIMED');
+    return `<div class="ticket-card ${isNew?'unread':''}" data-tid="${esc(t.id)}">
+      <div>
+        <div class="tc-id">${esc(t.id)}</div>
+        <div class="tc-badge ${statusClass}" style="margin-top:6px;display:inline-block">${statusLabel}</div>
+      </div>
+      <div class="tc-main">
+        <div class="tc-title">${esc(t.category || 'Support')} — ${esc(t.reason || '').slice(0,80)}</div>
+        <div class="tc-sub">👤 ${esc(t.discordTag || t.discordId || 'unknown')} · 🤖 ${esc(t.robloxUsername || '—')} · 💬 ${t.messageCount || 0} msg${(t.messageCount||0)===1?'':'s'}</div>
+        <div class="tc-sub">🕒 ${esc((t.createdAt||'').slice(0,19).replace('T',' '))}</div>
+      </div>
+      <div class="tc-meta">
+        ${isNew ? '<span class="tc-badge new">NEW</span>' : ''}
+        <span class="btn small ghost">Open ▸</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  box.querySelectorAll('.ticket-card').forEach(card => {
+    card.addEventListener('click', ()=> openTicket(card.dataset.tid));
+  });
+}
+
+async function refreshTickets(){
+  if (!can('AC')) return;
+  try {
+    const r = await api('/api/tickets');
+    state.tickets = r.tickets || [];
+    renderTicketInbox();
+  } catch(e){
+    const box = $('#tkInbox');
+    if (box) box.innerHTML = '<div class="muted">Tickets unavailable: ' + esc(e.message) + '</div>';
+  }
+}
+
+async function openTicket(id){
+  if (!id) return;
+  const seen = getSeen(LS.seenTickets);
+  seen.add(id);
+  setSeen(LS.seenTickets, Array.from(seen));
+  state.activeTicketId = id;
+  $('#tkId').value = id;
+
+  const detail = $('#tkDetail');
+  const actions = $('#tkActions');
+  const result = $('#tkResult');
+  if (result) result.textContent = '';
+  detail.innerHTML = '<div class="muted">Loading ticket…</div>';
+  actions.classList.remove('hidden');
+
+  try {
+    const r = await api('/api/tickets/' + encodeURIComponent(id));
+    const t = r.ticket;
+    state.activeTicketData = t;
+    const msgs = (t.messages || []).map(m => `
+      <div class="tm">
+        <div class="who ${m.role==='user'?'user':''}">${esc(m.sender || (m.role==='user'?'User':'Staff'))}
+          <span class="ts">${esc((m.timestamp||'').slice(0,19).replace('T',' '))}</span>
+        </div>
+        <div>${esc(m.text || '')}</div>
+      </div>`).join('');
+    detail.innerHTML = `
+      <div style="margin-bottom:10px">
+        <span class="badge ${t.status==='closed'?'err':t.status==='open'?'warn':'ok'}">${esc(t.status.toUpperCase())}</span>
+        <strong style="margin-left:8px">${esc(t.category || 'Support')}</strong>
+        <span class="muted" style="margin-left:8px">· ${esc(t.discordTag || t.discordId)} · ${esc(t.robloxUsername || '—')}</span>
+      </div>
+      <div class="muted" style="margin-bottom:10px">Claimed by: <strong>${esc(t.claimedBy || 'Unclaimed')}</strong> · Closed by: <strong>${esc(t.closedBy || '—')}</strong>${t.closeReason ? ' · Reason: ' + esc(t.closeReason) : ''}</div>
+      <div class="ticket-thread">${msgs || '<div class="muted">No messages yet.</div>'}</div>
+    `;
+    // Mark this ticket as read in the seen set
+    renderTicketInbox();
+    if (state.notifications.tickets > 0) {
+      state.notifications.tickets = Math.max(0, state.notifications.tickets - 1);
+      updateTabNotifs();
+    }
+  } catch(e){
+    detail.innerHTML = '<span class="badge err">Failed to load</span> ' + esc(e.message);
+  }
+}
+
+/* ============================================================
+   VIEW LOADERS + NAVIGATION
+   ============================================================ */
 const VIEW_LOADERS = {
-  home: ()=> loadRules(), divisions: ()=> loadDivisions(), verify: ()=>{},
-  profiles: ()=> { renderProfile(); renderDirectory($('#dirSearch').value); },
-  studio: ()=> renderStudio(), dashboard: ()=>{}, tickets: ()=>{}, dm: ()=>{},
-  events: ()=>{}, ai: ()=> aiThreadRender()
+  home: ()=> loadRules(),
+  divisions: ()=> { loadDivisions(); },
+  verify: ()=>{},
+  profiles: ()=> { renderProfile(); renderDirectory($('#dirSearch').value); renderLocks(); },
+  studio: ()=> renderStudio(),
+  dashboard: ()=>{},
+  tickets: ()=> { refreshTickets(); },
+  dm: ()=>{},
+  events: ()=>{},
+  ai: ()=> aiThreadRender()
 };
+
 function switchView(name){
   const req = { studio:'CC', dashboard:'AC', tickets:'AC', dm:'AC', events:'AC', ai:'CC' }[name];
   if (req && !can(req)) { toast('Your verified rank does not allow this view.', 'err'); return; }
@@ -1342,24 +1866,59 @@ function switchView(name){
   $$('nav.tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === name));
   $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
   if (VIEW_LOADERS[name]) VIEW_LOADERS[name]();
+  clearNotify(name);
+  if (name === 'dashboard' && can('AC')) {
+    try { localStorage.setItem(LS.seenLogAt, new Date().toISOString()); } catch(_){}
+  }
+  if (name === 'tickets' && can('AC')) {
+    // mark all currently open tickets as seen
+    const seen = getSeen(LS.seenTickets);
+    (state.tickets || []).forEach(t => seen.add(t.id));
+    setSeen(LS.seenTickets, Array.from(seen));
+    renderTicketInbox();
+  }
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
-/* ---------- Verify — two-step: start → confirm ---------- */
+/* ============================================================
+   VERIFY (with local lock enforcement)
+   ============================================================ */
 let pendingVerifyDiscordId = null;
+
+function refreshLockBanner(){
+  const el = $('#verifyLockBanner');
+  if (!el) return;
+  if (isVerified() && state.user) {
+    el.classList.remove('hidden');
+    el.innerHTML = `🔒 This browser is already verified as <strong>${esc(state.user.username || state.user.discordId)}</strong>. To verify a different account, click <strong>Forget Member</strong> first (Profiles tab).`;
+  } else {
+    el.classList.add('hidden');
+  }
+}
 
 async function submitVerify(){
   const token = $('#verifyToken').value.trim();
-  const rName = $('#verifyRobloxName').value.trim();
-  if (!token) { toast('Verification token is required', 'err'); $('#verifyToken').focus(); return; }
-  if (!rName) { toast('Roblox username is required', 'err'); $('#verifyRobloxName').focus(); return; }
-  const payload = { token, robloxUsername: rName };
+  const rName = ($('#verifyRobloxName')?.value || '').trim();
   const dName = ($('#verifyDiscordName')?.value || '').trim();
   const dId   = ($('#verifyDiscordId')?.value   || '').trim();
   const rId   = ($('#verifyRobloxId')?.value    || '').trim();
+
+  if (!token) { toast('Verification token is required', 'err'); $('#verifyToken').focus(); return; }
+
+  // Local lock check — prevent verifying an account that's already locked here
+  const conflict = VerifyLocks.findConflict({ discordId: dId, discordName: dName, robloxName: rName, robloxId: rId });
+  if (conflict) {
+    const out = $('#verifyResult');
+    out.innerHTML = `<span class="badge err">Locked</span> This ${esc(conflict.type)} (<code>${esc(conflict.entry.label)}</code>) is already verified on this browser${conflict.entry.at ? ' since ' + esc(conflict.entry.at.slice(0,10)) : ''}.<br><br>
+      If you lost the original session, wipe the lock from <strong>Profiles → Local Verification Locks → Clear Local Verification Locks</strong> and try again.`;
+    return;
+  }
+
+  const payload = { token };
+  if (rName) payload.robloxUsername = rName;
   if (dName) payload.discordUsername = dName;
-  if (dId)   payload.discordId       = dId;
-  if (rId)   payload.robloxId        = rId;
+  if (dId)   payload.discordId = dId;
+  if (rId)   payload.robloxId = rId;
 
   const out = $('#verifyResult');
   out.textContent = 'Sending verification code…';
@@ -1379,11 +1938,9 @@ async function submitVerify(){
   } catch(e){
     let msg = e.message || 'Verification failed';
     if (e.code === 'NOT_IN_GUILD') msg = 'You are not in the CoaztGuard Academy Discord server. Join first, then verify.';
-    else if (e.code === 'USERNAME_MISMATCH') msg = 'Your Roblox username must match your Discord username (case-insensitive).';
     else if (e.code === 'TOKEN_INVALID') msg = 'Invalid verification token. Return to Discord and click Verify again.';
     else if (e.code === 'TOKEN_EXPIRED') msg = 'Verification token expired. Return to Discord and click Verify again.';
     else if (e.code === 'DM_FAILED') msg = 'Could not DM you on Discord. Enable DMs from server members and try again.';
-    else if (e.code === 'RBX_NOT_FOUND') msg = 'Could not find that Roblox username. Double-check the spelling.';
     out.innerHTML = '<span class="badge err">Failed</span> ' + esc(msg);
   }
 }
@@ -1413,20 +1970,26 @@ async function confirmVerifyCode(){
       await Remember.save(res.user, state.memberToken);
     }
 
+    // 🔒 Lock the verified account on this browser so it can't be re-verified
+    VerifyLocks.addFromUser(res.user);
+    unlockAchievement('verified');
+
     const divLine = (res.user.divisionNames || []).length
       ? `Divisions: ${res.user.divisionNames.join(', ')}`
       : 'Divisions: none detected';
 
     out.innerHTML = '<span class="badge ok">Verified</span> ' +
       esc(res.message || 'Verification complete. Welcome to CoaztGuard Academy.') +
-      `<div class="muted" style="margin-top:6px">Rank: ${esc(res.user.rank || '—')} · Tier: ${esc(res.user.rankTier || '—')} · ${esc(divLine)} · Roblox: ${esc(res.user.robloxUsername || '—')}</div>`;
+      `<div class="muted" style="margin-top:6px">Rank: ${esc(res.user.rank || '—')} · Tier: ${esc(res.user.rankTier || '—')} · ${esc(divLine)}${res.user.robloxUsername ? ' · Roblox: ' + esc(res.user.robloxUsername) : ''}</div>`;
 
     $('#verifyCodeStep').classList.add('hidden');
     $('#verifyCode').value = '';
     pendingVerifyDiscordId = null;
 
     refreshIdentityUI();
+    refreshLockBanner();
     loadDivisions();
+    successSound();
     if (can('AC')) switchView('dashboard'); else switchView('divisions');
   } catch(e){
     let msg = e.message || 'Confirmation failed';
@@ -1439,11 +2002,14 @@ async function confirmVerifyCode(){
 
 async function forgetMember(){
   const tok = state.memberToken;
-  Remember.clear(); refreshIdentityUI(); renderProfile();
+  Remember.clear(); refreshIdentityUI(); renderProfile(); refreshLockBanner();
   toast('Remembered member cleared on this device.', 'ok');
   if (tok) { try { await api('/api/verify/forget', { method:'POST', body: JSON.stringify({ token: tok }) }); } catch(_){} }
 }
 
+/* ============================================================
+   ROBLOX LOOKUP
+   ============================================================ */
 async function robloxLookup(){
   const q = $('#rlQuery').value.trim(), out = $('#rlResult');
   if (!q) { toast('Enter username or ID', 'err'); return; }
@@ -1456,6 +2022,9 @@ async function robloxLookup(){
   } catch(e){ out.innerHTML = '<span class="badge err">Lookup failed</span> ' + esc(e.message); }
 }
 
+/* ============================================================
+   DASHBOARD ACTIONS
+   ============================================================ */
 async function rankChange(){
   try {
     const r = await api('/api/rank/change', { method:'POST', body: JSON.stringify({
@@ -1523,14 +2092,18 @@ async function loadLogs(){
         ${l.reason ? '· ' + esc(l.reason) : ''}
         ${l.summary ? '· ' + esc(l.summary) : ''}
       </div>`).join('');
+    if (q || type) unlockAchievement('archivist');
   } catch(e){
     box.innerHTML = '<div class="muted">Logs unavailable: ' + esc(e.message) + '</div>';
   }
 }
 
+/* ============================================================
+   TICKET ACTIONS (on the currently-open ticket)
+   ============================================================ */
 async function ticketAction(kind){
   const id = $('#tkId').value.trim();
-  if (!id) return toast('Ticket ID required', 'err');
+  if (!id) return toast('Open a ticket from the list first', 'err');
   const out = $('#tkResult');
   try {
     let res;
@@ -1538,9 +2111,14 @@ async function ticketAction(kind){
     else if (kind === 'close') { const reason = $('#tkCloseReason').value.trim() || 'closed via portal'; res = await api(`/api/tickets/${encodeURIComponent(id)}/close`, { method:'POST', body: JSON.stringify({ reason }) }); }
     else if (kind === 'reply') { res = await api(`/api/tickets/${encodeURIComponent(id)}/message`, { method:'POST', body: JSON.stringify({ message: $('#tkMsg').value }) }); $('#tkMsg').value = ''; }
     out.innerHTML = '<span class="badge ok">' + esc(kind) + '</span> ' + esc(res?.message || 'OK');
+    refreshTickets();
+    openTicket(id);
   } catch(e){ out.innerHTML = '<span class="badge err">' + esc(kind) + ' failed</span> ' + esc(e.message); }
 }
 
+/* ============================================================
+   ADMIN DM
+   ============================================================ */
 async function dmSend(){
   const id = $('#dmId').value.trim(), out = $('#dmResult');
   if (!id) return toast('Recipient ID required', 'err');
@@ -1557,6 +2135,9 @@ async function dmBlock(){
   catch(e){ out.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); }
 }
 
+/* ============================================================
+   ROBLOX HOOKS
+   ============================================================ */
 async function trainingComplete(){
   const out = $('#trResult');
   const attendees = $('#trAttendees').value.split(',').map(x=>x.trim()).filter(Boolean);
@@ -1586,6 +2167,9 @@ async function tryoutComplete(){
   } catch(e){ out.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); }
 }
 
+/* ============================================================
+   HANDBOOK STUDIO
+   ============================================================ */
 const HB_TEMPLATES = ['SOP','Training','Tryout','Comms','Safety','Command'];
 const HB_MODES = [{id:'live-portal',label:'LIVE'},{id:'draft-queue',label:'DRAFT'},{id:'pinned-alert',label:'PIN'},{id:'discord-sync',label:'DISC'},{id:'md-export',label:'MD'},{id:'html-export',label:'HTML'}];
 function renderMatrix(){
@@ -1618,51 +2202,64 @@ async function hbPublish(){
   } catch(e){ toast(e.message, 'err'); }
 }
 
+/* ============================================================
+   AI ARCHITECT — CONVERSATIONAL
+   ============================================================ */
 function aiThreadRender(){
   const box = $('#aiThread');
   if (!box) return;
   const thread = state.aiThread || [];
-  if (!thread.length) { box.innerHTML = '<div class="muted">No messages yet.</div>'; return; }
+  if (!thread.length) { box.innerHTML = '<div class="muted">No messages yet. Say hi to start.</div>'; return; }
   box.innerHTML = thread.map(m => `<div class="msg"><span class="badge ${m.role==='user'?'mo':'ac'}">${esc(m.role)}</span><span class="muted"> ${esc(m.ts)}</span><div style="margin-top:6px;white-space:pre-wrap">${esc(m.text)}</div></div>`).join('');
   box.scrollTop = box.scrollHeight;
 }
-function aiThreadPush(role, text){ state.aiThread = state.aiThread || []; state.aiThread.push({ role, text, ts: new Date().toLocaleTimeString() }); aiThreadRender(); }
+function aiThreadPush(role, text){ state.aiThread = state.aiThread || []; state.aiThread.push({ role, text, ts: new Date().toLocaleTimeString() }); aiThreadRender(); try { localStorage.setItem(LS.aiThread, JSON.stringify(state.aiThread.slice(-40))); } catch(_){} }
 async function aiDraft(){
   if (!can('CC')) return toast('Chief Command rank required.', 'err');
   const prompt = $('#aiPrompt').value.trim();
-  if (!prompt) return toast('Enter a request', 'err');
+  if (!prompt) return toast('Enter a message', 'err');
   aiThreadPush('user', prompt);
-  const box = $('#aiDraftBox'); box.innerHTML = '<span class="muted">Drafting…</span>';
+  const box = $('#aiDraftBox'); box.innerHTML = '<span class="muted">Thinking…</span>';
   try {
-    const history = (state.aiThread || []).slice(-10).map(m => ({ role:m.role, content:m.text }));
-    const res = await api('/api/ai/architect', { method:'POST', body: JSON.stringify({ prompt, mode:'draft', history }) });
-    state.aiDraft = res; $('#aiCommit').disabled = false;
-    const summary = (res && (res.reply || res.summary || (res.draft && res.draft.title))) || 'Draft ready';
-    aiThreadPush('architect', summary);
-    box.innerHTML = `<pre style="white-space:pre-wrap;font-family:var(--mono);font-size:12px;color:var(--ink)">${esc(JSON.stringify(res, null, 2))}</pre>`;
+    const res = await api('/api/ai/architect', { method:'POST', body: JSON.stringify({ prompt, mode:'draft', threadId: 'default' }) });
+    const reply = res.reply || res.summary || 'Draft ready';
+    aiThreadPush('architect', reply);
+
+    if (res.kind === 'chat' || !res.draft) {
+      box.innerHTML = `<div class="muted" style="margin-top:8px">${esc(reply)}</div>`;
+      $('#aiCommit').disabled = true;
+      state.aiDraft = null;
+    } else {
+      state.aiDraft = res;
+      $('#aiCommit').disabled = false;
+      box.innerHTML = `<pre style="white-space:pre-wrap;font-family:var(--mono);font-size:12px;color:var(--ink)">${esc(JSON.stringify(res.draft, null, 2))}</pre>`;
+    }
     $('#aiPrompt').value = '';
-  } catch(e){ aiThreadPush('architect', 'ERROR: ' + e.message); box.innerHTML = '<span class="badge err">Draft failed</span> ' + esc(e.message); }
+  } catch(e){ aiThreadPush('architect', 'ERROR: ' + e.message); box.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); }
 }
 async function aiCommit(){
   if (!state.aiDraft) return;
   const lastUser = (state.aiThread || []).filter(m=>m.role==='user').slice(-1)[0];
   try {
-    const res = await api('/api/ai/architect', { method:'POST', body: JSON.stringify({ prompt: lastUser?lastUser.text:'', mode:'commit', draft: state.aiDraft }) });
-    const rev = res && res.revisionId ? ` (rev ${res.revisionId})` : '';
-    aiThreadPush('architect', res?.reply || ('Committed' + rev));
-    toast(res?.reply || ('Committed to site (permanent)' + rev), 'ok');
+    const res = await api('/api/ai/architect', { method:'POST', body: JSON.stringify({ prompt: lastUser?lastUser.text:'', mode:'commit', draft: state.aiDraft, threadId: 'default' }) });
+    aiThreadPush('architect', res?.reply || 'Committed');
+    toast(res?.reply || 'Committed to site (permanent)', 'ok');
     state.aiDraft = null;
-    $('#aiDraftBox').innerHTML = '<span class="badge ok">Committed</span>' + esc(rev);
+    $('#aiDraftBox').innerHTML = '<span class="badge ok">Committed</span>';
     $('#aiCommit').disabled = true;
     loadDivisions();
+    unlockAchievement('architect');
   } catch(e){ toast(e.message, 'err'); }
 }
 
+/* ============================================================
+   ANNOUNCEMENTS / EVENTS
+   ============================================================ */
 async function postAnnouncement(){
   if (!can('AC')) return toast('Admin Command+ rank required.', 'err');
   const payload = { title:$('#anTitle').value.trim(), body:$('#anBody').value.trim(), scope:$('#anDiv').value, timestamp:new Date().toISOString() };
   if (!payload.title || !payload.body) return toast('Title and body required', 'err');
-  try { await api('/api/portal/announcements', { method:'POST', body: JSON.stringify(payload) }); toast('Announcement posted', 'ok'); $('#anTitle').value=''; $('#anBody').value=''; loadDivisions(); }
+  try { await api('/api/portal/announcements', { method:'POST', body: JSON.stringify(payload) }); toast('Announcement posted', 'ok'); $('#anTitle').value=''; $('#anBody').value=''; loadDivisions(); unlockAchievement('announcer'); }
   catch(e){ toast(e.message, 'err'); }
 }
 async function postEvent(){
@@ -1673,9 +2270,16 @@ async function postEvent(){
   catch(e){ toast(e.message, 'err'); }
 }
 
+/* ============================================================
+   INIT
+   ============================================================ */
 function init(){
   $('#footerYear').textContent = new Date().getFullYear();
   initAppearance();
+
+  // Restore AI thread from localStorage
+  try { state.aiThread = JSON.parse(localStorage.getItem(LS.aiThread) || '[]'); } catch(_){ state.aiThread = []; }
+  aiThreadRender();
 
   $$('nav.tabs button').forEach(b => b.addEventListener('click', ()=> switchView(b.dataset.view)));
   $$('a[data-goto]').forEach(a => a.addEventListener('click', e=>{ e.preventDefault(); switchView(a.dataset.goto); }));
@@ -1693,6 +2297,13 @@ function init(){
   $('#profileForget').addEventListener('click', forgetMember);
   $('#editSave').addEventListener('click', ()=>{ savePrefs({ displayLabel: $('#editLabel').value.trim(), bio: $('#editBio').value.trim(), avatar: $('#editAvatar').value.trim() }); toast('Display preferences saved', 'ok'); });
   $('#editAvatar').addEventListener('input', updateAvatarPreview);
+
+  $('#locksClear').addEventListener('click', ()=>{
+    VerifyLocks.clearAll();
+    renderLocks();
+    refreshLockBanner();
+    toast('Local verification locks cleared. You can now re-verify.', 'ok');
+  });
 
   $('#dirSearch').addEventListener('input', e => renderDirectory(e.target.value));
   $('#dirSync').addEventListener('click', async ()=>{
@@ -1716,35 +2327,68 @@ function init(){
   $('#logsRefresh').addEventListener('click', loadLogs);
   $('#logSearch')?.addEventListener('input', loadLogs);
   $('#logType')?.addEventListener('change', loadLogs);
-  $('#tkClaim').addEventListener('click', ()=>ticketAction('claim'));
-  $('#tkReply').addEventListener('click', ()=>ticketAction('reply'));
-  $('#tkClose').addEventListener('click', ()=>ticketAction('close'));
+
+  // Ticket inbox actions
+  $('#tkSearch')?.addEventListener('input', renderTicketInbox);
+  $('#tkFilter')?.addEventListener('change', renderTicketInbox);
+  $('#tkRefresh')?.addEventListener('click', refreshTickets);
+  $('#tkLoad')?.addEventListener('click', ()=> { const id = $('#tkId').value.trim(); if (id) openTicket(id); else toast('Enter or click a ticket', 'err'); });
+  $('#tkClaim')?.addEventListener('click', ()=>ticketAction('claim'));
+  $('#tkReply')?.addEventListener('click', ()=>ticketAction('reply'));
+  $('#tkClose')?.addEventListener('click', ()=>ticketAction('close'));
+
   $('#dmSend').addEventListener('click', dmSend);
   $('#dmBlock').addEventListener('click', dmBlock);
+
   $('#trSubmit').addEventListener('click', trainingComplete);
   $('#tySubmit').addEventListener('click', tryoutComplete);
+
   $('#aiDraft').addEventListener('click', aiDraft);
   $('#aiCommit').addEventListener('click', aiCommit);
-  $('#aiClear').addEventListener('click', ()=>{ state.aiThread = []; state.aiDraft = null; aiThreadRender(); $('#aiDraftBox').innerHTML = 'No draft yet.'; $('#aiCommit').disabled = true; toast('Thread cleared', 'ok'); });
+  $('#aiClear').addEventListener('click', ()=>{ state.aiThread = []; state.aiDraft = null; aiThreadRender(); try { localStorage.removeItem(LS.aiThread); } catch(_){} $('#aiDraftBox').innerHTML = 'No draft yet.'; $('#aiCommit').disabled = true; toast('Thread cleared', 'ok'); });
 
   const params = new URLSearchParams(location.search);
 
   (async ()=>{
     await Remember.hydrateFromIDB();
     await rehydrateMember({silent:true});
-    if (!params.get('token')) { try { const lv = localStorage.getItem(LS.lastView); if (lv && lv !== 'home') switchView(lv); } catch(_){} }
+    refreshLockBanner();
+
+    if (!params.get('token')) {
+      try { const lv = localStorage.getItem(LS.lastView); if (lv && lv !== 'home') switchView(lv); } catch(_){}
+    }
+
     checkHealth(); loadRules(); refreshSession();
+    // Re-check notifications periodically
+    setInterval(()=> { if (can('AC')) checkNewTickets(); }, 30000);
+    setInterval(()=> { if (can('AC')) checkNewLogs(); }, 45000);
+    setTimeout(()=> { if (can('AC')) checkNewTickets(); }, 5000);
+    setTimeout(()=> { if (can('AC')) checkNewLogs(); }, 6000);
+
     const token = params.get('token');
     if (token) {
       $('#verifyToken').value = token;
       switchView('verify');
       submitVerify();
     }
+
+    // First-visit achievement
+    unlockAchievement('welcome');
   })();
 
-  document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState === 'visible') rehydrateMember({silent:true}); });
-  window.addEventListener('pageshow', (e)=>{ if (e.persisted) rehydrateMember({silent:true}); });
-  window.addEventListener('focus', ()=>{ if (state.memberToken) rehydrateMember({silent:true}); });
+  document.addEventListener('visibilitychange', ()=>{
+    if (document.visibilityState === 'visible') {
+      rehydrateMember({silent:true});
+      if (can('AC')) { checkNewTickets(); checkNewLogs(); }
+    }
+  });
+  window.addEventListener('pageshow', (e)=>{
+    if (e.persisted) { rehydrateMember({silent:true}); if (can('AC')) checkNewTickets(); }
+  });
+  window.addEventListener('focus', ()=>{
+    if (state.memberToken) rehydrateMember({silent:true});
+    if (can('AC')) checkNewTickets();
+  });
 }
 
 init();
