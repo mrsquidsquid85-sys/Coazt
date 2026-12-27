@@ -8,470 +8,207 @@
 <title>CoaztGuard Academy — Maryna Coazt | CGPC Portal</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23e0b53a' stroke-width='5'/%3E%3C/svg%3E" />
 <style>
-/* ============================================================
-   THEME SYSTEM — 10 palettes
-   ============================================================ */
 :root{
-  --radius:14px; --radius-sm:9px; --radius-lg:20px;
-  --shadow:0 14px 34px rgba(0,0,0,.42);
-  --shadow-sm:0 6px 16px rgba(0,0,0,.28);
-  --shadow-lg:0 24px 60px rgba(0,0,0,.55);
-  --mono:'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;
+  --radius:16px; --radius-sm:10px; --radius-lg:24px;
+  --shadow:0 18px 44px rgba(0,0,0,.5);
+  --shadow-sm:0 8px 20px rgba(0,0,0,.32);
+  --shadow-lg:0 30px 80px rgba(0,0,0,.65);
+  --glow:0 0 24px color-mix(in srgb, var(--accent) 40%, transparent);
+  --mono:'JetBrains Mono','SFMono-Regular',Consolas,monospace;
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --header-h:64px; --rail-w:230px;
-  --transition:.22s cubic-bezier(.2,.7,.3,1);
+  --header-h:68px; --rail-w:240px;
+  --transition:.26s cubic-bezier(.2,.7,.3,1);
 }
-html[data-theme="midnight"]{--bg:#07111c;--bg-2:#0a1826;--surface:#0e2135;--surface-2:#14304a;--line:rgba(148,180,214,.16);--line-2:rgba(148,180,214,.28);--ink:#eaf2fb;--mute:#8ba4bd;--dim:#6b8299;--accent:#e0b53a;--accent-2:#f2d27a;--accent-ink:#1a1608;--ok:#39b97a;--warn:#e09a34;--err:#e25c5c;--info:#4da3ff;--hero-from:#123c5c;--hero-to:#0b2237;}
-html[data-theme="ocean"]{--bg:#04131c;--bg-2:#061d2b;--surface:#0a2a3d;--surface-2:#0f3a53;--line:rgba(120,200,230,.16);--line-2:rgba(120,200,230,.30);--ink:#e8f7ff;--mute:#84b4c9;--dim:#5f8fa6;--accent:#3fd0e0;--accent-2:#8ef0f7;--accent-ink:#052029;--ok:#38c79a;--warn:#e8a441;--err:#e86666;--info:#4dc9ff;--hero-from:#0e5878;--hero-to:#083049;}
-html[data-theme="brass"]{--bg:#101114;--bg-2:#17181d;--surface:#1d1f26;--surface-2:#272a34;--line:rgba(210,190,140,.18);--line-2:rgba(210,190,140,.34);--ink:#f3f0e8;--mute:#a8a394;--dim:#807c70;--accent:#d4a94a;--accent-2:#efd08c;--accent-ink:#1a1508;--ok:#5fbf7f;--warn:#d98b2b;--err:#d64545;--info:#8ab4d8;--hero-from:#3a3323;--hero-to:#1d1c1a;}
-html[data-theme="emerald"]{--bg:#07140f;--bg-2:#0a1f17;--surface:#0e2a1f;--surface-2:#143a2b;--line:rgba(140,220,180,.16);--line-2:rgba(140,220,180,.30);--ink:#eafaf1;--mute:#86b39c;--dim:#5f8c76;--accent:#4ade80;--accent-2:#9af5b8;--accent-ink:#052212;--ok:#4ade80;--warn:#e0a73a;--err:#e25c5c;--info:#5fd3c9;--hero-from:#0e5c3e;--hero-to:#083322;}
-html[data-theme="plum"]{--bg:#120c1c;--bg-2:#1a1129;--surface:#221736;--surface-2:#2e2049;--line:rgba(200,170,230,.16);--line-2:rgba(200,170,230,.30);--ink:#f3ecff;--mute:#a795c2;--dim:#7d6b98;--accent:#b98cff;--accent-2:#dcc4ff;--accent-ink:#1c1030;--ok:#5fd39a;--warn:#e8a441;--err:#e86666;--info:#8ab8ff;--hero-from:#4a2a7a;--hero-to:#2a1848;}
-html[data-theme="contrast"]{--bg:#000;--bg-2:#0a0a0a;--surface:#111;--surface-2:#1c1c1c;--line:rgba(255,255,255,.24);--line-2:rgba(255,255,255,.48);--ink:#fff;--mute:#c9c9c9;--dim:#9a9a9a;--accent:#ffe14d;--accent-2:#fff3a0;--accent-ink:#111;--ok:#4dff9a;--warn:#ffb84d;--err:#ff5c5c;--info:#7ad1ff;--hero-from:#222;--hero-to:#000;}
-html[data-theme="cyber"]{--bg:#0a0016;--bg-2:#12002b;--surface:#1a003a;--surface-2:#26004f;--line:rgba(255,0,200,.22);--line-2:rgba(255,0,200,.42);--ink:#f7f0ff;--mute:#c1a8e0;--dim:#9778bd;--accent:#ff2bd6;--accent-2:#00e5ff;--accent-ink:#150020;--ok:#00ffa3;--warn:#ffb347;--err:#ff3355;--info:#00e5ff;--hero-from:#3a0070;--hero-to:#12002b;}
-html[data-theme="sunset"]{--bg:#1a0a0f;--bg-2:#26101a;--surface:#331823;--surface-2:#472233;--line:rgba(255,180,120,.18);--line-2:rgba(255,180,120,.32);--ink:#fff2e6;--mute:#d9a894;--dim:#a87c6b;--accent:#ff8c42;--accent-2:#ffc285;--accent-ink:#1a0800;--ok:#4dd39a;--warn:#ffb347;--err:#e86666;--info:#ffa45c;--hero-from:#5c2a1a;--hero-to:#26101a;}
-html[data-theme="rose"]{--bg:#1a0812;--bg-2:#260b1c;--surface:#331026;--surface-2:#471a35;--line:rgba(255,150,190,.20);--line-2:rgba(255,150,190,.38);--ink:#fff0f7;--mute:#d9a8bd;--dim:#a8798d;--accent:#ff5c9a;--accent-2:#ffa8c9;--accent-ink:#1a000a;--ok:#4dd39a;--warn:#ffb347;--err:#ff5c5c;--info:#ff9ec4;--hero-from:#5c1a3a;--hero-to:#260b1c;}
-html[data-theme="slate"]{--bg:#0d1117;--bg-2:#131a22;--surface:#1c232e;--surface-2:#28323f;--line:rgba(180,200,220,.14);--line-2:rgba(180,200,220,.30);--ink:#eef3f8;--mute:#95a3b5;--dim:#6c7a8c;--accent:#a8c8ff;--accent-2:#d8e6ff;--accent-ink:#0a1220;--ok:#4dc98f;--warn:#e8b347;--err:#e25c5c;--info:#8ab4ff;--hero-from:#28374f;--hero-to:#131a22;}
+html[data-theme="midnight"]{--bg:#06101a;--bg-2:#0a1826;--surface:#0e2135;--surface-2:#14304a;--line:rgba(148,180,214,.16);--line-2:rgba(148,180,214,.32);--ink:#eaf2fb;--mute:#8ba4bd;--dim:#6b8299;--accent:#e0b53a;--accent-2:#f2d27a;--accent-ink:#1a1608;--ok:#39b97a;--warn:#e09a34;--err:#e25c5c;--info:#4da3ff;--hero-from:#123c5c;--hero-to:#0b2237;--ambient-1:#123c5c;--ambient-2:#3d5a7a;--ambient-3:#e0b53a;}
+html[data-theme="ocean"]{--bg:#03121a;--bg-2:#061d2b;--surface:#0a2a3d;--surface-2:#0f3a53;--line:rgba(120,200,230,.16);--line-2:rgba(120,200,230,.32);--ink:#e8f7ff;--mute:#84b4c9;--dim:#5f8fa6;--accent:#3fd0e0;--accent-2:#8ef0f7;--accent-ink:#052029;--ok:#38c79a;--warn:#e8a441;--err:#e86666;--info:#4dc9ff;--hero-from:#0e5878;--hero-to:#083049;--ambient-1:#0e5878;--ambient-2:#2a7a9a;--ambient-3:#3fd0e0;}
+html[data-theme="brass"]{--bg:#0d0e11;--bg-2:#17181d;--surface:#1d1f26;--surface-2:#272a34;--line:rgba(210,190,140,.18);--line-2:rgba(210,190,140,.38);--ink:#f3f0e8;--mute:#a8a394;--dim:#807c70;--accent:#d4a94a;--accent-2:#efd08c;--accent-ink:#1a1508;--ok:#5fbf7f;--warn:#d98b2b;--err:#d64545;--info:#8ab4d8;--hero-from:#3a3323;--hero-to:#1d1c1a;--ambient-1:#3a3323;--ambient-2:#5c4a1d;--ambient-3:#d4a94a;}
+html[data-theme="emerald"]{--bg:#04120c;--bg-2:#0a1f17;--surface:#0e2a1f;--surface-2:#143a2b;--line:rgba(140,220,180,.16);--line-2:rgba(140,220,180,.32);--ink:#eafaf1;--mute:#86b39c;--dim:#5f8c76;--accent:#4ade80;--accent-2:#9af5b8;--accent-ink:#052212;--ok:#4ade80;--warn:#e0a73a;--err:#e25c5c;--info:#5fd3c9;--hero-from:#0e5c3e;--hero-to:#083322;--ambient-1:#0e5c3e;--ambient-2:#2a7a55;--ambient-3:#4ade80;}
+html[data-theme="plum"]{--bg:#0f0a18;--bg-2:#1a1129;--surface:#221736;--surface-2:#2e2049;--line:rgba(200,170,230,.16);--line-2:rgba(200,170,230,.32);--ink:#f3ecff;--mute:#a795c2;--dim:#7d6b98;--accent:#b98cff;--accent-2:#dcc4ff;--accent-ink:#1c1030;--ok:#5fd39a;--warn:#e8a441;--err:#e86666;--info:#8ab8ff;--hero-from:#4a2a7a;--hero-to:#2a1848;--ambient-1:#4a2a7a;--ambient-2:#6a4a9a;--ambient-3:#b98cff;}
+html[data-theme="contrast"]{--bg:#000;--bg-2:#0a0a0a;--surface:#111;--surface-2:#1c1c1c;--line:rgba(255,255,255,.24);--line-2:rgba(255,255,255,.52);--ink:#fff;--mute:#c9c9c9;--dim:#9a9a9a;--accent:#ffe14d;--accent-2:#fff3a0;--accent-ink:#111;--ok:#4dff9a;--warn:#ffb84d;--err:#ff5c5c;--info:#7ad1ff;--hero-from:#222;--hero-to:#000;--ambient-1:#222;--ambient-2:#444;--ambient-3:#ffe14d;}
+html[data-theme="cyber"]{--bg:#08000f;--bg-2:#12002b;--surface:#1a003a;--surface-2:#26004f;--line:rgba(255,0,200,.22);--line-2:rgba(255,0,200,.46);--ink:#f7f0ff;--mute:#c1a8e0;--dim:#9778bd;--accent:#ff2bd6;--accent-2:#00e5ff;--accent-ink:#150020;--ok:#00ffa3;--warn:#ffb347;--err:#ff3355;--info:#00e5ff;--hero-from:#3a0070;--hero-to:#12002b;--ambient-1:#3a0070;--ambient-2:#00e5ff;--ambient-3:#ff2bd6;}
+html[data-theme="sunset"]{--bg:#160808;--bg-2:#26101a;--surface:#331823;--surface-2:#472233;--line:rgba(255,180,120,.18);--line-2:rgba(255,180,120,.36);--ink:#fff2e6;--mute:#d9a894;--dim:#a87c6b;--accent:#ff8c42;--accent-2:#ffc285;--accent-ink:#1a0800;--ok:#4dd39a;--warn:#ffb347;--err:#e86666;--info:#ffa45c;--hero-from:#5c2a1a;--hero-to:#26101a;--ambient-1:#5c2a1a;--ambient-2:#ff8c42;--ambient-3:#ffb347;}
+html[data-theme="rose"]{--bg:#16060f;--bg-2:#260b1c;--surface:#331026;--surface-2:#471a35;--line:rgba(255,150,190,.20);--line-2:rgba(255,150,190,.42);--ink:#fff0f7;--mute:#d9a8bd;--dim:#a8798d;--accent:#ff5c9a;--accent-2:#ffa8c9;--accent-ink:#1a000a;--ok:#4dd39a;--warn:#ffb347;--err:#ff5c5c;--info:#ff9ec4;--hero-from:#5c1a3a;--hero-to:#260b1c;--ambient-1:#5c1a3a;--ambient-2:#ff5c9a;--ambient-3:#ffa8c9;}
+html[data-theme="slate"]{--bg:#080c11;--bg-2:#131a22;--surface:#1c232e;--surface-2:#28323f;--line:rgba(180,200,220,.14);--line-2:rgba(180,200,220,.34);--ink:#eef3f8;--mute:#95a3b5;--dim:#6c7a8c;--accent:#a8c8ff;--accent-2:#d8e6ff;--accent-ink:#0a1220;--ok:#4dc98f;--warn:#e8b347;--err:#e25c5c;--info:#8ab4ff;--hero-from:#28374f;--hero-to:#131a22;--ambient-1:#28374f;--ambient-2:#3a5577;--ambient-3:#a8c8ff;}
 
-/* ============================================================
-   RESET + BASE
-   ============================================================ */
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);}
-body{min-height:100vh;display:flex;flex-direction:column;
-  background:
-    radial-gradient(1200px 600px at 100% -10%, color-mix(in srgb, var(--hero-from) 55%, transparent), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, color-mix(in srgb, var(--hero-to) 55%, transparent), transparent 60%),
-    linear-gradient(180deg, var(--bg-2), var(--bg) 40%);
-  background-attachment:fixed;
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-}
+html,body{margin:0; padding:0; background:var(--bg); color:var(--ink); font-family:var(--sans);}
+body{min-height:100vh; display:flex; flex-direction:column; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; position:relative; overflow-x:hidden;}
+body::before, body::after{content:""; position:fixed; pointer-events:none; z-index:0; border-radius:50%; filter:blur(120px); opacity:.35; transition:background 1.2s;}
+body::before{top:-15%; right:-10%; width:720px; height:720px; background:radial-gradient(circle, var(--ambient-1), transparent 65%); animation:drift1 40s ease-in-out infinite;}
+body::after{bottom:-15%; left:-10%; width:640px; height:640px; background:radial-gradient(circle, var(--ambient-3), transparent 65%); animation:drift2 46s ease-in-out infinite;}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-80px, 60px) scale(1.08);}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(60px, -40px) scale(1.06);}}
+body > .noise{position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;}
+.shell, header, nav, main, footer, .appearance, .cmd-palette, .activity-console, .toast{position:relative; z-index:2;}
 ::selection{background:var(--accent); color:var(--accent-ink);}
+*::-webkit-scrollbar{width:10px; height:10px;}
+*::-webkit-scrollbar-track{background:transparent;}
+*::-webkit-scrollbar-thumb{background:color-mix(in srgb, var(--line-2) 90%, transparent); border-radius:999px; border:2px solid transparent; background-clip:padding-box;}
+*::-webkit-scrollbar-thumb:hover{background:var(--accent); background-clip:padding-box;}
 a{color:var(--accent-2); text-decoration:none;}
 a:hover{text-decoration:underline;}
 button{font-family:inherit; cursor:pointer; border:none;}
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
-  outline:2px solid var(--accent); outline-offset:2px;
-}
-input,select,textarea{
-  font-family:inherit;
-  background:color-mix(in srgb, var(--surface) 88%, #000 12%);
-  color:var(--ink); border:1px solid var(--line);
-  border-radius:var(--radius-sm); padding:10px 12px;
-  font-size:14px; width:100%; transition:var(--transition);
-}
-input:focus,select:focus,textarea:focus{
-  outline:none; border-color:var(--accent);
-  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
-}
-textarea{resize:vertical; min-height:92px; font-family:var(--sans);}
-label{
-  display:block; font-size:11px; color:var(--mute);
-  margin-bottom:5px; text-transform:uppercase;
-  letter-spacing:.8px; font-weight:600;
-}
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:8px;}
+input,select,textarea{font-family:inherit; background:color-mix(in srgb, var(--surface) 78%, transparent); color:var(--ink); border:1px solid var(--line); border-radius:var(--radius-sm); padding:11px 13px; font-size:14px; width:100%; transition:var(--transition); backdrop-filter:blur(6px);}
+input:focus,select:focus,textarea:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent), var(--glow);}
+textarea{resize:vertical; min-height:92px;}
+label{display:block; font-size:11px; color:var(--mute); margin-bottom:5px; text-transform:uppercase; letter-spacing:.8px; font-weight:700;}
 .hidden{display:none !important;}
 .muted{color:var(--mute); font-size:13px;}
-.kbd{
-  display:inline-block; font-family:var(--mono);
-  font-size:10.5px; padding:1px 6px;
-  border:1px solid var(--line-2); border-bottom-width:2px;
-  border-radius:4px; background:var(--surface-2); color:var(--mute);
-}
+.kbd{display:inline-block; font-family:var(--mono); font-size:10.5px; padding:1px 6px; border:1px solid var(--line-2); border-bottom-width:2px; border-radius:4px; background:color-mix(in srgb, var(--surface-2) 80%, transparent); color:var(--mute);}
 
-/* ============================================================
-   TOP BAR
-   ============================================================ */
-header.topbar{
-  background:color-mix(in srgb, var(--surface) 86%, transparent);
-  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line-2);
-  padding:10px 20px; display:flex; align-items:center;
-  gap:12px; flex-wrap:wrap; position:sticky; top:0;
-  z-index:50; min-height:var(--header-h);
-}
-.brand{
-  display:flex; align-items:center; gap:12px;
-  font-weight:800; letter-spacing:.8px; font-size:14px;
-  flex:0 0 auto;
-}
-.brand .ring{
-  width:30px; height:30px; border-radius:50%;
-  background:conic-gradient(from 200deg, var(--accent), var(--accent-2), var(--accent));
-  mask:radial-gradient(circle at center, transparent 42%, #000 44%);
-  -webkit-mask:radial-gradient(circle at center, transparent 42%, #000 44%);
-  filter:drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 60%, transparent));
-}
-.brand small{
-  display:block; font-weight:500; color:var(--mute);
-  font-size:11px; letter-spacing:1.2px; margin-top:2px;
-}
-.who{
-  font-size:12px; color:var(--mute);
-  display:flex; align-items:center; gap:6px;
-  flex-wrap:nowrap; max-width:420px;
-  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
-  flex:1 1 200px; min-width:0;
-}
-.who > span:last-child{
-  overflow:hidden; text-overflow:ellipsis;
-  white-space:nowrap; min-width:0;
-}
-.status-pill{
-  margin-left:auto; font-size:12px; padding:6px 12px;
-  border-radius:999px;
-  background:color-mix(in srgb, var(--surface-2) 88%, transparent);
-  border:1px solid var(--line); color:var(--mute);
-  display:flex; align-items:center; gap:8px;
-  flex:0 0 auto; white-space:nowrap; transition:var(--transition);
-}
-.status-pill .dot{
-  width:8px; height:8px; border-radius:50%;
-  background:var(--warn); box-shadow:0 0 8px currentColor;
-}
+header.topbar{background:color-mix(in srgb, var(--surface) 72%, transparent); backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4); border-bottom:1px solid var(--line-2); padding:12px 22px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; position:sticky; top:0; z-index:50; min-height:var(--header-h);}
+header.topbar::after{content:""; position:absolute; left:0; bottom:-1px; height:2px; width:100%; background:linear-gradient(90deg, transparent, var(--accent), var(--accent-2), var(--accent), transparent); background-size:200% 100%; animation:scanline 5s linear infinite; opacity:.85;}
+@keyframes scanline{0%{background-position:200% 0;} 100%{background-position:-200% 0;}}
+.brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:1px; font-size:14px; flex:0 0 auto;}
+.brand .ring{width:34px; height:34px; border-radius:50%; background:conic-gradient(from 200deg, var(--accent), var(--accent-2), var(--accent)); mask:radial-gradient(circle at center, transparent 40%, #000 42%); -webkit-mask:radial-gradient(circle at center, transparent 40%, #000 42%); filter:drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 70%, transparent)); animation:spin 22s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.brand small{display:block; font-weight:500; color:var(--mute); font-size:11px; letter-spacing:1.5px; margin-top:3px;}
+.who{font-size:12px; color:var(--mute); display:flex; align-items:center; gap:6px; flex-wrap:nowrap; max-width:420px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1 1 200px; min-width:0;}
+.who > span:last-child{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0;}
+.clock-chip{font-family:var(--mono); font-size:11px; padding:5px 10px; border-radius:999px; background:color-mix(in srgb, var(--surface-2) 78%, transparent); border:1px solid var(--line); color:var(--mute); flex:0 0 auto; letter-spacing:.3px;}
+.cmd-trigger{display:flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px; background:color-mix(in srgb, var(--surface-2) 78%, transparent); border:1px solid var(--line); color:var(--mute); font-size:12px; font-weight:600; transition:var(--transition); flex:0 0 auto;}
+.cmd-trigger:hover{border-color:var(--accent); color:var(--ink); box-shadow:var(--glow);}
+.status-pill{margin-left:auto; font-size:12px; padding:7px 14px; border-radius:999px; background:color-mix(in srgb, var(--surface-2) 88%, transparent); border:1px solid var(--line); color:var(--mute); display:flex; align-items:center; gap:8px; flex:0 0 auto; white-space:nowrap; transition:var(--transition); font-family:var(--mono); letter-spacing:.2px;}
+.status-pill .dot{width:8px; height:8px; border-radius:50%; background:var(--warn); box-shadow:0 0 10px currentColor;}
 .status-pill.ok .dot{background:var(--ok);}
-.status-pill.bad .dot{background:var(--err);}
-.status-pill.warn .dot{background:var(--warn);}
-.status-pill:hover{border-color:var(--accent);}
+.status-pill.bad .dot{background:var(--err); animation:pulseBadge 1.4s infinite;}
+.status-pill:hover{border-color:var(--accent); color:var(--ink);}
 
-/* Command palette trigger */
-.cmd-trigger{
-  display:flex; align-items:center; gap:6px;
-  padding:6px 12px; border-radius:999px;
-  background:var(--surface-2); border:1px solid var(--line);
-  color:var(--mute); font-size:12px;
-  transition:var(--transition); flex:0 0 auto;
-}
-.cmd-trigger:hover{border-color:var(--accent); color:var(--ink);}
-.cmd-trigger .kbd{margin-left:4px;}
-
-/* ============================================================
-   NAVIGATION TABS
-   ============================================================ */
-nav.tabs{
-  background:color-mix(in srgb, var(--bg-2) 82%, transparent);
-  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line);
-  padding:0 14px; display:flex; gap:4px;
-  overflow-x:auto; position:sticky; top:var(--header-h);
-  z-index:40; scrollbar-width:none;
-}
+nav.tabs{background:color-mix(in srgb, var(--bg-2) 65%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); padding:0 16px; display:flex; gap:2px; overflow-x:auto; position:sticky; top:var(--header-h); z-index:40; scrollbar-width:none;}
 nav.tabs::-webkit-scrollbar{display:none;}
-nav.tabs button{
-  background:none; color:var(--mute); padding:13px 14px;
-  font-size:13px; font-weight:600; letter-spacing:.3px;
-  border-bottom:3px solid transparent; white-space:nowrap;
-  border-radius:8px 8px 0 0; transition:var(--transition);
-  position:relative;
-}
-nav.tabs button:hover{
-  color:var(--ink);
-  background:color-mix(in srgb, var(--surface) 55%, transparent);
-}
-nav.tabs button.active{
-  color:var(--accent-2); border-bottom-color:var(--accent);
-  background:color-mix(in srgb, var(--surface) 70%, transparent);
-}
-nav.tabs button[data-notify="1"]::after{
-  content:""; position:absolute; top:8px; right:8px;
-  width:9px; height:9px; border-radius:50%;
-  background:var(--err);
-  box-shadow:0 0 0 2px var(--bg), 0 0 8px var(--err);
-  animation:pulseDot 1.6s ease-in-out infinite;
-}
-@keyframes pulseDot{
-  0%,100%{transform:scale(1); opacity:1;}
-  50%{transform:scale(1.25); opacity:.7;}
-}
+nav.tabs button{background:none; color:var(--mute); padding:14px 16px; font-size:13px; font-weight:600; letter-spacing:.3px; border-bottom:2px solid transparent; white-space:nowrap; transition:var(--transition); position:relative;}
+nav.tabs button::before{content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:linear-gradient(90deg, var(--accent), var(--accent-2)); transform:scaleX(0); transform-origin:center; transition:transform .28s cubic-bezier(.2,.7,.3,1);}
+nav.tabs button:hover{color:var(--ink); background:color-mix(in srgb, var(--surface) 40%, transparent); border-radius:8px 8px 0 0;}
+nav.tabs button.active{color:var(--accent-2);}
+nav.tabs button.active::before{transform:scaleX(1);}
+nav.tabs button[data-notify="1"]::after{content:""; position:absolute; top:10px; right:10px; width:9px; height:9px; border-radius:50%; background:var(--err); box-shadow:0 0 0 2px var(--bg), 0 0 10px var(--err); animation:pulseDot 1.6s ease-in-out infinite;}
+@keyframes pulseDot{0%,100%{transform:scale(1); opacity:1;} 50%{transform:scale(1.3); opacity:.65;}}
 
-/* ============================================================
-   MAIN LAYOUT
-   ============================================================ */
-main{
-  flex:1; max-width:1280px; width:100%;
-  margin:0 auto; padding:28px 22px 80px;
-}
-.view{
-  display:none;
-  animation:fade .3s cubic-bezier(.2,.7,.3,1);
-}
-.view.active{display:block;}
-@keyframes fade{
-  from{opacity:0; transform:translateY(6px);}
-  to{opacity:1; transform:none;}
-}
+main{flex:1; max-width:1280px; width:100%; margin:0 auto; padding:30px 22px 100px;}
+.view{display:none;}
+.view.active{display:block; animation:viewIn .36s cubic-bezier(.2,.7,.3,1);}
+@keyframes viewIn{from{opacity:0; transform:translateY(10px) scale(.995);} to{opacity:1; transform:none;}}
+.view.active > *{animation:staggerIn .42s cubic-bezier(.2,.7,.3,1) backwards;}
+.view.active > *:nth-child(1){animation-delay:.02s;}
+.view.active > *:nth-child(2){animation-delay:.06s;}
+.view.active > *:nth-child(3){animation-delay:.10s;}
+.view.active > *:nth-child(4){animation-delay:.14s;}
+.view.active > *:nth-child(5){animation-delay:.18s;}
+.view.active > *:nth-child(6){animation-delay:.22s;}
+@keyframes staggerIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
 
-h1,h2,h3{color:var(--ink); margin:0 0 12px; letter-spacing:.2px;}
-h1{font-size:28px; font-weight:800;}
-h2{
-  font-size:18px; font-weight:700;
-  display:flex; align-items:center; gap:10px;
-}
-h2::before{
-  content:""; width:4px; height:18px; border-radius:2px;
-  background:linear-gradient(180deg, var(--accent-2), var(--accent));
-}
+h1,h2,h3{color:var(--ink); margin:0 0 14px; letter-spacing:.2px;}
+h1{font-size:30px; font-weight:800; background:linear-gradient(120deg, var(--ink), var(--accent-2)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+h2{font-size:18px; font-weight:700; display:flex; align-items:center; gap:10px;}
+h2::before{content:""; width:4px; height:20px; border-radius:2px; background:linear-gradient(180deg, var(--accent-2), var(--accent)); box-shadow:0 0 12px color-mix(in srgb, var(--accent) 60%, transparent);}
 h3{font-size:15px; color:var(--accent-2); font-weight:700;}
-p{line-height:1.6; color:color-mix(in srgb, var(--ink) 82%, var(--mute));}
+p{line-height:1.65; color:color-mix(in srgb, var(--ink) 82%, var(--mute));}
 
-/* ============================================================
-   GRID + CARDS
-   ============================================================ */
 .grid{display:grid; gap:18px;}
 .grid.cols-2{grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));}
 .grid.cols-3{grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));}
 .grid.cols-4{grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));}
+.card{background:linear-gradient(155deg, color-mix(in srgb, var(--surface) 88%, transparent), color-mix(in srgb, var(--surface) 96%, transparent)); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow-sm); position:relative; transition:var(--transition); overflow:hidden;}
+.card::before{content:""; position:absolute; inset:0; border-radius:var(--radius); padding:1px; background:linear-gradient(155deg, color-mix(in srgb, var(--accent) 25%, transparent), transparent 40%); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; opacity:.6;}
+.card:hover{border-color:var(--line-2); transform:translateY(-2px); box-shadow:var(--shadow);}
+.card.hero{background:radial-gradient(600px 300px at 100% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%), radial-gradient(500px 250px at 0% 100%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 70%), linear-gradient(135deg, var(--hero-from), var(--hero-to)); border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow:var(--shadow); overflow:hidden; padding:32px;}
+.card.hero::before{opacity:1;}
+.card.hero::after{content:""; position:absolute; right:-60px; top:-60px; width:260px; height:260px; border-radius:50%; border:20px solid color-mix(in srgb, var(--accent) 12%, transparent); pointer-events:none; animation:floatRing 20s ease-in-out infinite;}
+@keyframes floatRing{0%,100%{transform:rotate(0) scale(1);} 50%{transform:rotate(20deg) scale(1.05);}}
 
-.card{
-  background:linear-gradient(180deg, color-mix(in srgb, var(--surface) 96%, #fff 4%), var(--surface));
-  border:1px solid var(--line); border-radius:var(--radius);
-  padding:20px; box-shadow:var(--shadow-sm);
-  position:relative; transition:var(--transition);
-}
-.card:hover{border-color:var(--line-2);}
-.card.hero{
-  background:linear-gradient(135deg, var(--hero-from), var(--hero-to));
-  border-color:color-mix(in srgb, var(--accent) 45%, var(--line));
-  box-shadow:var(--shadow); overflow:hidden; padding:26px;
-}
-.card.hero::before{
-  content:""; position:absolute; right:-60px; top:-60px;
-  width:240px; height:240px; border-radius:50%;
-  border:18px solid color-mix(in srgb, var(--accent) 10%, transparent);
-  pointer-events:none;
-}
-.card.hero::after{
-  content:""; position:absolute; right:40px; bottom:-90px;
-  width:180px; height:180px; border-radius:50%;
-  border:14px solid color-mix(in srgb, var(--accent-2) 8%, transparent);
-  pointer-events:none;
-}
-
-/* ============================================================
-   BUTTONS
-   ============================================================ */
-.btn{
-  background:linear-gradient(180deg, var(--accent-2), var(--accent));
-  color:var(--accent-ink); border-radius:var(--radius-sm);
-  padding:10px 16px; font-weight:700; font-size:13px;
-  letter-spacing:.3px; transition:var(--transition);
-  box-shadow:0 4px 12px color-mix(in srgb, var(--accent) 35%, transparent);
-}
-.btn:hover{filter:brightness(1.08);}
+.btn{background:linear-gradient(180deg, var(--accent-2), var(--accent)); color:var(--accent-ink); border-radius:var(--radius-sm); padding:11px 18px; font-weight:700; font-size:13px; letter-spacing:.4px; transition:var(--transition); box-shadow:0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent), inset 0 1px 0 rgba(255,255,255,.2); position:relative; overflow:hidden;}
+.btn::before{content:""; position:absolute; inset:0; background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,.25) 50%, transparent 70%); transform:translateX(-100%); transition:transform .55s; pointer-events:none;}
+.btn:hover{filter:brightness(1.08); transform:translateY(-1px);}
+.btn:hover::before{transform:translateX(100%);}
 .btn:active{transform:translateY(1px);}
-.btn.ghost{
-  background:transparent; border:1px solid var(--line-2);
-  color:var(--ink); box-shadow:none; font-weight:600;
-}
-.btn.ghost:hover{
-  background:color-mix(in srgb, var(--surface-2) 70%, transparent);
-  border-color:var(--accent);
-}
+.btn.ghost{background:color-mix(in srgb, var(--surface-2) 55%, transparent); border:1px solid var(--line-2); color:var(--ink); box-shadow:none; font-weight:600; backdrop-filter:blur(6px);}
+.btn.ghost:hover{background:color-mix(in srgb, var(--surface-2) 85%, transparent); border-color:var(--accent); box-shadow:var(--glow);}
 .btn.danger{background:linear-gradient(180deg, #f07878, var(--err)); color:#fff;}
 .btn.warn{background:linear-gradient(180deg, #f5c475, var(--warn)); color:#2a1a00;}
 .btn.ok{background:linear-gradient(180deg, #5fd39a, var(--ok)); color:#052012;}
-.btn.small{padding:7px 12px; font-size:12px;}
+.btn.small{padding:8px 13px; font-size:12px;}
 .btn.lg{padding:14px 22px; font-size:15px;}
-.btn:disabled{opacity:.42; cursor:not-allowed; box-shadow:none;}
+.btn:disabled{opacity:.42; cursor:not-allowed; box-shadow:none; transform:none;}
 
 .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
 .row > *{flex:1 1 auto;}
 .row .btn{flex:0 0 auto;}
 
-/* ============================================================
-   BADGES
-   ============================================================ */
-.badge{
-  display:inline-block; padding:3px 9px; border-radius:999px;
-  font-size:10.5px; font-weight:800; letter-spacing:.6px;
-  text-transform:uppercase; border:1px solid transparent;
-}
-.badge.lc{background:rgba(120,160,200,.18); color:#a9c9e8; border-color:rgba(120,160,200,.35);}
-.badge.mo{background:rgba(90,200,220,.18); color:#8fe0ee; border-color:rgba(90,200,220,.35);}
-.badge.hc{background:rgba(230,190,90,.20); color:#f3dc96; border-color:rgba(230,190,90,.40);}
-.badge.ac{background:rgba(230,110,140,.20); color:#f4a8bc; border-color:rgba(230,110,140,.40);}
-.badge.cc{background:rgba(180,140,240,.20); color:#d4bcf8; border-color:rgba(180,140,240,.40);}
-.badge.oc{background:rgba(240,170,110,.20); color:#f6c69a; border-color:rgba(240,170,110,.40);}
-.badge.ok{background:color-mix(in srgb, var(--ok) 22%, transparent); color:var(--ok); border-color:color-mix(in srgb, var(--ok) 45%, transparent);}
-.badge.warn{background:color-mix(in srgb, var(--warn) 22%, transparent); color:var(--warn); border-color:color-mix(in srgb, var(--warn) 45%, transparent);}
-.badge.err{background:color-mix(in srgb, var(--err) 22%, transparent); color:var(--err); border-color:color-mix(in srgb, var(--err) 45%, transparent);}
-.badge.div{background:color-mix(in srgb, var(--accent) 18%, transparent); color:var(--accent-2); border-color:color-mix(in srgb, var(--accent) 45%, transparent);}
+.badge{display:inline-block; padding:3px 10px; border-radius:999px; font-size:10.5px; font-weight:800; letter-spacing:.7px; text-transform:uppercase; border:1px solid transparent; backdrop-filter:blur(4px);}
+.badge.lc{background:rgba(120,160,200,.18); color:#a9c9e8; border-color:rgba(120,160,200,.38);}
+.badge.mo{background:rgba(90,200,220,.18); color:#8fe0ee; border-color:rgba(90,200,220,.38);}
+.badge.hc{background:rgba(230,190,90,.20); color:#f3dc96; border-color:rgba(230,190,90,.42);}
+.badge.ac{background:rgba(230,110,140,.20); color:#f4a8bc; border-color:rgba(230,110,140,.42);}
+.badge.cc{background:rgba(180,140,240,.20); color:#d4bcf8; border-color:rgba(180,140,240,.42);}
+.badge.oc{background:rgba(240,170,110,.20); color:#f6c69a; border-color:rgba(240,170,110,.42);}
+.badge.ok{background:color-mix(in srgb, var(--ok) 22%, transparent); color:var(--ok); border-color:color-mix(in srgb, var(--ok) 48%, transparent);}
+.badge.warn{background:color-mix(in srgb, var(--warn) 22%, transparent); color:var(--warn); border-color:color-mix(in srgb, var(--warn) 48%, transparent);}
+.badge.err{background:color-mix(in srgb, var(--err) 22%, transparent); color:var(--err); border-color:color-mix(in srgb, var(--err) 48%, transparent);}
+.badge.div{background:color-mix(in srgb, var(--accent) 18%, transparent); color:var(--accent-2); border-color:color-mix(in srgb, var(--accent) 48%, transparent);}
+.badge.dept{background:color-mix(in srgb, var(--info) 20%, transparent); color:var(--info); border-color:color-mix(in srgb, var(--info) 48%, transparent);}
 .badge.new{background:var(--err); color:#fff; border-color:var(--err); animation:pulseBadge 1.4s infinite;}
-.badge.info{background:color-mix(in srgb, var(--info) 22%, transparent); color:var(--info); border-color:color-mix(in srgb, var(--info) 45%, transparent);}
+.badge.info{background:color-mix(in srgb, var(--info) 22%, transparent); color:var(--info); border-color:color-mix(in srgb, var(--info) 48%, transparent);}
 @keyframes pulseBadge{0%,100%{opacity:1;} 50%{opacity:.65;}}
 
-/* ============================================================
-   TABLES + LOGS
-   ============================================================ */
 table{width:100%; border-collapse:collapse; font-size:13px;}
-th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line);}
-th{
-  color:var(--mute); font-size:10.5px;
-  text-transform:uppercase; letter-spacing:.8px; font-weight:700;
-}
+th,td{text-align:left; padding:11px 13px; border-bottom:1px solid var(--line);}
+th{color:var(--mute); font-size:10.5px; text-transform:uppercase; letter-spacing:.9px; font-weight:700;}
 tr:hover td{background:color-mix(in srgb, var(--surface-2) 45%, transparent);}
 
-.log-list{
-  max-height:480px; overflow:auto; font-family:var(--mono); font-size:12px;
-  border:1px solid var(--line); border-radius:var(--radius-sm);
-  background:color-mix(in srgb, var(--bg-2) 70%, transparent);
-}
-.log-list div.lrow{padding:9px 12px; border-bottom:1px solid var(--line); line-height:1.55;}
+.log-list{max-height:480px; overflow:auto; font-family:var(--mono); font-size:12px; border:1px solid var(--line); border-radius:var(--radius-sm); background:color-mix(in srgb, var(--bg-2) 65%, transparent); backdrop-filter:blur(8px);}
+.log-list div.lrow{padding:10px 14px; border-bottom:1px solid var(--line); line-height:1.6;}
 .log-list div.lrow:last-child{border-bottom:none;}
 .log-list .ts{color:var(--dim);}
 .log-list strong{color:var(--accent-2);}
 
-/* ============================================================
-   TOAST
-   ============================================================ */
-.toast{
-  position:fixed; bottom:22px; right:22px;
-  background:var(--surface-2); border:1px solid var(--accent);
-  border-radius:10px; padding:12px 16px; color:var(--ink);
-  font-size:13px; box-shadow:var(--shadow);
-  opacity:0; transform:translateY(12px) scale(.96);
-  transition:.28s; pointer-events:none; z-index:120;
-  max-width:360px; border-left:4px solid var(--accent);
-}
+.toast{position:fixed; bottom:54px; right:22px; background:color-mix(in srgb, var(--surface-2) 96%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid var(--accent); border-radius:12px; padding:13px 17px; color:var(--ink); font-size:13px; box-shadow:var(--shadow-lg); opacity:0; transform:translateY(12px) scale(.96); transition:.28s cubic-bezier(.2,.7,.3,1); pointer-events:none; z-index:120; max-width:360px; border-left:4px solid var(--accent);}
 .toast.show{opacity:1; transform:none;}
 .toast.err{border-color:var(--err); border-left-color:var(--err);}
 .toast.ok{border-color:var(--ok); border-left-color:var(--ok);}
 .toast.warn{border-color:var(--warn); border-left-color:var(--warn);}
 
-/* ============================================================
-   MISC COMPONENTS
-   ============================================================ */
-.kv{display:grid; grid-template-columns:auto 1fr; gap:8px 16px; font-size:13px;}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:9px 16px; font-size:13px;}
 .kv dt{color:var(--mute);} .kv dd{margin:0; color:var(--ink); font-family:var(--mono); font-size:12px;}
 
-.pill-row{display:flex; gap:7px; flex-wrap:wrap; margin-top:10px;}
-.pill{
-  font-size:11px; padding:5px 11px; border-radius:999px;
-  background:color-mix(in srgb, var(--surface-2) 85%, transparent);
-  border:1px solid var(--line-2); color:var(--mute); font-weight:600;
-}
+.pill-row{display:flex; gap:7px; flex-wrap:wrap; margin-top:12px;}
+.pill{font-size:11px; padding:5px 12px; border-radius:999px; background:color-mix(in srgb, var(--surface-2) 78%, transparent); border:1px solid var(--line-2); color:var(--mute); font-weight:600; backdrop-filter:blur(4px);}
 
-.tabs-inline{
-  display:flex; gap:4px; margin-bottom:16px;
-  border-bottom:1px solid var(--line); overflow-x:auto;
-}
-.tabs-inline button{
-  background:none; color:var(--mute); padding:9px 14px;
-  font-size:13px; font-weight:600; border-bottom:2px solid transparent;
-  white-space:nowrap; border-radius:6px 6px 0 0; transition:var(--transition);
-}
+.tabs-inline{display:flex; gap:4px; margin-bottom:16px; border-bottom:1px solid var(--line); overflow-x:auto;}
+.tabs-inline button{background:none; color:var(--mute); padding:10px 15px; font-size:13px; font-weight:600; border-bottom:2px solid transparent; white-space:nowrap; transition:var(--transition); position:relative;}
 .tabs-inline button:hover{color:var(--ink);}
 .tabs-inline button.active{color:var(--accent-2); border-bottom-color:var(--accent);}
 
-.matrix{display:grid; grid-template-columns:repeat(6,1fr); gap:5px; margin-top:10px;}
-.matrix button{
-  background:color-mix(in srgb, var(--bg-2) 80%, transparent);
-  border:1px solid var(--line); color:var(--mute);
-  padding:9px 4px; font-size:10px; border-radius:7px;
-  font-weight:700; letter-spacing:.3px; transition:.15s;
-  text-align:center; line-height:1.2;
-}
+.matrix{display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-top:10px;}
+.matrix button{background:color-mix(in srgb, var(--bg-2) 75%, transparent); border:1px solid var(--line); color:var(--mute); padding:10px 4px; font-size:10px; border-radius:8px; font-weight:700; letter-spacing:.3px; transition:.16s; text-align:center; line-height:1.2;}
 .matrix button:hover{border-color:var(--accent); color:var(--ink);}
-.matrix button.active{background:var(--accent); color:var(--accent-ink); border-color:var(--accent);}
+.matrix button.active{background:linear-gradient(180deg, var(--accent-2), var(--accent)); color:var(--accent-ink); border-color:var(--accent); box-shadow:0 4px 12px color-mix(in srgb, var(--accent) 40%, transparent);}
 
-.avatar-preview{
-  width:76px; height:76px; border-radius:50%;
-  border:3px solid var(--accent); background:var(--surface-2);
-  object-fit:cover; display:none; margin-bottom:12px;
-}
+.avatar-preview{width:76px; height:76px; border-radius:50%; border:3px solid var(--accent); background:var(--surface-2); object-fit:cover; display:none; margin-bottom:12px; box-shadow:var(--glow);}
 
-.thread{
-  max-height:420px; overflow:auto; border:1px solid var(--line);
-  border-radius:var(--radius-sm); padding:14px;
-  background:color-mix(in srgb, var(--bg-2) 70%, transparent);
-}
-.thread .msg{margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--line);}
-.thread .msg:last-child{margin-bottom:0; padding-bottom:0; border-bottom:none;}
-
-.deny{
-  background:color-mix(in srgb, var(--warn) 12%, transparent);
-  border:1px solid color-mix(in srgb, var(--warn) 55%, transparent);
-  border-radius:var(--radius-sm); padding:14px 16px;
-  margin-bottom:16px; font-size:13px; color:var(--warn);
-  display:flex; align-items:center; gap:10px;
-}
-
-.ref-line{
-  background:color-mix(in srgb, var(--surface-2) 65%, transparent);
-  border:1px dashed var(--line-2); border-radius:var(--radius-sm);
-  padding:12px 14px; margin-bottom:16px;
-  font-size:12px; font-family:var(--mono); color:var(--mute); line-height:1.7;
-}
+.deny{background:color-mix(in srgb, var(--warn) 12%, transparent); border:1px solid color-mix(in srgb, var(--warn) 55%, transparent); border-radius:var(--radius-sm); padding:14px 16px; margin-bottom:16px; font-size:13px; color:var(--warn); display:flex; align-items:center; gap:10px; backdrop-filter:blur(6px);}
+.ref-line{background:color-mix(in srgb, var(--surface-2) 60%, transparent); border:1px dashed var(--line-2); border-radius:var(--radius-sm); padding:13px 15px; margin-bottom:16px; font-size:12px; font-family:var(--mono); color:var(--mute); line-height:1.8; backdrop-filter:blur(6px);}
 .ref-line strong{color:var(--accent-2);}
-
-.diag{
-  background:color-mix(in srgb, var(--err) 12%, transparent);
-  border:1px solid color-mix(in srgb, var(--err) 55%, transparent);
-  border-radius:var(--radius-sm); padding:14px 16px;
-  margin-bottom:18px; font-size:13px; color:var(--ink); line-height:1.6;
-}
+.diag{background:color-mix(in srgb, var(--err) 12%, transparent); border:1px solid color-mix(in srgb, var(--err) 55%, transparent); border-radius:var(--radius-sm); padding:14px 16px; margin-bottom:18px; font-size:13px; color:var(--ink); line-height:1.6; backdrop-filter:blur(8px);}
 .diag.warn{background:color-mix(in srgb, var(--warn) 12%, transparent); border-color:color-mix(in srgb, var(--warn) 55%, transparent);}
 .diag strong{color:var(--accent-2);}
 .diag code{font-family:var(--mono); background:color-mix(in srgb, var(--surface-2) 80%, transparent); padding:2px 6px; border-radius:4px; font-size:12px;}
 
-/* ============================================================
-   APPEARANCE PANEL
-   ============================================================ */
-.appearance{
-  position:fixed; right:18px; top:calc(var(--header-h) + 18px);
-  z-index:90; display:flex; flex-direction:column;
-  align-items:flex-end; gap:8px;
-}
-.appearance-toggle{
-  background:color-mix(in srgb, var(--surface-2) 92%, transparent);
-  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-  border:1px solid var(--line-2); color:var(--ink);
-  border-radius:999px; padding:9px 14px;
-  font-size:12px; font-weight:700; letter-spacing:.3px;
-  display:flex; align-items:center; gap:8px;
-  box-shadow:var(--shadow-sm); transition:var(--transition);
-}
-.appearance-toggle:hover{border-color:var(--accent);}
-.appearance-toggle .dot{
-  width:10px; height:10px; border-radius:50%;
-  background:var(--accent);
-  box-shadow:0 0 8px color-mix(in srgb, var(--accent) 70%, transparent);
-}
-.appearance-panel{
-  background:color-mix(in srgb, var(--surface) 96%, transparent);
-  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-  border:1px solid var(--line-2); border-radius:var(--radius);
-  padding:14px; width:290px; box-shadow:var(--shadow);
-  transition:.22s; max-height:80vh; overflow:auto;
-}
-.appearance-panel.collapsed{
-  transform:scale(.92); opacity:0; pointer-events:none;
-  height:0; padding:0; border-width:0; overflow:hidden;
-}
-.appearance-panel h3{
-  font-size:12px; letter-spacing:.8px;
-  text-transform:uppercase; color:var(--mute);
-  margin:0 0 10px; font-weight:700;
-}
-.theme-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px;}
-.theme-swatch{
-  background:none; border:2px solid var(--line); border-radius:10px;
-  padding:8px 4px; display:flex; flex-direction:column;
-  align-items:center; gap:5px; transition:.15s;
-  color:var(--mute); font-size:9px; font-weight:700;
-  text-transform:uppercase; letter-spacing:.3px;
-}
-.theme-swatch:hover{border-color:var(--accent); color:var(--ink);}
-.theme-swatch.active{border-color:var(--accent); color:var(--accent-2); background:color-mix(in srgb, var(--accent) 12%, transparent);}
-.swatch-dot{
-  width:26px; height:26px; border-radius:50%;
-  border:2px solid rgba(255,255,255,.18);
-  position:relative; overflow:hidden;
-}
-.swatch-dot::after{
-  content:""; position:absolute; inset:0;
-  background:linear-gradient(135deg, var(--sw-a) 0 50%, var(--sw-b) 50% 100%);
-}
+.appearance{position:fixed; right:20px; top:calc(var(--header-h) + 22px); z-index:90; display:flex; flex-direction:column; align-items:flex-end; gap:10px;}
+.appearance-toggle{background:color-mix(in srgb, var(--surface-2) 78%, transparent); backdrop-filter:blur(16px) saturate(1.3); -webkit-backdrop-filter:blur(16px) saturate(1.3); border:1px solid var(--line-2); color:var(--ink); border-radius:999px; padding:10px 16px; font-size:12px; font-weight:700; letter-spacing:.4px; display:flex; align-items:center; gap:8px; box-shadow:var(--shadow-sm); transition:var(--transition);}
+.appearance-toggle:hover{border-color:var(--accent); box-shadow:var(--glow);}
+.appearance-toggle .dot{width:10px; height:10px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); animation:pulseDot 2s infinite;}
+.appearance-panel{background:color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter:blur(20px) saturate(1.4); -webkit-backdrop-filter:blur(20px) saturate(1.4); border:1px solid var(--line-2); border-radius:var(--radius); padding:16px; width:300px; box-shadow:var(--shadow-lg); transition:.28s cubic-bezier(.2,.7,.3,1); max-height:80vh; overflow:auto; transform-origin:top right;}
+.appearance-panel.collapsed{transform:scale(.92) translateY(-6px); opacity:0; pointer-events:none; height:0; padding:0; border-width:0; overflow:hidden;}
+.appearance-panel h3{font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--mute); margin:0 0 10px; font-weight:700;}
+.theme-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:8px;}
+.theme-swatch{background:none; border:2px solid var(--line); border-radius:10px; padding:8px 4px; display:flex; flex-direction:column; align-items:center; gap:5px; transition:.16s; color:var(--mute); font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.3px;}
+.theme-swatch:hover{border-color:var(--accent); color:var(--ink); transform:translateY(-1px);}
+.theme-swatch.active{border-color:var(--accent); color:var(--accent-2); background:color-mix(in srgb, var(--accent) 14%, transparent); box-shadow:var(--glow);}
+.swatch-dot{width:24px; height:24px; border-radius:50%; border:2px solid rgba(255,255,255,.18); position:relative; overflow:hidden;}
+.swatch-dot::after{content:""; position:absolute; inset:0; background:linear-gradient(135deg, var(--sw-a) 0 50%, var(--sw-b) 50% 100%);}
 .theme-swatch[data-t="midnight"]{--sw-a:#123c5c; --sw-b:#e0b53a;}
 .theme-swatch[data-t="ocean"]{--sw-a:#0e5878; --sw-b:#3fd0e0;}
 .theme-swatch[data-t="brass"]{--sw-a:#3a3323; --sw-b:#d4a94a;}
@@ -484,19 +221,10 @@ tr:hover td{background:color-mix(in srgb, var(--surface-2) 45%, transparent);}
 .theme-swatch[data-t="slate"]{--sw-a:#28374f; --sw-b:#a8c8ff;}
 
 .layout-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:4px;}
-.layout-swatch{
-  background:none; border:2px solid var(--line); border-radius:10px;
-  padding:8px 6px; display:flex; flex-direction:column;
-  align-items:center; gap:6px; transition:.15s;
-  color:var(--mute); font-size:10px; font-weight:700;
-  text-transform:uppercase; letter-spacing:.4px;
-}
-.layout-swatch:hover{border-color:var(--accent); color:var(--ink);}
-.layout-swatch.active{border-color:var(--accent); color:var(--accent-2); background:color-mix(in srgb, var(--accent) 12%, transparent);}
-.layout-icon{
-  width:44px; height:32px; border:1.5px solid currentColor;
-  border-radius:5px; position:relative; overflow:hidden; opacity:.85;
-}
+.layout-swatch{background:none; border:2px solid var(--line); border-radius:10px; padding:9px 6px; display:flex; flex-direction:column; align-items:center; gap:6px; transition:.16s; color:var(--mute); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.4px;}
+.layout-swatch:hover{border-color:var(--accent); color:var(--ink); transform:translateY(-1px);}
+.layout-swatch.active{border-color:var(--accent); color:var(--accent-2); background:color-mix(in srgb, var(--accent) 14%, transparent); box-shadow:var(--glow);}
+.layout-icon{width:44px; height:32px; border:1.5px solid currentColor; border-radius:5px; position:relative; overflow:hidden; opacity:.85;}
 .layout-icon::before,.layout-icon::after{content:""; position:absolute; background:currentColor; opacity:.65;}
 .layout-icon[data-l="classic"]::before{left:0; right:0; top:0; height:7px;}
 .layout-icon[data-l="dock"]::before{left:0; right:0; bottom:0; height:7px;}
@@ -506,281 +234,157 @@ tr:hover td{background:color-mix(in srgb, var(--surface-2) 45%, transparent);}
 .layout-icon[data-l="compact"]::before{left:8px; right:8px; top:10px; height:8px;}
 .layout-icon[data-l="split"]::before{left:0; top:0; bottom:0; width:14px;}
 .layout-icon[data-l="split"]::after{right:0; top:0; bottom:0; width:3px; opacity:.35;}
-
-.sound-toggle{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12px; color:var(--mute);}
+.sound-toggle{display:flex; align-items:center; gap:8px; margin-top:14px; font-size:12px; color:var(--mute);}
 .sound-toggle input{width:auto; flex:0 0 auto;}
 .sound-toggle label{margin:0; text-transform:none; letter-spacing:0; font-size:12px; color:var(--mute);}
 
-/* ============================================================
-   FOOTER
-   ============================================================ */
-footer{
-  background:color-mix(in srgb, var(--bg-2) 85%, transparent);
-  border-top:1px solid var(--line);
-  padding:18px 22px; text-align:center;
-  color:var(--mute); font-size:12px;
-}
+footer{background:color-mix(in srgb, var(--bg-2) 65%, transparent); backdrop-filter:blur(10px); border-top:1px solid var(--line); padding:20px 22px; text-align:center; color:var(--mute); font-size:12px;}
 footer .links{display:flex; gap:18px; justify-content:center; margin-top:8px; flex-wrap:wrap;}
 
-/* ============================================================
-   LAYOUT VARIANTS
-   ============================================================ */
 body[data-layout="classic"] .shell{display:flex; flex-direction:column; flex:1; min-height:0;}
 body[data-layout="classic"] nav.tabs{order:2;} main{order:3;}
-
 body[data-layout="sidebar"] .shell{display:grid; grid-template-columns:var(--rail-w) 1fr; grid-template-areas:"nav main"; flex:1; min-height:0;}
-body[data-layout="sidebar"] nav.tabs{grid-area:nav; flex-direction:column; border-bottom:none; border-right:1px solid var(--line-2); position:sticky; top:var(--header-h); height:calc(100vh - var(--header-h)); padding:14px 10px; gap:2px; overflow-y:auto;}
-body[data-layout="sidebar"] nav.tabs button{text-align:left; border-bottom:none; border-left:3px solid transparent; border-radius:8px; padding:11px 14px;}
-body[data-layout="sidebar"] nav.tabs button.active{border-left-color:var(--accent); border-bottom-color:transparent;}
-body[data-layout="sidebar"] main{grid-area:main; max-width:none; padding:26px 26px 60px;}
-
-body[data-layout="dock"] nav.tabs{position:fixed; left:50%; bottom:18px; transform:translateX(-50%); top:auto; z-index:60; border:1px solid var(--line-2); border-radius:999px; padding:6px; gap:2px; box-shadow:var(--shadow); background:color-mix(in srgb, var(--surface) 92%, transparent); max-width:calc(100vw - 24px); overflow-x:auto;}
-body[data-layout="dock"] nav.tabs button{border-bottom:none; border-radius:999px; padding:9px 14px; font-size:12px;}
-body[data-layout="dock"] nav.tabs button.active{background:var(--accent); color:var(--accent-ink);}
-body[data-layout="dock"] main{padding-bottom:110px;}
-
+body[data-layout="sidebar"] nav.tabs{grid-area:nav; flex-direction:column; border-bottom:none; border-right:1px solid var(--line-2); position:sticky; top:var(--header-h); height:calc(100vh - var(--header-h)); padding:16px 10px; gap:2px; overflow-y:auto;}
+body[data-layout="sidebar"] nav.tabs button{text-align:left; border-bottom:none; border-left:3px solid transparent; border-radius:10px; padding:12px 14px;}
+body[data-layout="sidebar"] nav.tabs button::before{display:none;}
+body[data-layout="sidebar"] nav.tabs button.active{border-left-color:var(--accent); background:color-mix(in srgb, var(--accent) 14%, transparent);}
+body[data-layout="sidebar"] main{grid-area:main; max-width:none; padding:30px 30px 60px;}
+body[data-layout="dock"] nav.tabs{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); top:auto; z-index:60; border:1px solid var(--line-2); border-radius:999px; padding:7px; gap:2px; box-shadow:var(--shadow-lg); background:color-mix(in srgb, var(--surface) 85%, transparent); backdrop-filter:blur(16px); max-width:calc(100vw - 24px); overflow-x:auto;}
+body[data-layout="dock"] nav.tabs button{border-bottom:none; border-radius:999px; padding:10px 15px; font-size:12px;}
+body[data-layout="dock"] nav.tabs button::before{display:none;}
+body[data-layout="dock"] nav.tabs button.active{background:linear-gradient(180deg, var(--accent-2), var(--accent)); color:var(--accent-ink); box-shadow:var(--glow);}
+body[data-layout="dock"] main{padding-bottom:120px;}
 body[data-layout="bento"] nav.tabs{position:static; background:transparent; border:none; padding:16px 22px 0; flex-wrap:wrap; backdrop-filter:none;}
-body[data-layout="bento"] nav.tabs button{border:1px solid var(--line); border-radius:999px; padding:8px 14px; font-size:12px;}
-body[data-layout="bento"] nav.tabs button.active{background:var(--accent); color:var(--accent-ink); border-color:var(--accent);}
+body[data-layout="bento"] nav.tabs button{border:1px solid var(--line); border-radius:999px; padding:8px 15px; font-size:12px; margin:2px;}
+body[data-layout="bento"] nav.tabs button::before{display:none;}
+body[data-layout="bento"] nav.tabs button.active{background:linear-gradient(180deg, var(--accent-2), var(--accent)); color:var(--accent-ink); border-color:var(--accent); box-shadow:var(--glow);}
 body[data-layout="bento"] main{max-width:none; padding:20px 22px 60px;}
 body[data-layout="bento"] .view.active{display:grid; grid-template-columns:repeat(12, 1fr); gap:18px;}
 body[data-layout="bento"] .view.active > h1{grid-column:1/-1;}
 body[data-layout="bento"] .view.active > .grid{grid-column:1/-1;}
 body[data-layout="bento"] .view.active > .card{grid-column:span 6;}
 body[data-layout="bento"] .view.active > .card.hero{grid-column:span 12;}
-body[data-layout="bento"] .card{border-radius:16px;}
-
-body[data-layout="compact"] main{max-width:760px; padding:22px 16px 80px;}
+body[data-layout="bento"] .card{border-radius:20px;}
+body[data-layout="compact"] main{max-width:780px; padding:24px 18px 80px;}
 body[data-layout="compact"] nav.tabs{padding:0 8px;}
-body[data-layout="compact"] nav.tabs button{padding:11px 10px; font-size:12px;}
+body[data-layout="compact"] nav.tabs button{padding:12px 11px; font-size:12px;}
 body[data-layout="compact"] .grid.cols-2,
 body[data-layout="compact"] .grid.cols-3,
 body[data-layout="compact"] .grid.cols-4{grid-template-columns:1fr;}
-body[data-layout="compact"] h1{font-size:22px;}
-
+body[data-layout="compact"] h1{font-size:24px;}
 body[data-layout="split"] .shell{display:grid; grid-template-columns:280px 1fr; grid-template-areas:"nav main"; flex:1; min-height:0;}
-body[data-layout="split"] nav.tabs{grid-area:nav; flex-direction:column; border-bottom:none; border-right:2px solid var(--accent); position:sticky; top:var(--header-h); height:calc(100vh - var(--header-h)); padding:18px 12px; gap:4px; overflow-y:auto; background:linear-gradient(180deg, var(--hero-from), var(--bg-2));}
-body[data-layout="split"] nav.tabs button{text-align:left; border-bottom:none; border-radius:8px; padding:12px 14px; border-left:3px solid transparent;}
-body[data-layout="split"] nav.tabs button.active{border-left-color:var(--accent-2); background:color-mix(in srgb, var(--accent) 16%, transparent); color:var(--accent-2); border-bottom-color:transparent;}
-body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px 60px;}
+body[data-layout="split"] nav.tabs{grid-area:nav; flex-direction:column; border-bottom:none; border-right:2px solid var(--accent); position:sticky; top:var(--header-h); height:calc(100vh - var(--header-h)); padding:20px 12px; gap:4px; overflow-y:auto; background:linear-gradient(180deg, var(--hero-from), var(--bg-2));}
+body[data-layout="split"] nav.tabs button{text-align:left; border-bottom:none; border-radius:10px; padding:13px 15px; border-left:3px solid transparent;}
+body[data-layout="split"] nav.tabs button::before{display:none;}
+body[data-layout="split"] nav.tabs button.active{border-left-color:var(--accent-2); background:color-mix(in srgb, var(--accent) 18%, transparent); color:var(--accent-2);}
+body[data-layout="split"] main{grid-area:main; max-width:none; padding:30px 30px 60px;}
 
-/* ============================================================
-   TICKET INBOX
-   ============================================================ */
-.ticket-grid{display:grid; gap:12px;}
-.ticket-card{
-  background:color-mix(in srgb, var(--surface-2) 60%, var(--surface));
-  border:1px solid var(--line-2); border-radius:var(--radius-sm);
-  padding:14px; display:grid; grid-template-columns:auto 1fr auto;
-  gap:14px; align-items:center; transition:var(--transition); cursor:pointer;
-}
-.ticket-card:hover{
-  border-color:var(--accent);
-  background:color-mix(in srgb, var(--surface-2) 82%, var(--surface));
-  transform:translateY(-1px);
-}
-.ticket-card.unread{
-  border-color:var(--err);
-  box-shadow:0 0 0 1px color-mix(in srgb, var(--err) 45%, transparent);
-}
-.ticket-card .tc-id{font-family:var(--mono); font-size:13px; font-weight:700; color:var(--accent-2);}
-.ticket-card .tc-main{display:flex; flex-direction:column; gap:4px; min-width:0;}
+.ticket-grid{display:grid; gap:14px;}
+.ticket-card{background:linear-gradient(135deg, color-mix(in srgb, var(--surface-2) 70%, transparent), color-mix(in srgb, var(--surface) 90%, transparent)); backdrop-filter:blur(10px); border:1px solid var(--line-2); border-radius:var(--radius); padding:16px 18px; padding-left:22px; display:grid; grid-template-columns:auto 1fr auto; gap:16px; align-items:center; transition:var(--transition); cursor:pointer; position:relative; overflow:hidden;}
+.ticket-card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:linear-gradient(180deg, var(--warn), color-mix(in srgb, var(--warn) 60%, transparent)); transition:width .2s;}
+.ticket-card.unread::before{background:linear-gradient(180deg, var(--err), color-mix(in srgb, var(--err) 60%, transparent));}
+.ticket-card.closed::before{background:linear-gradient(180deg, var(--dim), color-mix(in srgb, var(--dim) 60%, transparent));}
+.ticket-card:hover{border-color:var(--accent); transform:translateY(-2px); box-shadow:var(--shadow);}
+.ticket-card:hover::before{width:7px;}
+.ticket-card .tc-id{font-family:var(--mono); font-size:13px; font-weight:700; color:var(--accent-2); letter-spacing:.5px;}
+.ticket-card .tc-main{display:flex; flex-direction:column; gap:5px; min-width:0;}
 .ticket-card .tc-title{font-weight:700; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 .ticket-card .tc-sub{font-size:12px; color:var(--mute); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-.ticket-card .tc-badge{font-size:10px; padding:3px 8px; border-radius:999px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; border:1px solid;}
-.ticket-card .tc-badge.open{background:color-mix(in srgb, var(--warn) 20%, transparent); color:var(--warn); border-color:color-mix(in srgb, var(--warn) 45%, transparent);}
-.ticket-card .tc-badge.claimed{background:color-mix(in srgb, var(--ok) 20%, transparent); color:var(--ok); border-color:color-mix(in srgb, var(--ok) 45%, transparent);}
-.ticket-card .tc-badge.closed{background:color-mix(in srgb, var(--err) 20%, transparent); color:var(--err); border-color:color-mix(in srgb, var(--err) 45%, transparent);}
-.ticket-thread{
-  background:color-mix(in srgb, var(--bg-2) 80%, transparent);
-  border:1px solid var(--line); border-radius:var(--radius-sm);
-  padding:14px; margin-top:12px;
-}
-.ticket-thread .tm{padding:8px 0; border-bottom:1px solid var(--line);}
+.ticket-card .tc-meta{display:flex; align-items:center; gap:10px;}
+.ticket-card .tc-meta .chev{font-size:16px; color:var(--mute); transition:transform .22s; display:inline-block;}
+.ticket-card:hover .tc-meta .chev{transform:translateX(4px); color:var(--accent-2);}
+.ticket-card .tc-badge{font-size:10px; padding:3px 9px; border-radius:999px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; border:1px solid;}
+.ticket-card .tc-badge.open{background:color-mix(in srgb, var(--warn) 20%, transparent); color:var(--warn); border-color:color-mix(in srgb, var(--warn) 48%, transparent);}
+.ticket-card .tc-badge.claimed{background:color-mix(in srgb, var(--ok) 20%, transparent); color:var(--ok); border-color:color-mix(in srgb, var(--ok) 48%, transparent);}
+.ticket-card .tc-badge.closed{background:color-mix(in srgb, var(--err) 20%, transparent); color:var(--err); border-color:color-mix(in srgb, var(--err) 48%, transparent);}
+.ticket-thread{background:color-mix(in srgb, var(--bg-2) 65%, transparent); border:1px solid var(--line); border-radius:var(--radius-sm); padding:15px; margin-top:12px; backdrop-filter:blur(8px);}
+.ticket-thread .tm{padding:9px 0; border-bottom:1px solid var(--line);}
 .ticket-thread .tm:last-child{border-bottom:none;}
-.ticket-thread .tm .who{font-size:11px; font-weight:700; color:var(--accent-2); margin-bottom:2px;}
+.ticket-thread .tm .who{font-size:11px; font-weight:700; color:var(--accent-2); margin-bottom:3px; letter-spacing:.3px;}
 .ticket-thread .tm .who.user{color:var(--mute);}
-.ticket-thread .tm .ts{font-size:10px; color:var(--dim); margin-left:6px; font-weight:400;}
+.ticket-thread .tm .ts{font-size:10px; color:var(--dim); margin-left:8px; font-weight:400; font-family:var(--mono);}
 
-/* ============================================================
-   NOTIFICATION BANNER
-   ============================================================ */
-.notif-banner{
-  background:color-mix(in srgb, var(--err) 14%, transparent);
-  border:1px solid var(--err); border-radius:var(--radius-sm);
-  padding:12px 14px; margin-bottom:16px; font-size:13px;
-  color:var(--ink); display:flex; align-items:center;
-  gap:10px; line-height:1.5;
-}
-.notif-banner .ndot{
-  width:10px; height:10px; border-radius:50%;
-  background:var(--err); box-shadow:0 0 12px var(--err);
-  animation:pulseDot 1.4s infinite; flex:0 0 auto;
-}
-.notif-banner button{
-  background:transparent; border:1px solid var(--err);
-  color:var(--ink); border-radius:6px;
-  padding:4px 10px; font-size:12px; font-weight:700;
-  margin-left:auto;
-}
+.notif-banner{background:linear-gradient(90deg, color-mix(in srgb, var(--err) 22%, transparent), color-mix(in srgb, var(--err) 10%, transparent)); border:1px solid var(--err); border-radius:var(--radius-sm); padding:13px 16px; margin-bottom:18px; font-size:13px; color:var(--ink); display:flex; align-items:center; gap:12px; line-height:1.5; backdrop-filter:blur(10px);}
+.notif-banner .ndot{width:10px; height:10px; border-radius:50%; background:var(--err); box-shadow:0 0 14px var(--err); animation:pulseDot 1.4s infinite; flex:0 0 auto;}
+.notif-banner button{background:transparent; border:1px solid var(--err); color:var(--ink); border-radius:6px; padding:5px 11px; font-size:12px; font-weight:700; margin-left:auto;}
 .notif-banner button:hover{background:var(--err); color:#fff;}
 
-/* ============================================================
-   HANDBOOK STUDIO — CODE EDITOR + MULTI-PAGE
-   ============================================================ */
 .hb-editor{display:grid; grid-template-columns:1fr 1fr; gap:14px; min-height:480px;}
-.hb-editor textarea{
-  min-height:480px; font-family:var(--mono);
-  font-size:12px; line-height:1.55;
-  background:#0d141c; color:#d6e5f3;
-}
-.hb-editor iframe{
-  width:100%; min-height:480px;
-  border:1px solid var(--line);
-  border-radius:var(--radius-sm);
-  background:#fff;
-}
-
-.hb-page-tabs{display:flex; gap:4px; flex-wrap:wrap; margin-bottom:10px;}
-.hb-page-tab{
-  background:var(--surface-2); border:1px solid var(--line);
-  color:var(--mute); padding:5px 12px;
-  border-radius:999px; font-size:11px; font-weight:700;
-  letter-spacing:.3px;
-}
-.hb-page-tab:hover{border-color:var(--accent); color:var(--ink);}
-.hb-page-tab.active{background:var(--accent); color:var(--accent-ink); border-color:var(--accent);}
-
-/* Multi-page reader on Divisions tab */
-.hb-reader{
-  margin-top:8px; border:1px solid var(--line);
-  border-radius:var(--radius-sm); overflow:hidden;
-  background:var(--bg-2);
-}
-.hb-reader-header{
-  display:flex; align-items:center; gap:8px;
-  padding:8px 12px; border-bottom:1px solid var(--line);
-  background:color-mix(in srgb, var(--surface-2) 80%, transparent);
-}
-.hb-reader-header strong{font-size:12px; color:var(--accent-2);}
-.hb-reader-nav{display:flex; gap:4px; margin-left:auto;}
-.hb-reader-nav button{
-  background:transparent; border:1px solid var(--line);
-  color:var(--mute); border-radius:6px;
-  padding:3px 8px; font-size:11px;
-}
+.hb-editor textarea{min-height:480px; font-family:var(--mono); font-size:12px; line-height:1.55; background:#0a0f16; color:#d6e5f3;}
+.hb-editor iframe{width:100%; min-height:480px; border:1px solid var(--line); border-radius:var(--radius-sm); background:#fff;}
+.hb-reader{margin-top:10px; border:1px solid var(--line); border-radius:var(--radius-sm); overflow:hidden; background:color-mix(in srgb, var(--bg-2) 80%, transparent); backdrop-filter:blur(6px);}
+.hb-reader-header{display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line); background:color-mix(in srgb, var(--surface-2) 75%, transparent);}
+.hb-reader-header strong{font-size:13px; color:var(--accent-2);}
+.hb-reader-nav{display:flex; gap:5px; margin-left:auto;}
+.hb-reader-nav button{background:color-mix(in srgb, var(--surface) 70%, transparent); border:1px solid var(--line); color:var(--mute); border-radius:8px; padding:5px 10px; font-size:11px; font-weight:600; transition:var(--transition);}
 .hb-reader-nav button:hover{color:var(--ink); border-color:var(--accent);}
 .hb-reader-frame{width:100%; height:520px; border:none; background:#fff;}
-.hb-reader-pages{
-  display:flex; gap:4px; flex-wrap:wrap;
-  padding:8px 12px; border-bottom:1px solid var(--line);
-  background:color-mix(in srgb, var(--bg-2) 90%, transparent);
-}
-.hb-reader-pages button{
-  background:transparent; border:1px solid var(--line);
-  color:var(--mute); border-radius:999px;
-  padding:4px 10px; font-size:11px; font-weight:600;
-}
-.hb-reader-pages button.active{background:var(--accent); color:var(--accent-ink); border-color:var(--accent);}
+.hb-reader-pages{display:flex; gap:4px; flex-wrap:wrap; padding:10px 14px; border-bottom:1px solid var(--line); background:color-mix(in srgb, var(--bg-2) 88%, transparent);}
+.hb-reader-pages button{background:color-mix(in srgb, var(--surface-2) 60%, transparent); border:1px solid var(--line); color:var(--mute); border-radius:999px; padding:5px 12px; font-size:11px; font-weight:700; letter-spacing:.3px; transition:var(--transition);}
+.hb-reader-pages button:hover{color:var(--ink); border-color:var(--accent);}
+.hb-reader-pages button.active{background:linear-gradient(180deg, var(--accent-2), var(--accent)); color:var(--accent-ink); border-color:var(--accent); box-shadow:0 2px 8px color-mix(in srgb, var(--accent) 40%, transparent);}
 
-/* ============================================================
-   COMMAND PALETTE
-   ============================================================ */
-.cmd-palette{
-  position:fixed; inset:0; z-index:200;
-  background:rgba(0,0,0,.55); backdrop-filter:blur(4px);
-  display:none; align-items:flex-start; justify-content:center;
-  padding-top:10vh;
-}
-.cmd-palette.open{display:flex; animation:fade .15s ease;}
-.cmd-box{
-  background:var(--surface); border:1px solid var(--line-2);
-  border-radius:var(--radius); width:min(560px, 92vw);
-  box-shadow:var(--shadow-lg); overflow:hidden;
-}
-.cmd-box input{
-  border:none; border-radius:0; border-bottom:1px solid var(--line);
-  background:transparent; padding:16px 18px; font-size:15px;
-  box-shadow:none;
-}
+.cmd-palette{position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.55); backdrop-filter:blur(6px); display:none; align-items:flex-start; justify-content:center; padding-top:10vh;}
+.cmd-palette.open{display:flex; animation:fade .18s ease;}
+@keyframes fade{from{opacity:0;} to{opacity:1;}}
+.cmd-box{background:color-mix(in srgb, var(--surface) 96%, transparent); backdrop-filter:blur(20px); border:1px solid var(--line-2); border-radius:var(--radius); width:min(560px, 92vw); box-shadow:var(--shadow-lg); overflow:hidden; animation:cmdIn .22s cubic-bezier(.2,.7,.3,1);}
+@keyframes cmdIn{from{opacity:0; transform:translateY(-8px) scale(.97);} to{opacity:1; transform:none;}}
+.cmd-box input{border:none; border-radius:0; border-bottom:1px solid var(--line); background:transparent; padding:18px 20px; font-size:15px; box-shadow:none;}
 .cmd-box input:focus{box-shadow:none; border-color:var(--line);}
 .cmd-results{max-height:50vh; overflow:auto; padding:6px;}
-.cmd-result{
-  display:flex; align-items:center; gap:10px;
-  padding:10px 14px; border-radius:8px;
-  font-size:13px; color:var(--ink); cursor:pointer;
-  transition:background .12s;
-}
-.cmd-result:hover,.cmd-result.active{background:var(--surface-2);}
+.cmd-result{display:flex; align-items:center; gap:12px; padding:11px 15px; border-radius:8px; font-size:13px; color:var(--ink); cursor:pointer; transition:background .12s;}
+.cmd-result:hover,.cmd-result.active{background:color-mix(in srgb, var(--accent) 16%, transparent);}
 .cmd-result .cr-icon{width:20px; text-align:center; opacity:.8;}
-.cmd-result .cr-hint{margin-left:auto; font-size:11px; color:var(--dim);}
-.cmd-empty{padding:24px; text-align:center; color:var(--mute); font-size:13px;}
+.cmd-result .cr-hint{margin-left:auto; font-size:11px; color:var(--dim); font-family:var(--mono);}
+.cmd-empty{padding:26px; text-align:center; color:var(--mute); font-size:13px;}
 
-/* ============================================================
-   ACTIVITY LOG CONSOLE
-   ============================================================ */
-.activity-console{
-  position:fixed; bottom:0; left:0; right:0;
-  background:var(--bg-2); border-top:1px solid var(--line);
-  padding:8px 16px; font-family:var(--mono); font-size:11px;
-  color:var(--mute); display:flex; align-items:center; gap:12px;
-  z-index:45; max-height:32px; overflow:hidden;
-  transition:max-height var(--transition);
-}
-.activity-console:hover{max-height:200px; overflow:auto;}
-.activity-console .ac-line{white-space:nowrap; opacity:.8;}
-.activity-console .ac-line:last-child{color:var(--ink);}
+.activity-console{position:fixed; bottom:0; left:0; right:0; background:color-mix(in srgb, var(--bg-2) 92%, transparent); backdrop-filter:blur(10px); border-top:1px solid var(--line); padding:0 16px; font-family:var(--mono); font-size:11px; color:var(--mute); display:flex; align-items:center; gap:10px; z-index:45; max-height:34px; overflow:hidden; transition:max-height var(--transition), background var(--transition); cursor:ns-resize;}
+.activity-console:hover{max-height:200px; overflow:auto; background:color-mix(in srgb, var(--bg-2) 96%, transparent); border-top-color:var(--accent);}
+.ac-prompt{color:var(--accent-2); font-weight:700; padding-right:8px; border-right:1px solid var(--line); flex:0 0 auto;}
+.activity-console .ac-lines{display:flex; flex-direction:column; gap:2px; padding:6px 0; min-width:0;}
+.activity-console .ac-line{white-space:nowrap; opacity:.75; font-size:11px;}
+.activity-console .ac-line:last-child{color:var(--ink); opacity:1;}
 
-/* ============================================================
-   SKIP TO CONTENT (a11y)
-   ============================================================ */
-.skip-link{
-  position:absolute; left:-9999px; top:0;
-  background:var(--accent); color:var(--accent-ink);
-  padding:10px 16px; border-radius:0 0 8px 0;
-  font-weight:700; z-index:999;
-}
+.skip-link{position:absolute; left:-9999px; top:0; background:var(--accent); color:var(--accent-ink); padding:10px 16px; border-radius:0 0 8px 0; font-weight:700; z-index:999;}
 .skip-link:focus{left:0;}
 
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media(max-width:820px){
-  .appearance{top:auto; bottom:88px; right:14px;}
-  .appearance-panel{width:230px;}
+@media(max-width:900px){
+  .appearance{top:auto; bottom:96px; right:16px;}
+  .appearance-panel{width:240px;}
   .who{max-width:240px; flex:1 1 100px;}
-  body[data-layout="sidebar"] .shell,
-  body[data-layout="split"] .shell{grid-template-columns:1fr; grid-template-areas:"nav" "main";}
-  body[data-layout="sidebar"] nav.tabs,
-  body[data-layout="split"] nav.tabs{flex-direction:row; position:relative; top:0; height:auto; border-right:none; border-bottom:1px solid var(--line-2); padding:0 12px; overflow-x:auto;}
-  body[data-layout="sidebar"] nav.tabs button,
-  body[data-layout="split"] nav.tabs button{text-align:center; border-left:none; border-bottom:3px solid transparent; white-space:nowrap;}
+  body[data-layout="sidebar"] .shell, body[data-layout="split"] .shell{grid-template-columns:1fr; grid-template-areas:"nav" "main";}
+  body[data-layout="sidebar"] nav.tabs, body[data-layout="split"] nav.tabs{flex-direction:row; position:relative; top:0; height:auto; border-right:none; border-bottom:1px solid var(--line-2); padding:0 12px; overflow-x:auto;}
+  body[data-layout="sidebar"] nav.tabs button, body[data-layout="split"] nav.tabs button{text-align:center; border-left:none; border-bottom:2px solid transparent; white-space:nowrap;}
   .hb-editor{grid-template-columns:1fr;}
   .cmd-trigger .kbd{display:none;}
+  .clock-chip{display:none;}
 }
 @media(max-width:640px){
   header.topbar{padding:10px 14px; min-height:0; gap:8px;}
   .brand small{display:none;}
   .brand{font-size:12px;}
-  .who{font-size:11px; max-width:200px;}
-  .status-pill{font-size:11px; padding:5px 9px;}
-  main{padding:18px 14px 90px;}
+  .who{font-size:11px; max-width:160px;}
+  .status-pill{font-size:11px; padding:5px 10px;}
+  main{padding:20px 14px 100px;}
   h1{font-size:22px;}
   .matrix{grid-template-columns:repeat(3,1fr);}
-  .theme-grid{grid-template-columns:repeat(3,1fr);}
-  body[data-layout="dock"] nav.tabs{bottom:12px; padding:5px;}
-  body[data-layout="dock"] nav.tabs button{padding:8px 10px; font-size:11px;}
-  .activity-console{display:none;}
+  .theme-grid{grid-template-columns:repeat(4,1fr);}
+  body[data-layout="dock"] nav.tabs{bottom:14px; padding:5px;}
+  body[data-layout="dock"] nav.tabs button{padding:8px 11px; font-size:11px;}
+  .activity-console{font-size:10px; padding:0 12px;}
 }
 @media print{
-  header.topbar, nav.tabs, footer, .appearance, .toast, .activity-console{display:none;}
+  header.topbar, nav.tabs, footer, .appearance, .toast, .activity-console, .cmd-palette{display:none !important;}
   body{background:#fff; color:#000;}
+  body::before, body::after, body > .noise{display:none;}
   .card{box-shadow:none; border-color:#ccc; background:#fff;}
+  h1{background:none; -webkit-text-fill-color:#000; color:#000;}
 }
 </style>
 </head>
 <body>
 
+<div class="noise"></div>
 <a href="#main-content" class="skip-link">Skip to content</a>
 
 <header class="topbar">
@@ -789,6 +393,7 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
     <div>COAZTGUARD ACADEMY<small>Maryna Coazt · CGPC Portal</small></div>
   </div>
   <div class="who" id="whoBox"></div>
+  <div class="clock-chip" id="clockChip" title="Current time"></div>
   <button type="button" class="cmd-trigger" id="cmdTrigger" title="Command palette">
     <span>⌘</span><span>Commands</span><span class="kbd">Ctrl K</span>
   </button>
@@ -798,7 +403,7 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
 <aside class="appearance" id="appearance">
   <button type="button" class="appearance-toggle" id="appearanceToggle"><span class="dot"></span> Appearance</button>
   <div class="appearance-panel collapsed" id="appearancePanel">
-    <h3>Theme (10)</h3>
+    <h3>Theme · 10 palettes</h3>
     <div class="theme-grid">
       <button type="button" class="theme-swatch" data-t="midnight"><span class="swatch-dot"></span>Navy</button>
       <button type="button" class="theme-swatch" data-t="ocean"><span class="swatch-dot"></span>Ocean</button>
@@ -811,7 +416,7 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
       <button type="button" class="theme-swatch" data-t="rose"><span class="swatch-dot"></span>Rose</button>
       <button type="button" class="theme-swatch" data-t="slate"><span class="swatch-dot"></span>Slate</button>
     </div>
-    <h3 style="margin-top:14px">Layout (6)</h3>
+    <h3 style="margin-top:16px">Layout · 6 structures</h3>
     <div class="layout-grid">
       <button type="button" class="layout-swatch" data-l="classic"><span class="layout-icon" data-l="classic"></span>Classic</button>
       <button type="button" class="layout-swatch" data-l="sidebar"><span class="layout-icon" data-l="sidebar"></span>Sidebar</button>
@@ -821,7 +426,7 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
       <button type="button" class="layout-swatch" data-l="split"><span class="layout-icon" data-l="split"></span>Split</button>
     </div>
     <div class="sound-toggle"><input type="checkbox" id="soundToggle" checked /><label for="soundToggle">Button click sounds</label></div>
-    <p class="muted" style="font-size:10.5px; margin-top:10px; line-height:1.5">10 themes × 6 layouts = 60 combos. Saved locally.</p>
+    <p class="muted" style="font-size:10.5px; margin-top:12px; line-height:1.5">10 themes × 6 layouts = 60 combinations. Saved locally.</p>
   </div>
 </aside>
 
@@ -842,11 +447,10 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
 <div id="diagBanner" class="diag hidden"></div>
 <div id="notifBanner" class="notif-banner hidden"></div>
 
-<!-- ============ HOME ============ -->
 <section class="view active" id="view-home">
   <div class="card hero">
     <h1>Welcome to CoaztGuard Academy</h1>
-    <p>Unified maritime roleplay &amp; academy ecosystem for the <strong>CoastGuard Patrol Command (CGPC)</strong>. Verify with one click, browse division doctrine, and manage command tools.</p>
+    <p>Unified maritime roleplay &amp; academy ecosystem for the <strong>CoastGuard Patrol Command (CGPC)</strong>. Verify with one click, browse division &amp; department doctrine, and manage command tools.</p>
     <div class="pill-row">
       <span class="pill">🔒 Zero client secrets</span>
       <span class="pill">⚓ CGPC doctrine</span>
@@ -854,52 +458,56 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
       <span class="pill">👥 170+ members</span>
     </div>
   </div>
-  <div class="grid cols-2" style="margin-top:20px">
+  <div class="grid cols-2" style="margin-top:22px">
     <div class="card"><h2>Server Rules</h2><div id="rulesServer" class="muted">Loading…</div></div>
     <div class="card"><h2>Community Rules</h2><div id="rulesCommunity" class="muted">Loading…</div></div>
     <div class="card"><h2>Website Rules</h2><div id="rulesWebsite" class="muted">Loading…</div></div>
     <div class="card">
-      <h2>Leadership &amp; Divisions</h2>
+      <h2>Leadership &amp; Structure</h2>
       <dl class="kv">
         <dt>Owner</dt><dd>Unbreakilo — Community Owner &amp; Game Dev Lead</dd>
         <dt>Roblox Lead</dt><dd>Dark — Lead Roblox Studio Developer</dd>
         <dt>Fleet</dt><dd>Maryna Coazt</dd>
         <dt>Guild ID</dt><dd>1471794985857847382</dd>
       </dl>
-      <div class="pill-row" style="margin-top:12px">
+      <div class="muted" style="margin-top:14px; font-size:11px; text-transform:uppercase; letter-spacing:.8px; font-weight:700">Divisions</div>
+      <div class="pill-row" style="margin-top:6px">
         <span class="pill">TIC</span><span class="pill">TBC</span><span class="pill">PSC</span>
-        <span class="pill">MDC</span><span class="pill">CGPC</span><span class="pill">SSU</span>
+        <span class="pill">CGPC</span><span class="pill">SSU</span>
       </div>
-      <div class="muted" style="margin-top:10px; font-size:11px; line-height:1.7">
+      <div class="muted" style="margin-top:12px; font-size:11px; text-transform:uppercase; letter-spacing:.8px; font-weight:700">Departments</div>
+      <div class="pill-row" style="margin-top:6px">
+        <span class="pill">MDC — Moderation &amp; Discipline</span>
+      </div>
+      <div class="muted" style="margin-top:12px; font-size:11px; line-height:1.7">
         Trainers &amp; Instructors Command · Technicalities &amp; Building Command ·
-        Patrol &amp; Safety Command · Moderation &amp; Discipline Command ·
-        CoaztGuard Patrol Command · Security &amp; Surveillance Unit
+        Patrol &amp; Safety Command · CoaztGuard Patrol Command · Security &amp; Surveillance Unit ·
+        Moderation &amp; Discipline Command (Department)
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ DIVISIONS ============ -->
 <section class="view" id="view-divisions">
-  <h1>Divisions</h1>
+  <h1>Divisions &amp; Departments</h1>
   <div class="tabs-inline" id="divTabs">
     <button type="button" data-div="all" class="active">All visible</button>
     <button type="button" data-div="tic">TIC</button>
     <button type="button" data-div="tbc">TBC</button>
     <button type="button" data-div="psc">PSC</button>
-    <button type="button" data-div="mdc">MDC</button>
     <button type="button" data-div="cgpc">CGPC</button>
     <button type="button" data-div="ssu">SSU</button>
+    <button type="button" data-div="dept:mdc">MDC · Department</button>
   </div>
-  <div class="row" style="margin-bottom:14px">
+  <div class="row" style="margin-bottom:16px">
     <input id="divSearch" placeholder="Search handbooks, announcements, events…" />
   </div>
   <div id="divContent" class="grid cols-2"></div>
 
-  <div class="card" style="margin-top:20px" id="publishCard">
-    <h2>Publish Division Content</h2>
+  <div class="card" style="margin-top:22px" id="publishCard">
+    <h2>Publish Content</h2>
     <div class="deny hidden" id="publishDeny">🔒 Admin Command+ rank required.</div>
-    <p class="muted">Announcements and events — <strong>Global</strong> for everyone, or scoped to a division (only members with that division role + CC+ see them).</p>
+    <p class="muted">Announcements and events — <strong>Global</strong> for everyone, or scoped to a division / department (only members with that role + CC+ see them).</p>
     <div class="tabs-inline" id="pubTabs">
       <button type="button" data-pub="announcement" class="active">Announcement</button>
       <button type="button" data-pub="event">Event</button>
@@ -909,12 +517,16 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
       <div class="row" style="margin-top:12px"><div><label>Scope</label>
         <select id="anDiv">
           <option value="global">🌐 Global (all members)</option>
-          <option value="tic">TIC — Trainers &amp; Instructors Command</option>
-          <option value="tbc">TBC — Technicalities &amp; Building Command</option>
-          <option value="psc">PSC — Patrol &amp; Safety Command</option>
-          <option value="mdc">MDC — Moderation &amp; Discipline Command</option>
-          <option value="cgpc">CGPC — CoaztGuard Patrol Command</option>
-          <option value="ssu">SSU — Security &amp; Surveillance Unit</option>
+          <optgroup label="Divisions">
+            <option value="tic">TIC — Trainers &amp; Instructors Command</option>
+            <option value="tbc">TBC — Technicalities &amp; Building Command</option>
+            <option value="psc">PSC — Patrol &amp; Safety Command</option>
+            <option value="cgpc">CGPC — CoaztGuard Patrol Command</option>
+            <option value="ssu">SSU — Security &amp; Surveillance Unit</option>
+          </optgroup>
+          <optgroup label="Departments">
+            <option value="dept:mdc">MDC — Moderation &amp; Discipline Department</option>
+          </optgroup>
         </select>
       </div></div>
       <label style="margin-top:12px">Body</label>
@@ -926,12 +538,16 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
       <div class="row" style="margin-top:12px"><div><label>Scope</label>
         <select id="evDiv">
           <option value="global">🌐 Global (all members)</option>
-          <option value="tic">TIC — Trainers &amp; Instructors Command</option>
-          <option value="tbc">TBC — Technicalities &amp; Building Command</option>
-          <option value="psc">PSC — Patrol &amp; Safety Command</option>
-          <option value="mdc">MDC — Moderation &amp; Discipline Command</option>
-          <option value="cgpc">CGPC — CoaztGuard Patrol Command</option>
-          <option value="ssu">SSU — Security &amp; Surveillance Unit</option>
+          <optgroup label="Divisions">
+            <option value="tic">TIC — Trainers &amp; Instructors Command</option>
+            <option value="tbc">TBC — Technicalities &amp; Building Command</option>
+            <option value="psc">PSC — Patrol &amp; Safety Command</option>
+            <option value="cgpc">CGPC — CoaztGuard Patrol Command</option>
+            <option value="ssu">SSU — Security &amp; Surveillance Unit</option>
+          </optgroup>
+          <optgroup label="Departments">
+            <option value="dept:mdc">MDC — Moderation &amp; Discipline Department</option>
+          </optgroup>
         </select>
       </div></div>
       <div class="row" style="margin-top:12px">
@@ -945,7 +561,6 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
   </div>
 </section>
 
-<!-- ============ VERIFY ============ -->
 <section class="view" id="view-verify">
   <h1>Verify &amp; Sync</h1>
   <div class="grid cols-2">
@@ -957,30 +572,32 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
       <input id="verifyToken" placeholder="paste token from Discord" autocomplete="off" />
       <label style="margin-top:14px">Roblox username <span class="muted" style="text-transform:none; letter-spacing:0">(optional — link later via ticket)</span></label>
       <input id="verifyRobloxName" placeholder="e.g. MarynaCoazt — leave blank if you'll link later via ticket" autocomplete="off" />
-      <button type="button" class="btn" id="verifyAutoSubmit" style="margin-top:16px">Verify Now</button>
+      <button type="button" class="btn" id="verifyAutoSubmit" style="margin-top:18px">Verify Now</button>
       <div id="verifyResult" class="muted" style="margin-top:12px"></div>
     </div>
     <div class="card">
       <h2>How Roblox Linking Works</h2>
-      <p class="muted">Due to Discord DM restrictions on some accounts, Roblox linking happens through a <strong>Discord ticket</strong> instead of DMs:</p>
-      <ol style="margin:0; padding-left:18px; color:var(--mute); font-size:13px; line-height:1.7">
+      <p class="muted">Roblox linking happens through a <strong>Discord ticket</strong> (proof of ownership → AC link):</p>
+      <ol style="margin:0; padding-left:18px; color:var(--mute); font-size:13px; line-height:1.8">
         <li>Open <strong>Roblox Link</strong> ticket in Discord (Ticket Panel).</li>
         <li>A private ticket channel opens. Post proof you own the Roblox account.</li>
         <li>Ticket Agency claims the ticket and pings AC.</li>
-        <li>AC links your Roblox account from this website (or with <code>/ticket link</code>).</li>
+        <li>AC links your Roblox account from the Tickets tab on this site (or with <code>/ticket link</code>).</li>
         <li>Roles, nickname, and divisions sync automatically.</li>
       </ol>
+      <p class="muted" style="margin-top:14px">
+        <strong>AC shortcut:</strong> use the <em>Link Roblox Account</em> panel in the <strong>Tickets</strong> tab or the <strong>Profiles</strong> tab.
+      </p>
     </div>
   </div>
 </section>
 
-<!-- ============ PROFILES ============ -->
 <section class="view" id="view-profiles">
   <h1>Profiles &amp; Directory</h1>
   <div class="grid cols-2">
     <div class="card">
       <h2>Verified Identity</h2>
-      <p class="muted">Remembered on this device via a non-secret member token. Re-verified silently on load.</p>
+      <p class="muted">Remembered on this device via a non-secret member token.</p>
       <div id="profileCard" class="muted">Not verified yet. Open the link from Discord Verify Account.</div>
       <div class="row" style="margin-top:14px">
         <button type="button" class="btn ghost small" id="profileExport">Export JSON</button>
@@ -997,6 +614,18 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
       <button type="button" class="btn small" id="editSave" style="margin-top:12px">Save Display Preferences</button>
     </div>
   </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2>Link Roblox ↔ Discord <span class="badge ac">AC+</span></h2>
+    <p class="muted">Directly link a Roblox account to a Discord ID — same as <code>/ticket link</code> in Discord. Roles, nickname, and divisions sync automatically.</p>
+    <div class="row">
+      <div><label>Discord ID</label><input id="prLinkDiscordId" placeholder="e.g. 153559811144284200" /></div>
+      <div><label>Roblox username</label><input id="prLinkRobloxName" placeholder="e.g. MarynaCoazt" /></div>
+      <button type="button" class="btn small" id="prLinkSubmit">Link</button>
+    </div>
+    <div id="prLinkResult" class="muted" style="margin-top:10px"></div>
+  </div>
+
   <div class="card" style="margin-top:18px">
     <h2>Directory</h2>
     <div class="row" style="margin-bottom:12px">
@@ -1007,13 +636,12 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
   </div>
   <div class="card" style="margin-top:18px">
     <h2>Local Verification Locks</h2>
-    <p class="muted">Accounts verified on this browser are locked so they can't be re-verified here. Wipe browser data or use another device → the lock is gone and you can re-verify.</p>
+    <p class="muted">Accounts verified on this browser are locked so they can't be re-verified here. Wipe browser data or use another device → the lock is gone.</p>
     <div id="lockTable" class="muted">No locks on this browser.</div>
     <div class="row" style="margin-top:12px"><button type="button" class="btn danger small" id="locksClear">Clear Local Verification Locks</button></div>
   </div>
 </section>
 
-<!-- ============ STUDIO ============ -->
 <section class="view" id="view-studio">
   <h1>Chief Command Handbook Studio</h1>
   <div class="deny hidden" id="studioDeny">🔒 Chief Command ([CC]+) rank required.</div>
@@ -1028,12 +656,17 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
   </div>
   <div class="card">
     <div class="row" style="margin-bottom:14px">
-      <div><label>Title</label><input id="hbTitle" placeholder="e.g. PSC Patrol Lane SOP" /></div>
-      <div style="max-width:220px"><label>Scope</label>
+      <div><label>Title</label><input id="hbTitle" placeholder="e.g. MDC Enforcement SOP" /></div>
+      <div style="max-width:260px"><label>Scope</label>
         <select id="hbDivision">
           <option value="global">🌐 Global (all members)</option>
-          <option value="tic">TIC</option><option value="tbc">TBC</option><option value="psc">PSC</option>
-          <option value="mdc">MDC</option><option value="cgpc">CGPC</option><option value="ssu">SSU</option>
+          <optgroup label="Divisions">
+            <option value="tic">TIC</option><option value="tbc">TBC</option><option value="psc">PSC</option>
+            <option value="cgpc">CGPC</option><option value="ssu">SSU</option>
+          </optgroup>
+          <optgroup label="Departments">
+            <option value="dept:mdc">MDC — Moderation &amp; Discipline</option>
+          </optgroup>
         </select>
       </div>
       <div style="max-width:180px"><label>Template</label>
@@ -1053,7 +686,7 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
       <div><label id="hbBodyLabel">Body (Markdown)</label><textarea id="hbBody" placeholder="# Section 1&#10;Write content here…"></textarea></div>
       <div><label>Live Preview</label><iframe id="hbPreviewFrame" sandbox="allow-same-origin"></iframe></div>
     </div>
-    <div class="row" style="margin-top:14px">
+    <div class="row" style="margin-top:16px">
       <button type="button" class="btn" id="hbPublish">Publish</button>
       <button type="button" class="btn ghost" id="hbRefreshPreview">Refresh Preview</button>
       <button type="button" class="btn ghost" id="hbDownloadHtml">Download .html</button>
@@ -1064,56 +697,83 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
   </div>
 </section>
 
-<!-- ============ DASHBOARD ============ -->
 <section class="view" id="view-dashboard">
   <h1>Command Dashboard</h1>
-  <div class="deny hidden" id="dashboardDeny">🔒 Admin Command+ ([AC]+) rank required.</div>
-  <div class="grid cols-4">
-    <div class="card"><h2>Rank Change</h2>
-      <label>Discord ID</label><input id="rcId" placeholder="e.g. 123456789" />
-      <label style="margin-top:10px">Action</label>
-      <select id="rcAction"><option value="promote">Promote</option><option value="demote">Demote</option></select>
-      <label style="margin-top:10px">Reason</label><input id="rcReason" placeholder="reason" />
-      <button type="button" class="btn small" id="rcSubmit" style="margin-top:12px">Apply</button>
+  <div class="deny hidden" id="dashboardDeny">🔒 Moderation / Admin Command rank required.</div>
+
+  <!-- Moderation Actions — filtered by rank -->
+  <div class="card" id="moderationCard" style="margin-bottom:18px">
+    <h2>Moderation Actions</h2>
+    <div class="muted" id="moderationHint" style="margin-bottom:14px">
+      <span class="badge warn">[MDC]</span> Warn + Mute · <span class="badge ac">[AC]+</span> Warn + Mute + Rank Change + Sync · <span class="badge oc">[OC]</span> Kick + Ban
     </div>
-    <div class="card"><h2>Mute / Timeout</h2>
-      <label>Discord ID</label><input id="mtId" placeholder="e.g. 123456789" />
-      <label style="margin-top:10px">Minutes</label><input id="mtMin" type="number" value="60" />
-      <label style="margin-top:10px">Reason</label><input id="mtReason" placeholder="reason" />
-      <button type="button" class="btn small danger" id="mtSubmit" style="margin-top:12px">Mute</button>
-    </div>
-    <div class="card"><h2>Warn User</h2>
-      <label>Discord ID</label><input id="wnId" placeholder="e.g. 123456789" />
-      <label style="margin-top:10px">Reason</label><input id="wnReason" placeholder="warning reason" />
-      <button type="button" class="btn small warn" id="wnSubmit" style="margin-top:12px">Warn</button>
-      <div id="wnResult" class="muted" style="margin-top:8px"></div>
-    </div>
-    <div class="card"><h2>Sync Member</h2>
-      <label>Discord ID</label><input id="syId" placeholder="e.g. 123456789" />
-      <button type="button" class="btn small" id="sySubmit" style="margin-top:12px">Re-sync</button>
-      <p class="muted" style="margin-top:12px">Pulls roles/nickname/divisions from Discord.</p>
+    <div class="grid cols-3">
+      <!-- Warn -->
+      <div class="card" data-action="warn">
+        <h2>Warn User</h2>
+        <label>Discord ID</label><input id="wnId" placeholder="e.g. 123456789" />
+        <label style="margin-top:10px">Reason</label><input id="wnReason" placeholder="warning reason" />
+        <button type="button" class="btn small warn" id="wnSubmit" style="margin-top:12px">Warn</button>
+        <div id="wnResult" class="muted" style="margin-top:8px"></div>
+      </div>
+      <!-- Mute -->
+      <div class="card" data-action="mute">
+        <h2>Mute / Timeout</h2>
+        <label>Discord ID</label><input id="mtId" placeholder="e.g. 123456789" />
+        <label style="margin-top:10px">Minutes</label><input id="mtMin" type="number" value="60" />
+        <label style="margin-top:10px">Reason</label><input id="mtReason" placeholder="reason" />
+        <button type="button" class="btn small danger" id="mtSubmit" style="margin-top:12px">Mute</button>
+      </div>
+      <!-- Rank change -->
+      <div class="card" data-action="rank">
+        <h2>Rank Change</h2>
+        <label>Discord ID</label><input id="rcId" placeholder="e.g. 123456789" />
+        <label style="margin-top:10px">Action</label>
+        <select id="rcAction"><option value="promote">Promote</option><option value="demote">Demote</option></select>
+        <label style="margin-top:10px">Reason</label><input id="rcReason" placeholder="reason" />
+        <button type="button" class="btn small" id="rcSubmit" style="margin-top:12px">Apply</button>
+      </div>
+      <!-- Sync -->
+      <div class="card" data-action="sync">
+        <h2>Sync Member</h2>
+        <label>Discord ID</label><input id="syId" placeholder="e.g. 123456789" />
+        <button type="button" class="btn small" id="sySubmit" style="margin-top:12px">Re-sync</button>
+        <p class="muted" style="margin-top:10px">Pulls roles/nickname/divisions from Discord.</p>
+      </div>
+      <!-- Kick -->
+      <div class="card" data-action="kick">
+        <h2>Kick <span class="badge oc">[OC]</span></h2>
+        <label>Discord ID</label><input id="kkId" placeholder="e.g. 123456789" />
+        <label style="margin-top:10px">Reason</label><input id="kkReason" placeholder="kick reason" />
+        <button type="button" class="btn small danger" id="kkSubmit" style="margin-top:12px">Kick</button>
+        <div id="kkResult" class="muted" style="margin-top:8px"></div>
+      </div>
+      <!-- Ban -->
+      <div class="card" data-action="ban">
+        <h2>Ban <span class="badge oc">[OC]</span></h2>
+        <label>Discord ID</label><input id="bnId" placeholder="e.g. 123456789" />
+        <label style="margin-top:10px">Reason</label><input id="bnReason" placeholder="ban reason" />
+        <label style="margin-top:10px">Delete message days</label>
+        <input id="bnDelDays" type="number" value="0" min="0" max="7" />
+        <button type="button" class="btn small danger" id="bnSubmit" style="margin-top:12px">Ban</button>
+        <div id="bnResult" class="muted" style="margin-top:8px"></div>
+      </div>
     </div>
   </div>
-  <div class="card" style="margin-top:18px">
+
+  <div class="card">
     <h2>Moderation Audit Feed <span class="muted" style="font-size:11px; font-weight:400; text-transform:none; letter-spacing:0">(permanent · searchable · AC+ only)</span></h2>
     <div class="row" style="margin-bottom:10px">
       <input id="logSearch" placeholder="Search logs (actor, target, reason, summary)…" />
       <select id="logType" style="max-width:190px">
         <option value="">All types</option>
-        <option value="verify">verify</option>
-        <option value="promote">promote</option>
-        <option value="demote">demote</option>
-        <option value="mute">mute</option>
-        <option value="warn">warn</option>
-        <option value="sync">sync</option>
-        <option value="ticket_open">ticket_open</option>
-        <option value="ticket_claim">ticket_claim</option>
-        <option value="ticket_close">ticket_close</option>
-        <option value="announcement">announcement</option>
-        <option value="event">event</option>
-        <option value="handbook">handbook</option>
-        <option value="roblox_link">roblox_link</option>
-        <option value="training">training</option>
+        <option value="verify">verify</option><option value="promote">promote</option><option value="demote">demote</option>
+        <option value="mute">mute</option><option value="warn">warn</option><option value="kick">kick</option>
+        <option value="ban">ban</option><option value="sync">sync</option>
+        <option value="ticket_open">ticket_open</option><option value="ticket_claim">ticket_claim</option>
+        <option value="ticket_close">ticket_close</option><option value="announcement">announcement</option>
+        <option value="event">event</option><option value="handbook">handbook</option>
+        <option value="roblox_link">roblox_link</option><option value="training">training</option>
         <option value="tryout">tryout</option>
       </select>
       <button type="button" class="btn small ghost" id="logsRefresh">Refresh</button>
@@ -1123,7 +783,6 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
   </div>
 </section>
 
-<!-- ============ TICKETS ============ -->
 <section class="view" id="view-tickets">
   <h1>Tickets</h1>
   <div class="deny hidden" id="ticketsDeny">🔒 Admin Command+ ([AC]+) rank required.</div>
@@ -1142,13 +801,13 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
     <div id="tkInboxMeta" class="muted" style="margin-bottom:12px"></div>
     <div id="tkInbox" class="ticket-grid"><div class="muted">Loading tickets…</div></div>
   </div>
-  <div class="card" style="margin-top:18px">
+  <div class="card" style="margin-top:20px">
     <h2>Ticket Transcript</h2>
     <div id="tkDetail" class="muted">Select a ticket above.</div>
   </div>
-  <div class="card" style="margin-top:18px">
-    <h2>Link Roblox Account (AC only)</h2>
-    <p class="muted">Link a Roblox username directly to a Discord ID. Same action as <code>/ticket link</code> in Discord — roles, nickname, and divisions sync automatically.</p>
+  <div class="card" style="margin-top:20px">
+    <h2>Link Roblox Account <span class="badge ac">AC+</span></h2>
+    <p class="muted">Same action as <code>/ticket link</code> in Discord — roles, nickname, and divisions sync automatically.</p>
     <div class="row">
       <div><label>Discord ID</label><input id="lnDiscordId" placeholder="e.g. 153559811144284200" /></div>
       <div><label>Roblox username</label><input id="lnRobloxName" placeholder="e.g. MarynaCoazt" /></div>
@@ -1158,7 +817,6 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
   </div>
 </section>
 
-<!-- ============ ADMIN DM ============ -->
 <section class="view" id="view-dm">
   <h1>Admin DM</h1>
   <div class="deny hidden" id="dmDeny">🔒 Admin Command+ ([AC]+) rank required.</div>
@@ -1174,7 +832,6 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
   </div>
 </section>
 
-<!-- ============ ROBLOX HOOKS ============ -->
 <section class="view" id="view-events">
   <h1>Roblox Hooks</h1>
   <div class="ref-line">
@@ -1201,8 +858,8 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
         <div><label>Division</label>
           <select id="tyDiv">
             <option value="tic">TIC</option><option value="tbc">TBC</option>
-            <option value="psc">PSC</option><option value="mdc">MDC</option>
-            <option value="cgpc">CGPC</option><option value="ssu">SSU</option>
+            <option value="psc">PSC</option><option value="cgpc">CGPC</option>
+            <option value="ssu">SSU</option>
           </select>
         </div>
         <div><label>Host ID</label><input id="tyHost" placeholder="discord id" /></div>
@@ -1226,7 +883,6 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
   <div class="links"><a href="#" data-goto="home">Portal</a><a href="#" data-goto="divisions">Divisions</a><a href="#" data-goto="verify">Verify</a><span class="muted">Unbreakilo · Dark</span></div>
 </footer>
 
-<!-- COMMAND PALETTE -->
 <div class="cmd-palette" id="cmdPalette">
   <div class="cmd-box">
     <input id="cmdInput" placeholder="Jump to… (type a view, ticket, or action)" autocomplete="off" />
@@ -1234,8 +890,10 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
   </div>
 </div>
 
-<!-- ACTIVITY CONSOLE -->
-<div class="activity-console" id="activityConsole" aria-live="polite"></div>
+<div class="activity-console" id="activityConsole" aria-live="polite">
+  <span class="ac-prompt">›</span>
+  <div class="ac-lines" id="acLines"></div>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -1244,7 +902,7 @@ body[data-layout="split"] main{grid-area:main; max-width:none; padding:26px 26px
 'use strict';
 
 /* ============================================================
-   GLOBAL STATE + STORAGE
+   STORAGE KEYS
    ============================================================ */
 const LS = {
   apiBase:'cga.apiBase', prefs:'cga.displayPrefs', profile:'cga.profile',
@@ -1264,7 +922,19 @@ let API_BASE = (localStorage.getItem(LS.apiBase) || DEFAULT_API_BASE).replace(/\
 if (!localStorage.getItem(LS.apiBase)) localStorage.setItem(LS.apiBase, API_BASE);
 
 const RANK_ORDER = ['LC','MO','HC','AC','CC','OC'];
-const RANK_REQ = { announce:'AC', dashboard:'AC', tickets:'AC', dm:'AC', events:'AC', studio:'CC' };
+const RANK_REQ = { announce:'AC', dashboard:'MDC', tickets:'AC', dm:'AC', events:'AC', studio:'CC' };
+
+/* Scope definitions */
+const DIVISIONS = [
+  { id:'tic',  name:'Trainers & Instructors Command (TIC)' },
+  { id:'tbc',  name:'Technicalities & Building Command (TBC)' },
+  { id:'psc',  name:'Patrol & Safety Command (PSC)' },
+  { id:'cgpc', name:'CoaztGuard Patrol Command (CGPC)' },
+  { id:'ssu',  name:'Security & Surveillance Unit (SSU)' }
+];
+const DEPARTMENTS = [
+  { id:'dept:mdc', code:'mdc', name:'Moderation & Discipline Command (MDC)' }
+];
 
 const state = {
   view:'home', divisionFilter:'all', rules:null, divisions:null, user:null,
@@ -1275,37 +945,35 @@ const state = {
   tickets:[], activeTicketId:null,
   notifications:{ tickets:0, announcements:0, events:0, handbooks:0, logs:0 },
   soundOn: localStorage.getItem(LS.sound) !== '0',
-  activeHandbookPage: null, // { id, pageIdx }
   cmdActiveIdx: 0
 };
 
-/* ============================================================
-   HELPERS
-   ============================================================ */
 const $  = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s)
   .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
   .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 
-/* ============================================================
-   ACTIVITY CONSOLE — every user action is appended
-   ============================================================ */
 const ACTIVITY_BUFFER = [];
 function logActivity(msg, kind='info'){
   const line = `[${new Date().toLocaleTimeString()}] ${msg}`;
   ACTIVITY_BUFFER.push(line);
-  if (ACTIVITY_BUFFER.length > 40) ACTIVITY_BUFFER.shift();
-  try { localStorage.setItem(LS.activity, JSON.stringify(ACTIVITY_BUFFER.slice(-40))); } catch(_){}
-  const el = $('#activityConsole');
+  if (ACTIVITY_BUFFER.length > 60) ACTIVITY_BUFFER.shift();
+  try { localStorage.setItem(LS.activity, JSON.stringify(ACTIVITY_BUFFER.slice(-60))); } catch(_){}
+  const el = $('#acLines');
   if (!el) return;
   el.innerHTML = ACTIVITY_BUFFER.slice(-12).map(l =>
     `<div class="ac-line">${esc(l)}</div>`).join('');
 }
+function updateClock(){
+  const el = $('#clockChip'); if (!el) return;
+  const d = new Date();
+  const hh = String(d.getHours()).padStart(2,'0');
+  const mm = String(d.getMinutes()).padStart(2,'0');
+  const ss = String(d.getSeconds()).padStart(2,'0');
+  el.textContent = `${hh}:${mm}:${ss}`;
+}
 
-/* ============================================================
-   SOUND EFFECTS (Web Audio)
-   ============================================================ */
 let audioCtx = null;
 function ensureAudio(){
   if (audioCtx) return audioCtx;
@@ -1332,20 +1000,18 @@ function errorSound(){ playTone(220, 0.16, 'sawtooth', 0.05); }
 function notifySound(){ playTone(880, 0.06, 'sine', 0.05); setTimeout(()=> playTone(1046, 0.09, 'sine', 0.05), 60); }
 function achievementSound(){ playTone(660, 0.09, 'sine', 0.06); setTimeout(()=> playTone(880, 0.09, 'sine', 0.06), 80); setTimeout(()=> playTone(1320, 0.14, 'sine', 0.07), 160); }
 
-/* ============================================================
-   ACHIEVEMENTS
-   ============================================================ */
 const ACHIEVEMENTS = [
-  { id:'welcome',    label:'Welcome Aboard',       desc:'Opened the portal for the first time.' },
-  { id:'verified',   label:'Verified Member',      desc:'Completed Discord verification.' },
-  { id:'themer',     label:'Interior Designer',    desc:'Changed the theme or layout.' },
-  { id:'commander',  label:'Command Authority',    desc:'Accessed the Command Dashboard as AC+.' },
-  { id:'announcer',  label:'Announcer',            desc:'Posted a public announcement.' },
-  { id:'archivist',  label:'Archivist',            desc:'Searched the permanent moderation logs.' },
-  { id:'coder',      label:'Code Publisher',       desc:'Published a code-based handbook.' },
-  { id:'multipager', label:'Multipager',           desc:'Published a multi-page handbook.' },
-  { id:'locksmith',  label:'Locksmith',            desc:'Cleared local verification locks.' },
-  { id:'palette',    label:'Palette Pilot',        desc:'Used the command palette.' }
+  { id:'welcome', label:'Welcome Aboard', desc:'Opened the portal for the first time.' },
+  { id:'verified', label:'Verified Member', desc:'Completed Discord verification.' },
+  { id:'themer', label:'Interior Designer', desc:'Changed the theme or layout.' },
+  { id:'commander', label:'Command Authority', desc:'Accessed the Command Dashboard.' },
+  { id:'announcer', label:'Announcer', desc:'Posted a public announcement.' },
+  { id:'archivist', label:'Archivist', desc:'Searched the permanent moderation logs.' },
+  { id:'coder', label:'Code Publisher', desc:'Published a code-based handbook.' },
+  { id:'multipager', label:'Multipager', desc:'Published a multi-page handbook.' },
+  { id:'locksmith', label:'Locksmith', desc:'Cleared local verification locks.' },
+  { id:'palette', label:'Palette Pilot', desc:'Used the command palette.' },
+  { id:'moderator', label:'Moderator', desc:'Performed a moderation action (warn/mute).' }
 ];
 function getAchievements(){ try { return JSON.parse(localStorage.getItem(LS.achievements) || '[]'); } catch(_){ return []; } }
 function unlockAchievement(id){
@@ -1355,9 +1021,6 @@ function unlockAchievement(id){
   if (a) { toast(`🏆 Achievement unlocked: ${a.label}`, 'ok'); achievementSound(); logActivity(`Achievement: ${a.label}`); }
 }
 
-/* ============================================================
-   TOAST
-   ============================================================ */
 function toast(msg, kind=''){
   const el = $('#toast');
   el.textContent = msg;
@@ -1368,70 +1031,33 @@ function toast(msg, kind=''){
   logActivity(msg, kind);
 }
 
-/* ============================================================
-   GLOBAL EVENT LISTENERS
-   ============================================================ */
 document.addEventListener('click', (e)=>{
   const t = e.target.closest('button');
   if (t && !t.disabled) clickSound();
 }, true);
 
 document.addEventListener('keydown', (e)=>{
-  // Command palette
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-    e.preventDefault();
-    openCmdPalette();
-    return;
-  }
-  // Escape closes palette / appearance
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdPalette(); return; }
   if (e.key === 'Escape') {
-    if ($('#cmdPalette').classList.contains('open')) {
-      closeCmdPalette();
-      return;
-    }
-    if (!$('#appearancePanel').classList.contains('collapsed')) {
-      $('#appearancePanel').classList.add('collapsed');
-      return;
-    }
+    if ($('#cmdPalette').classList.contains('open')) { closeCmdPalette(); return; }
+    if (!$('#appearancePanel').classList.contains('collapsed')) { $('#appearancePanel').classList.add('collapsed'); return; }
   }
-  // Arrow keys navigate command palette
   if ($('#cmdPalette').classList.contains('open')) {
     const results = $$('#cmdResults .cmd-result');
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      state.cmdActiveIdx = Math.min(results.length - 1, state.cmdActiveIdx + 1);
-      updateCmdActive();
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      state.cmdActiveIdx = Math.max(0, state.cmdActiveIdx - 1);
-      updateCmdActive();
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      const active = results[state.cmdActiveIdx];
-      if (active) active.click();
-    }
+    if (e.key === 'ArrowDown') { e.preventDefault(); state.cmdActiveIdx = Math.min(results.length - 1, state.cmdActiveIdx + 1); updateCmdActive(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); state.cmdActiveIdx = Math.max(0, state.cmdActiveIdx - 1); updateCmdActive(); }
+    else if (e.key === 'Enter') { e.preventDefault(); const active = results[state.cmdActiveIdx]; if (active) active.click(); }
   }
-  // Number shortcuts: Alt+1..9 jumps to views
   if (e.altKey && /^[1-9]$/.test(e.key)) {
     const idx = parseInt(e.key, 10) - 1;
     const buttons = $$('nav.tabs button:not(.hidden)');
-    if (buttons[idx]) {
-      e.preventDefault();
-      buttons[idx].click();
-    }
+    if (buttons[idx]) { e.preventDefault(); buttons[idx].click(); }
   }
 });
 
-window.addEventListener('error', (e)=>{
-  logActivity(`JS Error: ${e.message}`, 'err');
-});
-window.addEventListener('unhandledrejection', (e)=>{
-  logActivity(`Promise rejected: ${e.reason?.message || e.reason}`, 'err');
-});
+window.addEventListener('error', (e)=> logActivity(`JS Error: ${e.message}`, 'err'));
+window.addEventListener('unhandledrejection', (e)=> logActivity(`Promise rejected: ${e.reason?.message || e.reason}`, 'err'));
 
-/* ============================================================
-   LOCAL VERIFICATION LOCKS
-   ============================================================ */
 const VerifyLocks = (()=>{
   function read(){ try { return JSON.parse(localStorage.getItem(LS.locks) || '{}'); } catch(_){ return {}; } }
   function write(o){ try { localStorage.setItem(LS.locks, JSON.stringify(o)); } catch(_){} }
@@ -1457,9 +1083,6 @@ const VerifyLocks = (()=>{
   return { read, write, addFromUser, findConflict, clearAll, list };
 })();
 
-/* ============================================================
-   THEME + LAYOUT
-   ============================================================ */
 function applyTheme(name){
   if (!THEMES.includes(name)) name = 'midnight';
   document.documentElement.setAttribute('data-theme', name);
@@ -1496,9 +1119,6 @@ function initAppearance(){
   }
 }
 
-/* ============================================================
-   RANK HELPERS
-   ============================================================ */
 function rankAtLeast(actual, required){
   const a = RANK_ORDER.indexOf(String(actual||'').toUpperCase());
   const r = RANK_ORDER.indexOf(String(required||'').toUpperCase());
@@ -1506,10 +1126,15 @@ function rankAtLeast(actual, required){
 }
 function can(req){ return !!(state.user && state.user.rankTier && rankAtLeast(state.user.rankTier, req)); }
 function isVerified(){ return !!(state.user && state.user.discordId); }
+function hasDepartment(id){
+  if (!state.user) return false;
+  const arr = Array.isArray(state.user.departments) ? state.user.departments : [];
+  const arr2 = Array.isArray(state.user.deptCodes) ? state.user.deptCodes : [];
+  return arr.includes(id) || arr2.includes(id);
+}
+function isMDC(){ return can('AC') || hasDepartment('mdc'); }
+function isOC(){ return String(state.user?.rankTier||'').toUpperCase() === 'OC'; }
 
-/* ============================================================
-   API
-   ============================================================ */
 async function api(path, opts={}){
   const url = (API_BASE || DEFAULT_API_BASE).replace(/\/$/,'') + path;
   const headers = Object.assign({'Content-Type':'application/json'}, opts.headers||{});
@@ -1539,21 +1164,10 @@ function downloadFile(name, content, mime){
   setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 
-/* ============================================================
-   REMEMBER-ME
-   ============================================================ */
 const Remember = (()=>{
   const IDB_NAME = 'cga-remember', IDB_STORE = 'kv';
   let _db = null;
-  function openIDB(){
-    return new Promise(r=>{
-      if (!('indexedDB' in window)) return r(null);
-      const q = indexedDB.open(IDB_NAME, 1);
-      q.onupgradeneeded = ()=> q.result.createObjectStore(IDB_STORE);
-      q.onsuccess = ()=>{ _db = q.result; r(_db); };
-      q.onerror = ()=> r(null);
-    });
-  }
+  function openIDB(){ return new Promise(r=>{ if (!('indexedDB' in window)) return r(null); const q = indexedDB.open(IDB_NAME, 1); q.onupgradeneeded = ()=> q.result.createObjectStore(IDB_STORE); q.onsuccess = ()=>{ _db = q.result; r(_db); }; q.onerror = ()=> r(null); }); }
   async function idbSet(k, v){ const db = _db || await openIDB(); if (!db) return; try { await new Promise((res, rej)=>{ const tx = db.transaction(IDB_STORE,'readwrite'); tx.objectStore(IDB_STORE).put(v,k); tx.oncomplete=res; tx.onerror=rej; }); } catch(_){} }
   async function idbGet(k){ const db = _db || await openIDB(); if (!db) return null; try { return await new Promise((res, rej)=>{ const tx = db.transaction(IDB_STORE,'readonly'); const r = tx.objectStore(IDB_STORE).get(k); r.onsuccess=()=>res(r.result??null); r.onerror=rej; }); } catch(_){ return null; } }
   function readAll(){ let p = null, t = null; try { p = JSON.parse(localStorage.getItem(LS.profile) || 'null'); } catch(_){} try { t = localStorage.getItem(LS.memberTok) || ''; } catch(_){} if (!p) { try { p = JSON.parse(sessionStorage.getItem(SS.profileSS) || 'null'); } catch(_){} } return { profile:p, token:t }; }
@@ -1563,9 +1177,6 @@ const Remember = (()=>{
   return { readAll, save, hydrateFromIDB, clear };
 })();
 
-/* ============================================================
-   DIAGNOSTIC + HEALTH
-   ============================================================ */
 function renderDiag(){
   const el = $('#diagBanner'); if (!el) return;
   const { api } = state.diag;
@@ -1606,9 +1217,6 @@ async function checkHealth(){
   try { await api('/api/portal/rules'); state.diag.api = 'ok'; pill.className = 'status-pill ok'; txt.textContent = 'Online (fallback check)'; renderDiag(); } catch(_){}
 }
 
-/* ============================================================
-   NOTIFICATIONS
-   ============================================================ */
 function setTabNotify(view, count){
   const btn = $(`nav.tabs button[data-view="${view}"]`);
   if (btn) { if (count>0) btn.setAttribute('data-notify','1'); else btn.removeAttribute('data-notify'); }
@@ -1685,9 +1293,6 @@ async function checkNewLogs(){
   } catch(_){}
 }
 
-/* ============================================================
-   IDENTITY UI
-   ============================================================ */
 function refreshIdentityUI(){
   const who = $('#whoBox');
   if (isVerified()) {
@@ -1699,14 +1304,36 @@ function refreshIdentityUI(){
   const navMap = { studio:RANK_REQ.studio, dashboard:RANK_REQ.dashboard, tickets:RANK_REQ.tickets, dm:RANK_REQ.dm, events:RANK_REQ.events };
   Object.keys(navMap).forEach(v => {
     const btn = $(`nav.tabs button[data-view="${v}"]`);
-    if (btn) btn.classList.toggle('hidden', !can(navMap[v]));
+    if (!btn) return;
+    if (v === 'dashboard') btn.classList.toggle('hidden', !isMDC());
+    else btn.classList.toggle('hidden', !can(navMap[v]));
   });
-  const setDeny = (id, req) => { const el = $(id); if (el) el.classList.toggle('hidden', can(req)); };
-  setDeny('#publishDeny','AC'); setDeny('#studioDeny','CC'); setDeny('#dashboardDeny','AC');
+  const setDeny = (id, req) => {
+    const el = $(id); if (!el) return;
+    if (req === 'MDC') el.classList.toggle('hidden', isMDC());
+    else el.classList.toggle('hidden', can(req));
+  };
+  setDeny('#publishDeny','AC'); setDeny('#studioDeny','CC'); setDeny('#dashboardDeny','MDC');
   setDeny('#ticketsDeny','AC'); setDeny('#dmDeny','AC'); setDeny('#eventsDeny','AC');
   const rs = $('#rememberState');
   if (rs) { if (isVerified()) rs.textContent = state.memberToken ? '✓ Remembered on this device — refreshes on load.' : 'Verified this session — not yet remembered.'; else rs.textContent = ''; }
-  if (navMap[state.view] && !can(navMap[state.view])) switchView('home');
+
+  // Filter moderation action cards by rank/department
+  const modCard = $('#moderationCard');
+  if (modCard) {
+    const cards = modCard.querySelectorAll('.card[data-action]');
+    cards.forEach(c => {
+      const a = c.dataset.action;
+      let show = false;
+      if (a === 'warn' || a === 'mute') show = isMDC();
+      else if (a === 'rank' || a === 'sync') show = can('AC');
+      else if (a === 'kick' || a === 'ban') show = isOC();
+      c.classList.toggle('hidden', !show);
+    });
+    modCard.classList.toggle('hidden', !isMDC());
+  }
+  if (navMap[state.view] && !can(navMap[state.view]) && state.view !== 'dashboard') switchView('home');
+  if (state.view === 'dashboard' && !isMDC()) switchView('home');
 }
 async function refreshSession(){
   if (!state.sessionToken) { refreshIdentityUI(); return; }
@@ -1734,9 +1361,44 @@ async function rehydrateMember({silent=true}={}){
   if (state.view === 'profiles') { renderProfile(); renderLocks(); }
 }
 
-/* ============================================================
-   RULES
-   ============================================================ */
+/* Scope helpers — support 'global', division id, or 'dept:<code>' */
+function isDeptScope(scope){ return String(scope||'').startsWith('dept:'); }
+function deptCode(scope){ return String(scope||'').slice(5); }
+function scopeLabel(scope){
+  if (!scope || scope === 'global' || scope === 'all') return 'Global';
+  if (isDeptScope(scope)) {
+    const d = DEPARTMENTS.find(x => x.id === scope);
+    return d ? d.name : scope;
+  }
+  const d = DIVISIONS.find(x => x.id === scope);
+  return d ? d.name : scope.toUpperCase();
+}
+function scopeBadge(item){
+  const scope = String(item.scope || item.division || 'global').toLowerCase();
+  if (scope === 'global' || scope === 'all' || scope === '') return '<span class="badge ok">🌐 Global</span>';
+  if (isDeptScope(scope)) return `<span class="badge dept">${esc(scopeLabel(scope))}</span>`;
+  return `<span class="badge div">${esc(scopeLabel(scope))}</span>`;
+}
+function itemVisible(item, viewerDivisions, viewerDepts, viewerTier){
+  const scope = String(item.scope || item.division || 'global').toLowerCase();
+  if (scope === 'all' || scope === 'global' || scope === '') return true;
+  if (viewerTier && RANK_ORDER.indexOf(viewerTier) >= RANK_ORDER.indexOf('CC')) return true;
+  if (isDeptScope(scope)) return viewerDepts.includes(deptCode(scope));
+  return viewerDivisions.includes(scope);
+}
+function filterDivisions(list, filter){
+  if (!Array.isArray(list)) return [];
+  const viewerDivisions = state.user?.divisions || [];
+  const viewerDepts = Array.isArray(state.user?.deptCodes) ? state.user.deptCodes : (Array.isArray(state.user?.departments) ? state.user.departments : []);
+  const viewerTier = String(state.user?.rankTier || '').toUpperCase();
+  return list.filter(x => {
+    if (!itemVisible(x, viewerDivisions, viewerDepts, viewerTier)) return false;
+    if (filter === 'all') return true;
+    const scope = String(x.scope || x.division || 'global').toLowerCase();
+    return scope === filter || scope === 'global' || scope === 'all';
+  });
+}
+
 const FALLBACK_RULES = {
   serverRules: ['Respect all members and staff.','No exploiting, hacking, or unauthorized third-party tools.','Follow CGPC doctrine during trainings, patrols, and tryouts.','No griefing or interfering with active drills.'],
   communityRules: ['Use accurate Roblox identities during event participation.','Follow host instructions during CGPC trainings, patrols, and tryouts.','Divisional assets, uniforms, and scripts remain property of CoaztGuard Academy.','Report exploits or staff misconduct through the Ticket Portal rather than public chat.'],
@@ -1754,51 +1416,23 @@ async function loadRules(){
   catch(_){ loadFallbackRules(); }
 }
 
-/* ============================================================
-   DIVISIONS (with multi-page handbook reader)
-   ============================================================ */
 const FALLBACK_DIVISIONS = {
   handbooks: [
-    { id:'hb-psc', title:'PSC Patrol Lane SOP', scope:'psc', scopeName:'Patrol & Safety Command (PSC)', template:'SOP', mode:'live-portal', body:'Patrol routes, perimeter enforcement, entry-to-mid readiness drills.' },
-    { id:'hb-ssu', title:'SSU Surveillance Doctrine', scope:'ssu', scopeName:'Security & Surveillance Unit (SSU)', template:'SOP', mode:'live-portal', body:'Surveillance positions, incident logging, rapid response coordination.' }
+    { id:'hb-psc', title:'PSC Patrol Lane SOP', scope:'psc', template:'SOP', mode:'live-portal', body:'Patrol routes, perimeter enforcement, entry-to-mid readiness drills.' },
+    { id:'hb-ssu', title:'SSU Surveillance Doctrine', scope:'ssu', template:'SOP', mode:'live-portal', body:'Surveillance positions, incident logging, rapid response coordination.' },
+    { id:'hb-mdc', title:'MDC Enforcement SOP', scope:'dept:mdc', template:'SOP', mode:'live-portal', body:'Department handling: warnings, mute escalation, ticket discipline.' }
   ],
-  announcements: [{ id:'an-welcome', title:'Welcome to CoaztGuard Academy', scope:'global', scopeName:'Global', hostTier:'[OC]', body:'Portal online. Verify via Discord to unlock division content.', timestamp:'' }],
+  announcements: [{ id:'an-welcome', title:'Welcome to CoaztGuard Academy', scope:'global', hostTier:'[OC]', body:'Portal online. Verify via Discord to unlock division content.', timestamp:'' }],
   events: []
 };
 async function loadDivisions(){
   try { const d = await api('/api/portal/divisions'); state.divisions = d; try { localStorage.setItem(LS.divisions, JSON.stringify(d)); } catch(_){} renderDivisions(); checkNewContent(); }
   catch(_){ let cached = null; try { cached = JSON.parse(localStorage.getItem(LS.divisions) || 'null'); } catch(_){} state.divisions = cached || FALLBACK_DIVISIONS; renderDivisions(); }
 }
-function itemVisible(item, viewerDivisions, viewerTier){
-  const scope = String(item.scope || item.division || 'global').toLowerCase();
-  if (scope === 'all' || scope === 'global' || scope === '') return true;
-  if (viewerTier && RANK_ORDER.indexOf(viewerTier) >= RANK_ORDER.indexOf('CC')) return true;
-  return viewerDivisions.includes(scope);
-}
-function filterDivisions(list, filter){
-  if (!Array.isArray(list)) return [];
-  const viewerDivisions = state.user?.divisions || [];
-  const viewerTier = String(state.user?.rankTier || '').toUpperCase();
-  return list.filter(x => {
-    if (!itemVisible(x, viewerDivisions, viewerTier)) return false;
-    if (filter === 'all') return true;
-    const scope = String(x.scope || x.division || 'global').toLowerCase();
-    return scope === filter || scope === 'global';
-  });
-}
-function scopeBadge(item){
-  const scope = String(item.scope || item.division || 'global').toLowerCase();
-  if (scope === 'global' || scope === 'all' || scope === '') return '<span class="badge ok">🌐 Global</span>';
-  return `<span class="badge div">${esc(item.scopeName || scope.toUpperCase())}</span>`;
-}
 
-/* Parse multi-page handbook: supports
-   - <!-- page: Name -->
-   - <section data-page="Name">
-   Returns [{ name, html }] */
+function isCodeBody(body){ return /<\s*(html|body|div|p|h1|h2|style|script|section|article|head)/i.test(body || ''); }
 function splitHandbookPages(body){
   if (!body) return [{ name:'Page 1', html:'' }];
-  // Try comment markers first
   const commentRe = /<!--\s*page\s*:\s*([^>]+?)\s*-->/gi;
   const commentMatches = [...body.matchAll(commentRe)];
   if (commentMatches.length > 0) {
@@ -1811,31 +1445,24 @@ function splitHandbookPages(body){
     }
     return pages;
   }
-  // Try <section data-page>
   const sectionRe = /<section[^>]*data-page\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/section>/gi;
   const sectionMatches = [...body.matchAll(sectionRe)];
-  if (sectionMatches.length > 0) {
-    return sectionMatches.map(m => ({ name: m[1].trim(), html: m[2].trim() }));
-  }
+  if (sectionMatches.length > 0) return sectionMatches.map(m => ({ name: m[1].trim(), html: m[2].trim() }));
   return [{ name:'Page 1', html: body }];
 }
-
-function isCodeBody(body){
-  return /<\s*(html|body|div|p|h1|h2|style|script|section|article|head)/i.test(body || '');
+function wrapCodePage(html, title){
+  if (/<!doctype\s+html/i.test(html) || /<html[\s>]/i.test(html)) return html;
+  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title||'Handbook')}</title><style>body{font-family:system-ui,sans-serif;padding:20px;color:#111;background:#fff;line-height:1.6;margin:0}h1{border-bottom:2px solid #c9a227;padding-bottom:8px}code{background:#f4f4f4;padding:2px 6px;border-radius:4px}</style></head><body>${html}</body></html>`;
 }
-
 function renderHandbookReader(h){
   const isCode = h.editorMode === 'code' || isCodeBody(h.body);
-  if (!isCode) {
-    return `<div style="margin-top:6px">${esc((h.body||'').slice(0,180))}${(h.body||'').length>180?'…':''}</div>`;
-  }
+  if (!isCode) return `<div style="margin-top:6px">${esc((h.body||'').slice(0,180))}${(h.body||'').length>180?'…':''}</div>`;
   const pages = splitHandbookPages(h.body);
   const id = 'hb-' + h.id.replace(/[^a-z0-9]/gi, '');
   const isMulti = pages.length > 1;
   const pageTabs = isMulti
     ? `<div class="hb-reader-pages" data-hb="${esc(id)}">${pages.map((p,i)=>`<button type="button" data-idx="${i}">${esc(p.name)}</button>`).join('')}</div>`
     : '';
-  const firstHtml = pages[0].html;
   return `<div class="hb-reader" data-hb="${esc(id)}">
     <div class="hb-reader-header">
       <strong>📘 ${esc(h.title||'Handbook')}</strong>
@@ -1843,16 +1470,9 @@ function renderHandbookReader(h){
       ${isMulti?`<div class="hb-reader-nav"><button type="button" data-nav="-1">◂ Prev</button><button type="button" data-nav="1">Next ▸</button></div>`:''}
     </div>
     ${pageTabs}
-    <iframe class="hb-reader-frame" data-hb="${esc(id)}" sandbox="allow-same-origin" srcdoc="${esc(wrapCodePage(firstHtml, h.title))}"></iframe>
+    <iframe class="hb-reader-frame" data-hb="${esc(id)}" sandbox="allow-same-origin" srcdoc="${esc(wrapCodePage(pages[0].html, h.title))}"></iframe>
   </div>`;
 }
-
-function wrapCodePage(html, title){
-  // If the page is a full HTML doc, keep it. Otherwise wrap it.
-  if (/<!doctype\s+html/i.test(html) || /<html[\s>]/i.test(html)) return html;
-  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title||'Handbook')}</title><style>body{font-family:system-ui,sans-serif;padding:20px;color:#111;background:#fff;line-height:1.6;margin:0}h1{border-bottom:2px solid #c9a227;padding-bottom:8px}code{background:#f4f4f4;padding:2px 6px;border-radius:4px}</style></head><body>${html}</body></html>`;
-}
-
 function renderDivisions(){
   const d = state.divisions || {};
   const filter = state.divisionFilter;
@@ -1861,20 +1481,14 @@ function renderDivisions(){
   const ev = filterDivisions(d.events, filter);
   const seenAnn = getSeen(LS.seenAnn), seenEv = getSeen(LS.seenEv), seenHb = getSeen(LS.seenHb);
   const newBadge = (x, seen) => (x.id && !seen.has(x.id)) ? '<span class="badge new">NEW</span>' : '';
-
   const search = ($('#divSearch')?.value || '').trim().toLowerCase();
   const match = (x) => !search || JSON.stringify(x).toLowerCase().includes(search);
-
-  const hbFiltered = hb.filter(match);
-  const anFiltered = an.filter(match);
-  const evFiltered = ev.filter(match);
 
   const hbItem = h => {
     const isCode = h.editorMode === 'code' || isCodeBody(h.body);
     const bodyRender = renderHandbookReader(h);
     return `<div style="padding:10px 0; border-bottom:1px solid var(--line)">
-      <strong>${esc(h.title||h.id||'Untitled')}</strong>
-      ${scopeBadge(h)} ${newBadge(h, seenHb)}
+      <strong>${esc(h.title||h.id||'Untitled')}</strong> ${scopeBadge(h)} ${newBadge(h, seenHb)}
       <span class="badge ${isCode?'cc':'mo'}" style="margin-left:6px">${isCode?'CODE':'TEXT'}</span>
       <div class="muted" style="margin-top:4px">${esc(h.template||'')} · ${esc(h.mode||'')}</div>
       ${bodyRender}
@@ -1893,11 +1507,10 @@ function renderDivisions(){
   const section = (title, items, fn) => `<div class="card"><h2>${esc(title)}</h2>${items.length ? items.map(fn).join('') : '<p class="muted">None yet for this scope.</p>'}</div>`;
 
   $('#divContent').innerHTML =
-    section('Handbooks', hbFiltered, hbItem) +
-    section('Announcements', anFiltered, anItem) +
-    section('Events', evFiltered, evItem);
+    section('Handbooks', hb.filter(match), hbItem) +
+    section('Announcements', an.filter(match), anItem) +
+    section('Events', ev.filter(match), evItem);
 
-  // Wire up multi-page reader tabs + nav + lazy iframe
   $$('.hb-reader').forEach(reader => {
     const id = reader.dataset.hb;
     const h = (state.divisions?.handbooks || []).find(x => ('hb-' + x.id.replace(/[^a-z0-9]/gi,'')) === id);
@@ -1907,7 +1520,6 @@ function renderDivisions(){
     const pageTabs = reader.querySelectorAll('.hb-reader-pages button');
     const navBtns = reader.querySelectorAll('.hb-reader-nav button');
     let idx = 0;
-
     const show = (i)=>{
       idx = Math.max(0, Math.min(pages.length - 1, i));
       pageTabs.forEach((b, bi)=> b.classList.toggle('active', bi === idx));
@@ -1920,9 +1532,6 @@ function renderDivisions(){
   });
 }
 
-/* ============================================================
-   PROFILES + LOCKS
-   ============================================================ */
 function loadPrefs(){ try { return JSON.parse(localStorage.getItem(LS.prefs) || '{}'); } catch(_){ return {}; } }
 function savePrefs(p){ localStorage.setItem(LS.prefs, JSON.stringify(p)); renderProfile(); }
 function renderProfile(){
@@ -1933,6 +1542,8 @@ function renderProfile(){
   const avatar = prefs.avatar ? `<img src="${esc(prefs.avatar)}" class="avatar-preview" style="display:block" alt="">` : '';
   const divNames = u.divisionNames || [];
   const divPills = divNames.length ? divNames.map(n => `<span class="badge div">${esc(n)}</span>`).join(' ') : '<span class="muted">No division roles detected</span>';
+  const deptCodes = Array.isArray(u.deptCodes) ? u.deptCodes : (Array.isArray(u.departments) ? u.departments : []);
+  const deptPills = deptCodes.length ? deptCodes.map(c => `<span class="badge dept">${esc(scopeLabel('dept:'+c))}</span>`).join(' ') : '<span class="muted">No department roles detected</span>';
   box.innerHTML = `${avatar}
     <dl class="kv">
       <dt>Display</dt><dd>${esc(displayLabel||'—')}</dd>
@@ -1944,7 +1555,8 @@ function renderProfile(){
       <dt>Verified</dt><dd>${esc(u.verifiedAt||'—')}</dd>
       <dt>Bio</dt><dd>${esc(prefs.bio||'—')}</dd>
     </dl>
-    <div style="margin-top:12px"><div style="font-size:11px; color:var(--mute); text-transform:uppercase; letter-spacing:.8px; font-weight:600; margin-bottom:6px">Divisions</div>${divPills}</div>`;
+    <div style="margin-top:12px"><div style="font-size:11px; color:var(--mute); text-transform:uppercase; letter-spacing:.8px; font-weight:600; margin-bottom:6px">Divisions</div>${divPills}</div>
+    <div style="margin-top:12px"><div style="font-size:11px; color:var(--mute); text-transform:uppercase; letter-spacing:.8px; font-weight:600; margin-bottom:6px">Departments</div>${deptPills}</div>`;
   $('#editLabel').value = prefs.displayLabel || u.displayLabel || '';
   $('#editBio').value = prefs.bio || '';
   $('#editAvatar').value = prefs.avatar || '';
@@ -1977,17 +1589,15 @@ function renderDirectory(filter=''){
   if (!all.length) { box.innerHTML = '<span class="muted">No directory loaded. Click Refresh from API.</span>'; return; }
   if (!list.length) { box.innerHTML = '<span class="muted">No matches.</span>'; return; }
   box.innerHTML = `<table>
-    <thead><tr><th>Display</th><th>Discord</th><th>Roblox</th><th>Rank</th><th>Divisions</th></tr></thead>
+    <thead><tr><th>Display</th><th>Discord</th><th>Roblox</th><th>Rank</th><th>Divisions</th><th>Departments</th></tr></thead>
     <tbody>${list.slice(0,100).map(u=>`
       <tr><td>${esc(u.displayLabel||u.username||'')}</td><td>${esc(u.discordId||'')}</td>
       <td>${esc(u.robloxUsername||'')}</td><td>${esc(u.rank||'')}</td>
-      <td>${esc((u.divisionNames||[]).join(', ')||'—')}</td></tr>`).join('')}
+      <td>${esc((u.divisionNames||[]).join(', ')||'—')}</td>
+      <td>${esc((u.deptCodes||[]).map(c=>scopeLabel('dept:'+c)).join(', ')||'—')}</td></tr>`).join('')}
     </tbody></table>`;
 }
 
-/* ============================================================
-   TICKET INBOX
-   ============================================================ */
 function renderTicketInbox(){
   const box = $('#tkInbox'); if (!box) return;
   const q = ($('#tkSearch')?.value || '').trim().toLowerCase();
@@ -2008,14 +1618,14 @@ function renderTicketInbox(){
     const isNew = t.status === 'open' && !seen.has(t.id);
     const statusClass = t.status === 'open' ? 'open' : (t.status === 'closed' ? 'closed' : 'claimed');
     const statusLabel = t.status === 'open' ? 'OPEN' : (t.status === 'closed' ? 'CLOSED' : 'CLAIMED');
-    return `<div class="ticket-card ${isNew?'unread':''}" data-tid="${esc(t.id)}">
+    return `<div class="ticket-card ${isNew?'unread':''} ${t.status==='closed'?'closed':''}" data-tid="${esc(t.id)}">
       <div><div class="tc-id">${esc(t.id)}</div><div class="tc-badge ${statusClass}" style="margin-top:6px; display:inline-block">${statusLabel}</div></div>
       <div class="tc-main">
         <div class="tc-title">${esc(t.category||'Support')} — ${esc((t.reason||'').slice(0,80))}</div>
         <div class="tc-sub">👤 ${esc(t.discordTag||t.discordId||'unknown')} · 🤖 ${esc(t.robloxUsername||'—')} · 💬 ${t.messageCount||0} msg${(t.messageCount||0)===1?'':'s'}</div>
         <div class="tc-sub">🕒 ${esc((t.createdAt||'').slice(0,19).replace('T',' '))}${t.claimedBy?' · ✋ '+esc(t.claimedBy):''}</div>
       </div>
-      <div class="tc-meta">${isNew?'<span class="tc-badge open">NEW</span>':''}<span class="btn small ghost">Open ▸</span></div>
+      <div class="tc-meta">${isNew?'<span class="tc-badge open">NEW</span>':''}<span class="chev">▸</span></div>
     </div>`;
   }).join('');
   box.querySelectorAll('.ticket-card').forEach(c => c.addEventListener('click', ()=> openTicket(c.dataset.tid)));
@@ -2046,36 +1656,34 @@ async function openTicket(id){
     logActivity(`Opened ticket ${id}`);
   } catch(e){ detail.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); }
 }
-async function linkRobloxFromWebsite(){
-  const discordId = $('#lnDiscordId').value.trim();
-  const robloxUsername = $('#lnRobloxName').value.trim();
-  const out = $('#lnResult');
-  if (!discordId || !robloxUsername) { out.innerHTML = '<span class="badge err">Both fields required</span>'; return; }
-  out.textContent = 'Linking…';
+async function linkRoblox(discordIdInput, robloxUsernameInput, outEl){
+  const discordId = discordIdInput.value.trim();
+  const robloxUsername = robloxUsernameInput.value.trim();
+  if (!discordId || !robloxUsername) { outEl.innerHTML = '<span class="badge err">Both fields required</span>'; return; }
+  outEl.textContent = 'Linking…';
   try {
     const res = await api('/api/link/roblox', { method:'POST', body: JSON.stringify({ discordId, robloxUsername }) });
-    out.innerHTML = `<span class="badge ok">Linked</span> Roblox <strong>${esc(robloxUsername)}</strong> → Discord <code>${esc(discordId)}</code> · Rank ${esc(res.user?.rank||'—')}`;
+    outEl.innerHTML = `<span class="badge ok">Linked</span> Roblox <strong>${esc(robloxUsername)}</strong> → Discord <code>${esc(discordId)}</code> · Rank ${esc(res.user?.rank||'—')}`;
     toast('Roblox account linked', 'ok');
-  } catch(e){ out.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); }
+    logActivity(`Roblox link: ${robloxUsername} → ${discordId}`);
+  } catch(e){ outEl.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); }
 }
 
-/* ============================================================
-   VIEW NAVIGATION
-   ============================================================ */
 const VIEW_LOADERS = {
   home: ()=> loadRules(),
   divisions: ()=> loadDivisions(),
   verify: ()=>{},
   profiles: ()=> { renderProfile(); renderDirectory($('#dirSearch').value); renderLocks(); },
   studio: ()=> renderStudio(),
-  dashboard: ()=>{},
+  dashboard: ()=> { /* moderation cards filtered by refreshIdentityUI */ },
   tickets: ()=> { refreshTickets(); },
   dm: ()=>{},
   events: ()=>{}
 };
 function switchView(name){
-  const req = { studio:'CC', dashboard:'AC', tickets:'AC', dm:'AC', events:'AC' }[name];
-  if (req && !can(req)) { toast('Your verified rank does not allow this view.', 'err'); return; }
+  const req = { studio:'CC', dashboard:'MDC', tickets:'AC', dm:'AC', events:'AC' }[name];
+  if (name === 'dashboard') { if (!isMDC()) { toast('Moderation / Admin Command rank required.', 'err'); return; } }
+  else if (req && !can(req)) { toast('Your verified rank does not allow this view.', 'err'); return; }
   state.view = name;
   try { localStorage.setItem(LS.lastView, name); } catch(_){}
   $$('nav.tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === name));
@@ -2096,9 +1704,6 @@ function switchView(name){
   logActivity(`View: ${name}`);
 }
 
-/* ============================================================
-   VERIFY
-   ============================================================ */
 function refreshLockBanner(){
   const el = $('#verifyLockBanner'); if (!el) return;
   if (isVerified() && state.user) {
@@ -2118,12 +1723,13 @@ async function autoVerify(token, robloxUsername){
     VerifyLocks.addFromUser(res.user);
     unlockAchievement('verified');
     const divLine = (res.user.divisionNames||[]).length ? `Divisions: ${res.user.divisionNames.join(', ')}` : 'Divisions: none detected';
+    const deptLine = (res.user.deptCodes||[]).length ? `Departments: ${res.user.deptCodes.join(', ')}` : '';
     out.innerHTML = '<span class="badge ok">Verified</span> ' +
       esc(res.message || 'Verification complete.') +
-      `<div class="muted" style="margin-top:6px">Rank: ${esc(res.user.rank||'—')} · Tier: ${esc(res.user.rankTier||'—')} · ${esc(divLine)}${res.user.robloxUsername?' · Roblox: '+esc(res.user.robloxUsername):''}</div>`;
+      `<div class="muted" style="margin-top:6px">Rank: ${esc(res.user.rank||'—')} · Tier: ${esc(res.user.rankTier||'—')} · ${esc(divLine)}${deptLine?' · '+esc(deptLine):''}${res.user.robloxUsername?' · Roblox: '+esc(res.user.robloxUsername):''}</div>`;
     refreshIdentityUI(); refreshLockBanner(); loadDivisions(); successSound();
     try { const u = new URL(location.href); u.searchParams.delete('token'); history.replaceState({}, '', u.toString()); } catch(_){}
-    if (can('AC')) switchView('dashboard'); else switchView('divisions');
+    if (isMDC()) switchView('dashboard'); else switchView('divisions');
   } catch(e){
     let msg = e.message || 'Verification failed';
     if (e.code === 'NOT_IN_GUILD') msg = 'You are not in the CoaztGuard Academy Discord server. Join first, then click Verify Account again.';
@@ -2146,9 +1752,6 @@ async function forgetMember(){
   if (tok) { try { await api('/api/verify/forget', { method:'POST', body: JSON.stringify({ token: tok }) }); } catch(_){} }
 }
 
-/* ============================================================
-   DASHBOARD ACTIONS
-   ============================================================ */
 async function rankChange(){
   try {
     const r = await api('/api/rank/change', { method:'POST', body: JSON.stringify({
@@ -2162,7 +1765,7 @@ async function muteUser(){
     await api('/api/discipline/mute', { method:'POST', body: JSON.stringify({
       discordId: $('#mtId').value.trim(), durationMinutes: Number($('#mtMin').value), reason: $('#mtReason').value.trim()
     })});
-    toast('User muted', 'ok'); loadLogs();
+    toast('User muted', 'ok'); unlockAchievement('moderator'); loadLogs();
   } catch(e){ toast(e.message, 'err'); }
 }
 async function warnUser(){
@@ -2172,7 +1775,32 @@ async function warnUser(){
       discordId: $('#wnId').value.trim(), reason: $('#wnReason').value.trim()
     })});
     out.innerHTML = '<span class="badge ok">Warned</span> ' + esc(r.record?.id || 'ok');
-    toast('Warning issued: ' + (r.record?.id || 'ok'), 'ok'); loadLogs();
+    toast('Warning issued: ' + (r.record?.id || 'ok'), 'ok');
+    unlockAchievement('moderator');
+    loadLogs();
+  } catch(e){ out.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); toast(e.message, 'err'); }
+}
+async function kickUser(){
+  const out = $('#kkResult');
+  if (!isOC()) { out.innerHTML = '<span class="badge err">[OC] only</span>'; return; }
+  try {
+    await api('/api/discipline/kick', { method:'POST', body: JSON.stringify({
+      discordId: $('#kkId').value.trim(), reason: $('#kkReason').value.trim()
+    })});
+    out.innerHTML = '<span class="badge ok">Kicked</span> User removed from server.';
+    toast('Kicked user', 'ok'); loadLogs();
+  } catch(e){ out.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); toast(e.message, 'err'); }
+}
+async function banUser(){
+  const out = $('#bnResult');
+  if (!isOC()) { out.innerHTML = '<span class="badge err">[OC] only</span>'; return; }
+  try {
+    await api('/api/discipline/ban', { method:'POST', body: JSON.stringify({
+      discordId: $('#bnId').value.trim(), reason: $('#bnReason').value.trim(),
+      deleteMessageSeconds: Number($('#bnDelDays').value || 0) * 86400
+    })});
+    out.innerHTML = '<span class="badge ok">Banned</span> User banned from server.';
+    toast('Banned user', 'ok'); loadLogs();
   } catch(e){ out.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); toast(e.message, 'err'); }
 }
 async function syncMember(){
@@ -2205,7 +1833,7 @@ async function loadLogs(){
     if (!logs.length) { box.innerHTML = '<div class="muted">No logs match.</div>'; return; }
     box.innerHTML = logs.map(l => `
       <div class="lrow"><span class="ts">${esc(l.timestamp||l.ts||'')}</span>
-        <span class="badge ${l.type==='warn'?'warn':l.type==='mute'?'err':l.type==='promote'?'ok':'ac'}">${esc(l.type||l.action||'log')}</span>
+        <span class="badge ${l.type==='warn'?'warn':l.type==='mute'?'err':l.type==='promote'?'ok':l.type==='kick'||l.type==='ban'?'err':'ac'}">${esc(l.type||l.action||'log')}</span>
         <strong>${esc(l.actor||l.actorName||'system')}</strong>
         → ${esc(l.target||l.targetId||'—')}
         ${l.reason ? '· ' + esc(l.reason) : ''}
@@ -2215,9 +1843,6 @@ async function loadLogs(){
   } catch(e){ box.innerHTML = '<div class="muted">Logs unavailable: ' + esc(e.message) + '</div>'; }
 }
 
-/* ============================================================
-   ADMIN DM + ROBLOX HOOKS
-   ============================================================ */
 async function dmSend(){
   const id = $('#dmId').value.trim(), out = $('#dmResult');
   if (!id) return toast('Recipient ID required', 'err');
@@ -2268,9 +1893,6 @@ async function tryoutComplete(){
   } catch(e){ out.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); }
 }
 
-/* ============================================================
-   HANDBOOK STUDIO (Markdown + Code + Multi-page)
-   ============================================================ */
 function collectHandbook(){
   return {
     id: 'hb-' + Date.now(),
@@ -2299,7 +1921,6 @@ function refreshHbPreview(){
   const allowScripts = $('#hbAllowScripts')?.checked;
   frame.setAttribute('sandbox', allowScripts ? 'allow-scripts' : '');
   frame.srcdoc = buildPreviewDocument(h);
-  // Multi-page indicator
   const pages = splitHandbookPages(h.body);
   const status = $('#hbStatus');
   if (status && pages.length > 1) {
@@ -2373,9 +1994,6 @@ async function hbPublish(){
   } catch(e){ if (status) status.innerHTML = '<span class="badge err">Failed</span> ' + esc(e.message); toast(e.message, 'err'); }
 }
 
-/* ============================================================
-   ANNOUNCEMENTS / EVENTS
-   ============================================================ */
 async function postAnnouncement(){
   if (!can('AC')) return toast('Admin Command+ rank required.', 'err');
   const payload = { title:$('#anTitle').value.trim(), body:$('#anBody').value.trim(), scope:$('#anDiv').value, timestamp:new Date().toISOString() };
@@ -2391,33 +2009,28 @@ async function postEvent(){
   catch(e){ toast(e.message, 'err'); }
 }
 
-/* ============================================================
-   COMMAND PALETTE
-   ============================================================ */
 const CMD_ACTIONS = [
   { label:'Go to Portal & Rules', hint:'Home', run: ()=> switchView('home') },
-  { label:'Go to Divisions', hint:'Docs', run: ()=> switchView('divisions') },
+  { label:'Go to Divisions & Departments', hint:'Docs', run: ()=> switchView('divisions') },
   { label:'Go to Verify & Sync', hint:'Verify', run: ()=> switchView('verify') },
   { label:'Go to Profiles', hint:'Profile', run: ()=> switchView('profiles') },
   { label:'Go to Handbook Studio', hint:'CC+', run: ()=> switchView('studio') },
-  { label:'Go to Command Dashboard', hint:'AC+', run: ()=> switchView('dashboard') },
+  { label:'Go to Command Dashboard', hint:'MDC+', run: ()=> switchView('dashboard') },
   { label:'Go to Tickets', hint:'AC+', run: ()=> switchView('tickets') },
   { label:'Go to Admin DM', hint:'AC+', run: ()=> switchView('dm') },
   { label:'Go to Roblox Hooks', hint:'AC+', run: ()=> switchView('events') },
   { label:'Refresh health check', hint:'Status', run: ()=> checkHealth() },
   { label:'Refresh tickets', hint:'Tickets', run: ()=> refreshTickets() },
   { label:'Refresh audit logs', hint:'Logs', run: ()=> loadLogs() },
-  { label:'Clear local verification locks', hint:'Profile', run: ()=>{ VerifyLocks.clearAll(); renderLocks(); refreshLockBanner(); toast('Locks cleared','ok'); } },
+  { label:'Clear local verification locks', hint:'Profile', run: ()=>{ VerifyLocks.clearAll(); renderLocks(); refreshLockBanner(); toast('Locks cleared','ok'); unlockAchievement('locksmith'); } },
   { label:'Forget member', hint:'Logout', run: ()=> forgetMember() },
   { label:'Open Appearance panel', hint:'Theme', run: ()=> $('#appearancePanel').classList.remove('collapsed') },
   { label:'Print / save as PDF', hint:'Print', run: ()=> window.print() }
 ];
 function openCmdPalette(){
   const p = $('#cmdPalette'); p.classList.add('open');
-  $('#cmdInput').value = '';
-  $('#cmdInput').focus();
-  renderCmdResults('');
-  unlockAchievement('palette');
+  $('#cmdInput').value = ''; $('#cmdInput').focus();
+  renderCmdResults(''); unlockAchievement('palette');
 }
 function closeCmdPalette(){ $('#cmdPalette').classList.remove('open'); }
 function renderCmdResults(q){
@@ -2438,19 +2051,15 @@ function renderCmdResults(q){
   });
 }
 function updateCmdActive(){
-  $$('#cmdResults .cmd-result').forEach((el, i) =>
-    el.classList.toggle('active', i === state.cmdActiveIdx));
+  $$('#cmdResults .cmd-result').forEach((el, i) => el.classList.toggle('active', i === state.cmdActiveIdx));
 }
 
-/* ============================================================
-   INIT
-   ============================================================ */
 function init(){
   $('#footerYear').textContent = new Date().getFullYear();
   initAppearance();
-  // Replay persisted activity console
   try { const saved = JSON.parse(localStorage.getItem(LS.activity) || '[]'); ACTIVITY_BUFFER.push(...saved); } catch(_){}
   logActivity('Portal loaded');
+  updateClock(); setInterval(updateClock, 1000);
 
   $$('nav.tabs button').forEach(b => b.addEventListener('click', ()=> switchView(b.dataset.view)));
   $$('a[data-goto]').forEach(a => a.addEventListener('click', e=>{ e.preventDefault(); switchView(a.dataset.goto); }));
@@ -2494,6 +2103,11 @@ function init(){
     catch(e){ toast('Directory refresh failed: ' + e.message, 'err'); }
   });
 
+  // Link Roblox from Profiles tab
+  $('#prLinkSubmit').addEventListener('click', ()=> linkRoblox($('#prLinkDiscordId'), $('#prLinkRobloxName'), $('#prLinkResult')));
+  // Link Roblox from Tickets tab
+  $('#lnSubmit').addEventListener('click', ()=> linkRoblox($('#lnDiscordId'), $('#lnRobloxName'), $('#lnResult')));
+
   // Studio
   $$('#studioModeTabs button').forEach(b => b.addEventListener('click', ()=> hbModeSwitch(b.dataset.mode)));
   $('#hbRefreshPreview').addEventListener('click', refreshHbPreview);
@@ -2504,10 +2118,7 @@ function init(){
     const doc = isCode ? (h.body || buildPreviewDocument(h)) : buildPreviewDocument(h);
     downloadFile((h.title||'handbook') + '.html', doc, 'text/html');
   });
-  $('#hbDownloadMd').addEventListener('click', ()=>{
-    const h = collectHandbook();
-    downloadFile((h.title||'handbook') + '.md', h.body, 'text/markdown');
-  });
+  $('#hbDownloadMd').addEventListener('click', ()=>{ const h = collectHandbook(); downloadFile((h.title||'handbook') + '.md', h.body, 'text/markdown'); });
   $('#hbCopyJson').addEventListener('click', ()=>{
     const h = collectHandbook();
     navigator.clipboard?.writeText(JSON.stringify(h, null, 2))
@@ -2522,13 +2133,19 @@ function init(){
     window.__hbT = setTimeout(refreshHbPreview, 500);
   });
 
-  // Dashboard
+  // Moderation actions
+  $('#wnSubmit').addEventListener('click', warnUser);
+  $('#mtSubmit').addEventListener('click', muteUser);
+  $('#rcSubmit').addEventListener('click', rankChange);
+  $('#sySubmit').addEventListener('click', syncMember);
+  $('#kkSubmit').addEventListener('click', kickUser);
+  $('#bnSubmit').addEventListener('click', banUser);
+
+  // Announcements / Events
   $('#anSubmit').addEventListener('click', postAnnouncement);
   $('#evSubmit').addEventListener('click', postEvent);
-  $('#rcSubmit').addEventListener('click', rankChange);
-  $('#mtSubmit').addEventListener('click', muteUser);
-  $('#wnSubmit').addEventListener('click', warnUser);
-  $('#sySubmit').addEventListener('click', syncMember);
+
+  // Logs
   $('#logsRefresh').addEventListener('click', loadLogs);
   $('#logSearch')?.addEventListener('input', loadLogs);
   $('#logType')?.addEventListener('change', loadLogs);
@@ -2537,7 +2154,6 @@ function init(){
   $('#tkSearch')?.addEventListener('input', renderTicketInbox);
   $('#tkFilter')?.addEventListener('change', renderTicketInbox);
   $('#tkRefresh')?.addEventListener('click', refreshTickets);
-  $('#lnSubmit')?.addEventListener('click', linkRobloxFromWebsite);
 
   // DM + hooks
   $('#dmSend').addEventListener('click', dmSend);
@@ -2548,12 +2164,9 @@ function init(){
   // Command palette
   $('#cmdTrigger')?.addEventListener('click', openCmdPalette);
   $('#cmdInput')?.addEventListener('input', e => renderCmdResults(e.target.value));
-  $('#cmdPalette')?.addEventListener('click', e => {
-    if (e.target.id === 'cmdPalette') closeCmdPalette();
-  });
+  $('#cmdPalette')?.addEventListener('click', e => { if (e.target.id === 'cmdPalette') closeCmdPalette(); });
 
   const params = new URLSearchParams(location.search);
-
   (async ()=>{
     await Remember.hydrateFromIDB();
     await rehydrateMember({silent:true});
@@ -2596,7 +2209,6 @@ function init(){
     if (state.diag.api !== 'ok') checkHealth();
     if (can('AC')) checkNewTickets();
   });
-  // Resize observer — logs viewport changes to activity console (silent)
   window.addEventListener('resize', ()=>{
     clearTimeout(window.__rsz);
     window.__rsz = setTimeout(()=> logActivity(`Viewport: ${window.innerWidth}×${window.innerHeight}`), 800);
