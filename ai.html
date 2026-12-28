@@ -215,8 +215,8 @@
 
   <script>
     const SITE_PASSWORD = "DO1A";
-    const EMBEDDED_API_KEY = "AQ.Ab8RN6IQdaxwX-AX2CDjaNQKEADaARarmbzh1-FuLmyCP5_ZRQ"; // <-- Put your API key here if you want it pre-filled
-    const STORAGE_KEY = "ai_code_studio_v2";
+    const EMBEDDED_API_KEY = "AQ.Ab8RN6IQdaxwX-AX2CDjaNQKEADaARarmbzh1-FuLmyCP5_ZRQ";
+    const STORAGE_KEY = "ai_code_studio_v4";
 
     const defaultState = () => ({
       unlocked: false,
@@ -303,11 +303,12 @@
     function hideAlert() { alertBanner.classList.add("hidden"); }
 
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+      return String(str).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
 
     function renderMarkdownLite(text) {
-      const parts = text.split(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g);
+      const fenceRe = new RegExp("```([a-zA-Z0-9_-]*)\\n([\\s\\S]*?)```", "g");
+      const parts = String(text).split(fenceRe);
       let html = "";
       for (let i = 0; i < parts.length; i += 3) {
         const prose = escapeHtml(parts[i] || "").replace(/\n/g, "<br>");
@@ -316,11 +317,7 @@
           const lang = escapeHtml(parts[i + 1] || "code");
           const code = parts[i + 2] || "";
           const id = "code-" + Math.random().toString(36).slice(2, 9);
-          html += `
-            <div class="code-wrap">
-              <div class="code-head"><span>${lang}</span><button onclick="copyCode('${id}', this)">Copy</button></div>
-              <pre id="${id}">${escapeHtml(code)}</pre>
-            </div>`;
+          html += `<div class="code-wrap"><div class="code-head"><span>${lang}</span><button onclick="copyCode('${id}', this)">Copy</button></div><pre id="${id}">${escapeHtml(code)}</pre></div>`;
         }
       }
       return html;
@@ -392,13 +389,11 @@
     function extractCodeIndex(messages) {
       const symbols = new Set();
       const files = new Set();
+      const fileRe = /\b[\w-]+\.(?:html|css|js|ts|tsx|jsx|py|json|sql|sh)\b/gi;
+      const symRe = /(?:function|class|const|def|async function)\s+([A-Za-z0-9_]+)/g;
       for (const m of messages) {
-        for (const match of m.content.matchAll(/\b[\w-]+\.(?:html|css|js|ts|tsx|jsx|py|json|sql|sh)\b/gi)) {
-          files.add(match[0]);
-        }
-        for (const match of m.content.matchAll(/(?:function|class|const|def|async function)\s+([A-Za-z0-9_]+)/g)) {
-          symbols.add(match[1]);
-        }
+        for (const match of m.content.matchAll(fileRe)) files.add(match[0]);
+        for (const match of m.content.matchAll(symRe)) symbols.add(match[1]);
       }
       const parts = [];
       if (files.size) parts.push("Files mentioned: " + [...files].slice(0, 25).join(", "));
@@ -496,7 +491,7 @@
         chat.messages.push({ role: "assistant", content: reply });
 
         if (document.getElementById("autoMemCheck").checked) {
-          const factMatch = text.match(/\b(remember|always use|stack is|project is|password is|prefer|use node|use typescript)\b[^.!\n]{3,100}/i);
+          const factMatch = text.match(/\b(remember|always use|stack is|project is|password is|prefer|use node|use typescript)\b[^.!?\n]{3,100}/i);
           if (factMatch && !state.memory.includes(factMatch[0].trim())) {
             state.memory.unshift(factMatch[0].trim());
             state.memory = state.memory.slice(0, 50);
